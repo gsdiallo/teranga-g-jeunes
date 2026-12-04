@@ -1,5 +1,5 @@
 ---
-titre: "Une politique écrite, un point focal, un canal de signalement."
+titre: "Une politique écrite, un point focal, un canal de signalement direct."
 surtitre: "Protection de l'enfance"
 chapeau: "Parce que la confiance que les jeunes nous accordent est la condition première de toute action éducative, nous nous sommes donné des règles opposables — et un endroit où dire ce qui ne va pas."
 image: "groupe.webp"
