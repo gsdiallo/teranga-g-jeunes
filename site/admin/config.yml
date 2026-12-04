@@ -1,0 +1,102 @@
+# Configuration Sveltia CMS — Téranga-G Jeunes Sénégal
+#
+# À remplacer avant le premier usage :
+#   repo: <votre-compte>/<votre-depot>
+#
+# L'authentification passe par le service déjà en place. Si vous changez de
+# service, remplacez aussi base_url.
+
+backend:
+  name: github
+  repo: gsdiallo/teranga-g-jeunes
+  branch: main
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.younousse-thiongane.workers.dev
+
+media_folder: "site/assets/img"
+public_folder: "/assets/img"
+
+collections:
+
+  # ------------------------------------------------------------------ Articles
+  - name: journal
+    label: Journal
+    label_singular: Article
+    folder: contenu/journal
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{date}} — {{titre}}"
+    sortable_fields: [ordre, date]
+    fields:
+      - { name: titre, label: Titre de l'article, widget: string }
+      - { name: date, label: Date affichée (ex. 12 novembre 2026), widget: string }
+      - { name: rubrique, label: Rubrique, widget: select,
+          options: [Institution, Gouvernance, Programmes, Terrain, Presse] }
+      - { name: chapeau, label: Chapô (2 lignes maximum), widget: text }
+      - { name: image, label: Image, widget: image, required: false }
+      - { name: slug, label: Adresse de la page (ex. journal-mon-article.html), widget: string, required: false }
+      - { name: ordre, label: Ordre de tri (AAAA-MM-JJ), widget: string, required: false }
+      - { name: body, label: Texte de l'article, widget: markdown }
+
+  # ------------------------------------------------------------------ Pages
+  - name: pages
+    label: Pages du site
+    files:
+      - name: accueil
+        label: Accueil
+        file: contenu/pages/index.md
+        fields:
+          - { name: titre, label: Grand titre, widget: string }
+          - { name: description, label: Description (référencement), widget: text }
+      - name: programmes
+        label: Programmes
+        file: contenu/pages/programmes.md
+        fields: &champs_page
+          - { name: titre, label: Grand titre, widget: string }
+          - { name: surtitre, label: Surtitre, widget: string, required: false }
+          - { name: chapeau, label: Chapô, widget: text, required: false }
+          - { name: image, label: Image de tête, widget: image, required: false }
+          - { name: description, label: Description (référencement), widget: text, required: false }
+          - { name: body, label: Texte libre en bas de page, widget: markdown, required: false }
+      - name: sejours
+        label: Séjours de rupture
+        file: contenu/pages/sejours-de-rupture.md
+        fields: *champs_page
+      - name: equipe
+        label: Équipe
+        file: contenu/pages/equipe.md
+        fields: *champs_page
+      - name: impact
+        label: Impact et transparence
+        file: contenu/pages/impact.md
+        fields: *champs_page
+      - name: agir
+        label: Agir
+        file: contenu/pages/agir.md
+        fields: *champs_page
+      - name: apropos
+        label: L'association
+        file: contenu/pages/a-propos.md
+        fields: *champs_page
+      - name: protection
+        label: Protection de l'enfance
+        file: contenu/pages/protection-enfance.md
+        fields: *champs_page
+      - name: faq
+        label: Questions fréquentes
+        file: contenu/pages/faq.md
+        fields: *champs_page
+      - name: presse
+        label: Kit média
+        file: contenu/pages/presse.md
+        fields: *champs_page
+      - name: contact
+        label: Contact
+        file: contenu/pages/contact.md
+        fields: *champs_page
+      - name: transparence
+        label: Transparence
+        file: contenu/pages/transparence.md
+        fields: *champs_page

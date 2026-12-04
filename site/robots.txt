@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/docs/
+
+Sitemap: https://teranga-g-jeunes.org/sitemap.xml
