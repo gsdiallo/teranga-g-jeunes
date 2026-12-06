@@ -416,7 +416,9 @@
       '</span>' +
       '<span class="ta-launcher__label">Une question ?</span>' +
     '</button>' +
+    '<div class="ta-veil" hidden></div>' +
     '<section class="ta-panel" role="dialog" aria-label="Aïda, assistante virtuelle" aria-modal="false" hidden>' +
+      '<div class="ta-stage"><img class="ta-stage__img" alt="" hidden></div>' +
       '<header class="ta-head">' +
         '<span class="ta-head__fig"><img class="ta-avatar" alt="" width="38" height="52" hidden>' +
           '<span class="ta-head__medaille"><img src="' + esc(LOGO) + '" alt="" width="26" height="26"></span></span>' +
@@ -445,6 +447,8 @@
   var closeBtn = wrap.querySelector(".ta-close");
   var imgL = wrap.querySelector(".ta-launcher__img");
   var imgA = wrap.querySelector(".ta-avatar");
+  var imgS = wrap.querySelector(".ta-stage__img");
+  var veil = wrap.querySelector(".ta-veil");
   /* Les poses sont optionnelles : un seul essai, puis on garde la médaille. */
   var POSES = null;
 
@@ -454,6 +458,7 @@
     if (imgL.getAttribute("src") !== src) {
       imgL.src = src;
       imgA.src = src;
+      if (imgS) { imgS.src = src; imgS.hidden = false; }
       imgL.hidden = false;
       imgA.hidden = false;
       wrap.classList.add("has-figure");
@@ -464,6 +469,7 @@
     POSES = false;
     imgL.hidden = true;
     imgA.hidden = true;
+    if (imgS) imgS.hidden = true;
     wrap.classList.remove("has-figure");
   });
 
@@ -551,6 +557,9 @@
   function openPanel() {
     panel.hidden = false;
     panel.classList.add("is-open");
+    var large = window.innerWidth >= 900 && POSES !== false;
+    panel.classList.toggle("is-sheet", large);
+    if (veil) veil.hidden = !large;
     launcher.setAttribute("aria-expanded", "true");
     wrap.classList.add("is-open");
     wake();
@@ -565,7 +574,9 @@
   }
   function closePanel() {
     panel.classList.remove("is-open");
+    panel.classList.remove("is-sheet");
     panel.hidden = true;
+    if (veil) veil.hidden = true;
     launcher.setAttribute("aria-expanded", "false");
     wrap.classList.remove("is-open");
     setFigure("debout");
@@ -576,6 +587,7 @@
     if (panel.classList.contains("is-open")) closePanel(); else openPanel();
   });
   closeBtn.addEventListener("click", closePanel);
+  if (veil) veil.addEventListener("click", closePanel);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && panel.classList.contains("is-open")) closePanel();
   });
@@ -592,6 +604,7 @@
   }
   function layoutPanel() {
     if (panel.hidden) return;
+    if (panel.classList.contains("is-sheet")) return;
     var r = wrap.getBoundingClientRect();
     var pw = Math.min(392, window.innerWidth - 20);
     var ph = Math.min(600, window.innerHeight - 40);
