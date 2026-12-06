@@ -84,7 +84,8 @@
     },
     {
       id: "ou",
-      kw: ["ou", "adresse", "mbour", "saly", "dakar", "siege", "localisation", "venir", "situe"],
+      kw: ["ou", "adresse", "mbour", "saly", "dakar", "siege", "locales", "localises", "situe", "situes",
+        "etes-vous", "etes", "trouver", "venir", "rendre"],
       a: "Nous sommes à Dakar — Résidence Amina, Sipres II Prolongé, Sud Foire — et sur le terrain à Mbour et Saly. Téléphone : +221 33 801 7178.",
       links: [["contact.html", "Nous contacter"]]
     },
