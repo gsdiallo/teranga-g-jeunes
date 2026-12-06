@@ -1249,3 +1249,25 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
   color: var(--gold); font-family: var(--sans);
 }
+
+
+/* --- Manifeste : deux colonnes éditoriales ------------------------------ */
+.manifeste {
+  display: grid; grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(26px, 4vw, 60px); align-items: start;
+}
+.manifeste__rule {
+  grid-column: 1 / -1; display: block; width: 54px; height: 2px;
+  background: var(--terracotta); margin-bottom: 4px;
+}
+.manifeste__lead {
+  font-family: var(--serif); font-size: clamp(19px, 1.9vw, 24px); line-height: 1.5;
+  color: var(--forest); margin: 0;
+}
+.manifeste__texte {
+  margin: 0; font-size: 16px; line-height: 1.76; color: #4a463f;
+}
+.manifeste__texte strong { color: var(--forest); font-weight: 600; }
+@media (max-width: 860px) {
+  .manifeste { grid-template-columns: 1fr; gap: 22px; }
+}
