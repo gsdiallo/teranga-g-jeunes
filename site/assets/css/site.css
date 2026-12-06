@@ -1407,13 +1407,13 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   box-shadow: none; overflow: visible;
   filter: drop-shadow(0 0 14px rgba(251, 248, 241, .40)) drop-shadow(0 12px 18px rgba(14, 33, 28, .30));
 }
-.ta.has-figure .ta-launcher__img { width: 168px; height: 198px; object-fit: contain; }
+.ta.has-figure .ta-launcher__img { width: auto; height: 202px; object-fit: contain; }
 .ta.has-figure .ta-launcher:hover .ta-launcher__fig { box-shadow: none; transform: translateY(-3px); }
 .ta.has-figure .ta-launcher__label { margin-top: -6px; }
 
 @media (max-width: 640px) {
   .ta.has-figure .ta-launcher__fig,
-  .ta.has-figure .ta-launcher__img { width: 118px; height: 140px; }
+  .ta.has-figure .ta-launcher__img { width: auto; height: 148px; }
 }
 
 @media (max-width: 640px) {
