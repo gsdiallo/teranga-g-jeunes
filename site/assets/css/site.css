@@ -1229,12 +1229,12 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 /* --- Bandeau citation plein écran --------------------------------------- */
 .bandeau-citation {
   position: relative; overflow: hidden;
-  min-height: 56vh; display: grid; place-items: center;
+  min-height: 64vh; display: grid; place-items: center;
   text-align: center; padding: 84px 24px; color: var(--sand);
 }
 .bandeau-citation::before {
   content: ""; position: absolute; inset: 0;
-  background: url("../img/horizon.webp") center 68% / cover no-repeat;
+  background: url("../img/horizon.webp") center bottom / cover no-repeat;
   filter: brightness(.42) saturate(.85);
   transform: scale(1.03);
 }
