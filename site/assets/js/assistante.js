@@ -153,18 +153,18 @@
   var wrap = document.createElement("div");
   wrap.className = "ta";
   wrap.innerHTML =
-    '<button class="ta-launcher" type="button" aria-label="Ouvrir l\'accueil" aria-expanded="false">' +
+    '<button class="ta-launcher" type="button" aria-label="Ouvrir la conversation avec Aïda" aria-expanded="false">' +
       '<span class="ta-launcher__fig">' +
         '<img class="ta-launcher__img" alt="" width="96" height="128" hidden>' +
         '<span class="ta-launcher__medaille"><img src="' + esc(LOGO) + '" alt="" width="52" height="52"></span>' +
       '</span>' +
       '<span class="ta-launcher__label">Une question ?</span>' +
     '</button>' +
-    '<section class="ta-panel" role="dialog" aria-label="Accueil Téranga-G" aria-modal="false" hidden>' +
+    '<section class="ta-panel" role="dialog" aria-label="Aïda, assistante virtuelle" aria-modal="false" hidden>' +
       '<header class="ta-head">' +
         '<span class="ta-head__fig"><img class="ta-avatar" alt="" width="38" height="52" hidden>' +
           '<span class="ta-head__medaille"><img src="' + esc(LOGO) + '" alt="" width="26" height="26"></span></span>' +
-        '<div class="ta-head__text"><strong>Accueil Téranga-G</strong><span>Réponses automatiques</span></div>' +
+        '<div class="ta-head__text"><strong>Aïda</strong><span>Assistante virtuelle</span></div>' +
         '<button class="ta-close" type="button" aria-label="Fermer">×</button>' +
       '</header>' +
       '<div class="ta-messages" role="log" aria-live="polite"></div>' +
@@ -176,7 +176,7 @@
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>' +
         '</button>' +
       '</form>' +
-      '<p class="ta-note">Réponses automatiques. Pour une question personnelle, <a href="contact.html">écrivez-nous</a>.</p>' +
+      '<p class="ta-note">Aïda répond automatiquement. Pour une question personnelle, <a href="contact.html">écrivez-nous</a>.</p>' +
     '</section>';
   document.body.appendChild(wrap);
 
@@ -297,8 +297,9 @@
     wrap.classList.add("is-open");
     wake();
     if (!messages.childElementCount) {
-      addBot("<p>Bonjour et bienvenue. Je suis l'accueil de Téranga-G Jeunes Sénégal — je réponds aux " +
-        "questions sur nos <strong>sept programmes</strong> et sur les <strong>séjours de rupture</strong>.</p>");
+      addBot("<p>Bonjour et bienvenue. Je suis <strong>Aïda</strong>, l'assistante virtuelle de " +
+        "Téranga-G Jeunes Sénégal. Je réponds à vos questions sur nos <strong>sept programmes</strong> " +
+        "et sur les <strong>séjours de rupture</strong>.</p>");
       renderChips(["Les séjours de rupture", "Les sept programmes", "Comment aider ?"]);
     }
     input.focus();
