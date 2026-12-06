@@ -428,6 +428,48 @@ def journal_cards(n=3):
     return out
 
 
+def sept_axes():
+    """Les sept programmes, en cartes : même langage que le bloc Agir."""
+    items = [
+        ("L'école et la formation professionnelle",
+         "Scolarité, remise à niveau, orientation, formation qualifiante : la voie la plus sûre vers l'autonomie.",
+         "programmes.html#education",
+         '<path d="M12 6.6C10 4.9 7.2 4.5 4 4.7v13.4c3.2-.2 6 .2 8 1.9 2-1.7 4.8-2.1 8-1.9V4.7c-3.2-.2-6 .2-8 1.9z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 6.6v13.4" stroke="currentColor" stroke-width="1.4" fill="none"/>'),
+        ("Le sport",
+         "L'académie Xamtu-Xamlé, la section sport-études, le Baby Basket : discipline, appartenance, confiance en soi.",
+         "programmes.html#sport-etudes",
+         '<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 4c2.6 2.2 4 5 4 8s-1.4 5.8-4 8M12 4C9.4 6.2 8 9 8 12s1.4 5.8 4 8M4.6 9.4c2 .8 4.6 1.2 7.4 1.2s5.4-.4 7.4-1.2M4.6 14.6c2-.8 4.6-1.2 7.4-1.2s5.4.4 7.4 1.2" stroke="currentColor" stroke-width="1.1" fill="none"/>'),
+        ("La résilience économique",
+         "Un métier, un revenu, une place dans la chaîne de production : sortir de l'assistance et tenir debout.",
+         "programmes.html#resilience",
+         '<path d="M12 20v-7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 13c0-4 2.6-6.4 6.4-6.4 0 4-2.4 6.4-6.4 6.4z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M12 15.6c0-3-2-4.8-4.8-4.8 0 3 1.8 4.8 4.8 4.8z" stroke="currentColor" stroke-width="1.4" fill="none"/>'),
+        ("La santé communautaire",
+         "Soins de proximité, prévention, accompagnement des familles : la santé comme condition d'apprentissage.",
+         "programmes.html#sante",
+         '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>'),
+        ("La prévention des déviances",
+         "Repérer tôt, encadrer, proposer une autre trajectoire : la rue ne doit pas être la seule issue.",
+         "programmes.html#prevention",
+         '<path d="M12 3.6l7 2.8v5.2c0 4.2-2.9 7.4-7 8.8-4.1-1.4-7-4.6-7-8.8V6.4l7-2.8z" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9 12l2.2 2.2L15.4 10" stroke="currentColor" stroke-width="1.4" fill="none"/>'),
+        ("La citoyenneté",
+         "Droits, devoirs, engagement : apprendre à prendre sa place dans la cité et à s'y faire entendre.",
+         "programmes.html#citoyennete",
+         '<path d="M4 20V10l8-5 8 5v10" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.6 20v-5.4h4.8V20" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M4 20h16" stroke="currentColor" stroke-width="1.4" fill="none"/>'),
+        ("L'altérité",
+         "Rencontrer l'autre, comprendre sa différence, vivre ensemble : le contraire exact de la relégation.",
+         "programmes.html#alterite",
+         '<circle cx="9" cy="12" r="5.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="15" cy="12" r="5.2" stroke="currentColor" stroke-width="1.4" fill="none"/>'),
+    ]
+    return "".join(f"""
+        <a class="axe" href="{href}">
+          <span class="axe__num" aria-hidden="true">{i+1:02d}</span>
+          <svg class="axe__icon" viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
+          <h3>{t}</h3>
+          <p>{d}</p>
+          <span class="axe__link">Voir le programme {ARROW}</span>
+        </a>""" for i, (t, d, href, icon) in enumerate(items))
+
+
 def actions_grid():
     items = [
         ("Donner", "Un don ponctuel ou régulier, affecté aux programmes et validé par l'Assemblée générale.", "agir.html#donner",
@@ -492,39 +534,29 @@ HOME_TEMPLATE = """
 </section>
 
 <section class="section manifesto">
-  <div class="container split split--wide-right">
-    <div class="reveal">
-      <p class="eyebrow">Qui nous sommes</p>
-      <h2>La Téranga n'est pas un mot : c'est une manière d'accueillir.</h2>
-    </div>
-    <div class="reveal" style="--d:120ms">
-      <p class="lede">Née le 12 juin 2025 à Dakar, l'association Téranga-G Jeunes Sénégal est la branche sénégalaise de Téranga-G Jeunes, installée à Lyon. Deux associations, un même projet éducatif et thérapeutique, mené simultanément dans les deux pays.</p>
-<div class="manifeste">
-        <span class="manifeste__rule" aria-hidden="true"></span>
-        <p class="manifeste__lead">Nous agissons dans le cadre de la Convention internationale des droits de l'enfant, avec une attention particulière portée aux jeunes aux besoins complexes : ceux que la maladie, la rupture familiale ou la violence ont éloignés de l'école et des soins.</p>
-      <div class="manifeste__texte">
-          <p>Nos sept programmes ne sont pas sept silos : ils forment un même parcours.</p>
-          <ul class="manifeste__liste">
-            <li><strong>L'école et la formation professionnelle</strong> ouvrent la voie ;</li>
-            <li><strong>le sport</strong> — l'académie Xamtu-Xamlé, la section sport-études, le Baby Basket — devient un outil d'insertion et de reconnaissance sociale, un terrain où l'on apprend la discipline, l'appartenance et la confiance en soi ;</li>
-            <li><strong>la résilience économique</strong> prend le relais en préparant un métier, un revenu, une place dans la chaîne de production.</li>
-          </ul>
-          <p>Autour de ce socle, quatre appuis tiennent le jeune debout :</p>
-          <ul class="manifeste__liste">
-            <li>la santé communautaire,</li>
-            <li>la prévention des déviances,</li>
-            <li>la citoyenneté,</li>
-            <li>l'altérité.</li>
-          </ul>
-          <p>On ne se construit pas seul, ni sans soins, ni sans reconnaissance. <strong>Un même jeune est souvent accompagné sur plusieurs axes à la fois</strong> — c'est cette continuité, plus que chaque dispositif pris isolément, qui produit un changement durable.</p>
+  <div class="container">
+    <div class="split split--wide-right">
+      <div class="reveal">
+        <p class="eyebrow">Qui nous sommes</p>
+        <h2>La Téranga n'est pas un mot : c'est une manière d'accueillir.</h2>
+      </div>
+      <div class="reveal" style="--d:120ms">
+        <p class="lede">Née le 12 juin 2025 à Dakar, l'association Téranga-G Jeunes Sénégal est la branche sénégalaise de Téranga-G Jeunes, installée à Lyon. Deux associations, un même projet éducatif et thérapeutique, mené simultanément dans les deux pays.</p>
+        <blockquote class="pull">« Agir pour que chaque jeune, quel que soit son parcours ou sa condition, ait accès à l'éducation, à la santé, à la protection, à l'inclusion et à des avenirs. »</blockquote>
+        <p class="small muted">— La mission de l'association, statuts, article 6.</p>
+        <div class="manifesto__sign">
+          <img src="assets/img/favicon.png" alt="" width="46" height="46" loading="lazy">
+          <div><strong>Association Téranga-G Jeunes Sénégal</strong>Reconnue à Dakar — membre du réseau Téranga-G Jeunes</div>
         </div>
       </div>
-      <blockquote class="pull">« Agir pour que chaque jeune, quel que soit son parcours ou sa condition, ait accès à l'éducation, à la santé, à la protection, à l'inclusion et à des avenirs. »</blockquote>
-      <p class="small muted">— La mission de l'association, statuts, article 6.</p>
-      <div class="manifesto__sign">
-        <img src="assets/img/favicon.png" alt="" width="46" height="46" loading="lazy">
-        <div><strong>Association Téranga-G Jeunes Sénégal</strong>Reconnue à Dakar — membre du réseau Téranga-G Jeunes</div>
-      </div>
+    </div>
+
+    <div class="axes-bloc reveal" style="--d:80ms">
+      <span class="axes__rule" aria-hidden="true"></span>
+      <p class="axes__lead">Nous agissons dans le cadre de la Convention internationale des droits de l'enfant, avec une attention particulière portée aux jeunes aux besoins complexes : ceux que la maladie, la rupture familiale ou la violence ont éloignés de l'école et des soins.</p>
+      <p class="axes__intro">Nos sept programmes ne sont pas sept silos : ils forment un même parcours.</p>
+      <div class="axes">AXES</div>
+      <p class="axes__note">On ne se construit pas seul, ni sans soins, ni sans reconnaissance. <strong>Un même jeune est souvent accompagné sur plusieurs axes à la fois</strong> — c'est cette continuité, plus que chaque dispositif pris isolément, qui produit un changement durable.</p>
     </div>
   </div>
 </section>
@@ -636,6 +668,7 @@ def home_body():
             .replace("SITES", sites_list())
             .replace("POSTS", journal_cards(3))
             .replace("ACTIONS", actions_grid())
+            .replace("AXES", sept_axes())
             .replace("CTABAND", cta_band())
             .replace("NEWSLETTER", newsletter_block(dark=True)))
 
