@@ -1,5 +1,5 @@
 ---
-titre: "Agir, à la mesure de ce que vous pouvez."
+titre: "Agir, <em>à la mesure</em> de ce que vous pouvez."
 surtitre: "Agir"
 chapeau: "Un don, quelques heures, une compétence ou un partenariat : il n'y a pas de petite contribution. Chaque appui est affecté, tracé et raconté."
 image: "mains.webp"

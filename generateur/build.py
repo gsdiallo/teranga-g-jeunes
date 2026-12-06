@@ -177,6 +177,7 @@ def footer():
     prog_links = "".join(f'<li><a href="programmes.html">{p}</a></li>' for p in prog)
     return f"""
 <footer class="footer">
+  <img class="footer__mark" src="assets/img/logo-sand.png" alt="" aria-hidden="true" loading="lazy">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
@@ -478,7 +479,7 @@ HOME_TEMPLATE = """
   <div class="hero__grain"></div>
   <div class="container hero__inner">
     <p class="hero__kicker">Dakar · Mbour · Saly <span>— Sénégal</span></p>
-    <h1>Accueillir chaque jeune, sans condition.</h1>
+    <h1>Accueillir chaque jeune, <em>sans condition</em>.</h1>
     <div class="hero__foot">
       <p class="hero__lede">Éducation, santé, protection et citoyenneté : nous accompagnons les enfants et les adolescents que la vie a fragilisés, avec une conviction — la jeunesse est la première force de transformation d'un pays.</p>
       <div class="hero__actions">
@@ -529,7 +530,7 @@ HOME_TEMPLATE = """
     <div class="section-head">
       <div class="section-head__text">
         <p class="eyebrow">Nos programmes</p>
-        <h2>Sept manières d'accompagner un jeune.</h2>
+        <h2>Sept manières d'accompagner un <em>jeune</em>.</h2>
         <p class="lede" style="margin-top:16px">Du séjour de rupture à la santé communautaire, chaque axe répond à un besoin identifié sur le terrain, à Mbour et à Saly.</p>
       </div>
       <a class="link-arrow" href="programmes.html">Tous les programmes ARROWICON</a>
@@ -554,7 +555,7 @@ HOME_TEMPLATE = """
     </div>
     <div class="feature__body">
       <p class="eyebrow eyebrow--light">Cœur de métier</p>
-      <h2 style="max-width:14ch">Sortir du cadre, pour se reconstruire.</h2>
+      <h2 style="max-width:14ch">Sortir du cadre, pour <em>se reconstruire</em>.</h2>
       <p class="lede lede--light" style="margin-top:18px">Les séjours de rupture sont des mesures éducatives destinées à des jeunes en grande difficulté : violences, décrochage scolaire, comportements à risque. Loin de leur environnement, encadrés par des professionnels, ils retrouvent des repères et un projet.</p>
       <div class="steps">
         <div class="step"><span class="step__num">01</span><div><h3>Accueillir</h3><p>Un cadre sécurisé, des horaires, des tâches collectives, une équipe pluridisciplinaire.</p></div></div>
@@ -878,7 +879,7 @@ def build_programmes():
 
     body = page_hero(
         "Nos programmes",
-        "Sept manières d'accompagner un jeune.",
+        "Sept manières d'accompagner un <em>jeune</em>.",
         "Chaque axe répond à un besoin identifié sur le terrain, à Mbour et à Saly. Tous sont conduits avec les mêmes exigences : un cadre écrit, des professionnels formés, une trace de chaque action.",
         "classe.webp",
         [("Accueil", "index.html"), ("Programmes", None)],
@@ -904,7 +905,7 @@ def build_programmes():
 def build_sejours():
     body = page_hero(
         "Cœur de métier",
-        "Sortir du cadre, pour se reconstruire.",
+        "Sortir du cadre, pour <em>se reconstruire</em>.",
         "Les séjours de rupture sont des mesures éducatives proposées à des jeunes en grande difficulté. Loin de leur environnement habituel, encadrés par des professionnels, ils retrouvent des repères et un projet de vie.",
         "horizon.webp",
         [("Accueil", "index.html"), ("Programmes", "programmes.html"), ("Séjours de rupture", None)],
@@ -1040,7 +1041,7 @@ def build_impact():
 
     body = page_hero(
         "Impact & transparence",
-        "Ce que nous mesurons, ce que nous publions.",
+        "Ce que nous mesurons, <em>ce que nous publions</em>.",
         "Une association crédible ne raconte pas seulement ce qu'elle fait : elle montre ce qui change, et accepte d'être vérifiée. Voici notre cadre de suivi et nos documents.",
         "dakar.webp",
         [("Accueil", "index.html"), ("Impact", None)],
@@ -1111,7 +1112,7 @@ def build_impact():
 def build_agir():
     body = page_hero(
         "Agir",
-        "Agir, à la mesure de ce que vous pouvez.",
+        "Agir, <em>à la mesure</em> de ce que vous pouvez.",
         "Un don, quelques heures, une compétence ou un partenariat : il n'y a pas de petite contribution. Chaque appui est affecté, tracé et raconté.",
         "mains.webp",
         [("Accueil", "index.html"), ("Agir", None)],
@@ -2434,7 +2435,7 @@ def build_protection():
     <div class="split split--60">
       <div>
         <p class="eyebrow">Notre engagement</p>
-        <h2>La confiance se protège, elle ne se décrète pas.</h2>
+        <h2>La confiance <em>se protège</em>, elle ne se décrète pas.</h2>
         <p class="lede" style="margin-top:16px">Les jeunes que nous accueillons — enfants confiés, adolescents en rupture, jeunes majeurs vulnérables —
           sont exposés à des risques que nous ne pouvons pas ignorer. Téranga-G Jeunes Sénégal a donc adopté,
           une <strong>charte d'engagement pour la protection des jeunes</strong>, approuvée par le Conseil d'administration et
@@ -2500,6 +2501,13 @@ def build_protection():
       <li><strong>Décision motivée et notifiée</strong>, avec possibilité de recours interne. En cas d'infraction, l'association accompagne la victime dans le dépôt de plainte et coopère avec la justice.</li>
     </ol>
     <p class="small muted" style="margin-top:24px">Chaque signalement est consigné dans un registre confidentiel et sécurisé, tenu par le point focal, dans le respect de la loi sénégalaise sur les données personnelles.</p>
+  </div>
+</section>
+
+<section class="bandeau-citation">
+  <div>
+    <blockquote>« Peu importe la longueur de la nuit, le jour viendra. »</blockquote>
+    <cite>Proverbe africain</cite>
   </div>
 </section>
 
@@ -2642,7 +2650,7 @@ def build_faq():
         "faq.html",
         page_hero(
             "Questions fréquentes",
-            "Dix questions, dix réponses courtes.",
+            "Dix questions, dix réponses <em>courtes</em>.",
             "Ce qu'on nous demande le plus souvent : l'argent, les dons, les séjours, les partenariats, les signalements. Si votre question n'est pas là, écrivez-nous.",
             "bibliotheque.webp",
             [("Accueil", "index.html"), ("Questions fréquentes", None)],

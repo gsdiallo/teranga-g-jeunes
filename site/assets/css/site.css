@@ -1208,3 +1208,44 @@ button.face:hover { transform: translateY(-2px); }
 
 /* image d'article alignée sur la colonne de texte */
 .detail__figure--texte { max-width: 68ch; margin-left: 0; }
+
+
+/* --- Accent italique dans les titres ------------------------------------ */
+h1 em, h2 em, .page-hero h1 em, .hero h1 em {
+  font-style: italic;
+  color: var(--terracotta);
+  font-weight: inherit;
+}
+.hero h1 em, .page-hero h1 em { color: var(--gold); }
+
+/* --- Filigrane du logo dans le pied de page ----------------------------- */
+.footer { position: relative; overflow: hidden; }
+.footer__mark {
+  position: absolute; right: -3%; bottom: -8%;
+  width: min(560px, 46vw); opacity: .055; pointer-events: none; user-select: none;
+}
+.footer > .container { position: relative; z-index: 1; }
+
+/* --- Bandeau citation plein écran --------------------------------------- */
+.bandeau-citation {
+  position: relative; overflow: hidden;
+  min-height: 56vh; display: grid; place-items: center;
+  text-align: center; padding: 84px 24px; color: var(--sand);
+}
+.bandeau-citation::before {
+  content: ""; position: absolute; inset: 0;
+  background: url("../img/horizon.webp") center 68% / cover no-repeat;
+  filter: brightness(.42) saturate(.85);
+  transform: scale(1.03);
+}
+.bandeau-citation > * { position: relative; z-index: 1; }
+.bandeau-citation blockquote {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(24px, 3.4vw, 46px); line-height: 1.22;
+  max-width: 20ch; margin: 0 auto;
+}
+.bandeau-citation cite {
+  display: block; margin-top: 22px; font-style: normal;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); font-family: var(--sans);
+}
