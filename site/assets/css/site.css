@@ -1268,6 +1268,13 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   margin: 0; font-size: 16px; line-height: 1.76; color: #4a463f;
 }
 .manifeste__texte strong { color: var(--forest); font-weight: 600; }
+.manifeste__texte p { margin: 0 0 12px; }
+.manifeste__liste { list-style: none; margin: 0 0 16px; padding: 0; }
+.manifeste__liste li { position: relative; padding-left: 22px; margin-bottom: 7px; }
+.manifeste__liste li::before {
+  content: ""; position: absolute; left: 0; top: .72em;
+  width: 10px; height: 1px; background: var(--terracotta);
+}
 @media (max-width: 860px) {
   .manifeste { grid-template-columns: 1fr; gap: 22px; }
 }

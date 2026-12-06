@@ -502,7 +502,22 @@ HOME_TEMPLATE = """
 <div class="manifeste">
         <span class="manifeste__rule" aria-hidden="true"></span>
         <p class="manifeste__lead">Nous agissons dans le cadre de la Convention internationale des droits de l'enfant, avec une attention particulière portée aux jeunes aux besoins complexes : ceux que la maladie, la rupture familiale ou la violence ont éloignés de l'école et des soins.</p>
-      <p class="manifeste__texte">Nos sept programmes ne sont pas sept silos : ils forment un même parcours. L'école et la formation professionnelle ouvrent la voie ; le sport — l'académie Xamtu-Xamlé, la section sport-études, le Baby Basket — devient un outil d'insertion et de reconnaissance sociale, un terrain où l'on apprend la discipline, l'appartenance et la confiance en soi. La résilience économique prend le relais en préparant un métier, un revenu, une place dans la chaîne de production. Autour de ce socle, la santé communautaire, la prévention des déviances, la citoyenneté et l'altérité tiennent le jeune debout : on ne se construit pas seul, ni sans soins, ni sans reconnaissance. <strong>Un même jeune est souvent accompagné sur plusieurs axes à la fois</strong> — c'est cette continuité, plus que chaque dispositif pris isolément, qui produit un changement durable.</p>
+      <div class="manifeste__texte">
+          <p>Nos sept programmes ne sont pas sept silos : ils forment un même parcours.</p>
+          <ul class="manifeste__liste">
+            <li><strong>L'école et la formation professionnelle</strong> ouvrent la voie ;</li>
+            <li><strong>le sport</strong> — l'académie Xamtu-Xamlé, la section sport-études, le Baby Basket — devient un outil d'insertion et de reconnaissance sociale, un terrain où l'on apprend la discipline, l'appartenance et la confiance en soi ;</li>
+            <li><strong>la résilience économique</strong> prend le relais en préparant un métier, un revenu, une place dans la chaîne de production.</li>
+          </ul>
+          <p>Autour de ce socle, quatre appuis tiennent le jeune debout :</p>
+          <ul class="manifeste__liste">
+            <li>la santé communautaire,</li>
+            <li>la prévention des déviances,</li>
+            <li>la citoyenneté,</li>
+            <li>l'altérité.</li>
+          </ul>
+          <p>On ne se construit pas seul, ni sans soins, ni sans reconnaissance. <strong>Un même jeune est souvent accompagné sur plusieurs axes à la fois</strong> — c'est cette continuité, plus que chaque dispositif pris isolément, qui produit un changement durable.</p>
+        </div>
       </div>
       <blockquote class="pull">« Agir pour que chaque jeune, quel que soit son parcours ou sa condition, ait accès à l'éducation, à la santé, à la protection, à l'inclusion et à des avenirs. »</blockquote>
       <p class="small muted">— La mission de l'association, statuts, article 6.</p>
