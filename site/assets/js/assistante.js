@@ -394,6 +394,7 @@
       setTimeout(function () { delete wrap.dataset.suppress; }, 350);
     }
   }
+  launcher.addEventListener("dragstart", function (e) { e.preventDefault(); });
   launcher.addEventListener("pointerup", endDrag);
   launcher.addEventListener("pointercancel", endDrag);
   window.addEventListener("pointerup", endDrag, true);

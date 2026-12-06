@@ -1311,6 +1311,10 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   -webkit-tap-highlight-color: transparent;
 }
 .ta.is-dragging .ta-launcher { cursor: grabbing; }
+.ta-launcher img, .ta-launcher svg {
+  -webkit-user-drag: none; user-select: none; pointer-events: none;
+}
+.ta-launcher { user-select: none; -webkit-user-select: none; }
 .ta-launcher__fig {
   display: grid; place-items: center;
   width: 96px; height: 96px; border-radius: 50%;
