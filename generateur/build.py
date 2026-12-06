@@ -92,7 +92,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js" defer></script>
-  <script src="assets/js/assistante.js" defer></script>
+  <script src="assets/js/assistante.js?v=20261206" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""

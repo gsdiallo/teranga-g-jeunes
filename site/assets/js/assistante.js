@@ -394,8 +394,37 @@
       setTimeout(function () { delete wrap.dataset.suppress; }, 350);
     }
   }
+  launcher.setAttribute("title", "Glissez-moi pour me déplacer — cliquez pour discuter");
   launcher.addEventListener("dragstart", function (e) { e.preventDefault(); });
   launcher.addEventListener("pointerup", endDrag);
+
+  /* Repli pour les navigateurs ou environnements ou les Pointer Events
+     ne partent pas : on refait le glissement avec les evenements souris. */
+  var pointeurVu = false, sourisSecours = false;
+  launcher.addEventListener("pointerdown", function () { pointeurVu = true; }, true);
+
+  launcher.addEventListener("mousedown", function (e) {
+    if (pointeurVu || (e.button !== 0 && e.button !== undefined)) return;
+    var r = wrap.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+    moved = false; dragging = true; sourisSecours = true;
+    wrap.classList.add("is-dragging");
+    e.preventDefault();
+  });
+  document.addEventListener("mousemove", function (e) {
+    if (!sourisSecours || !dragging) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 7) return;
+    moved = true;
+    e.preventDefault();
+    place(ox + dx, oy + dy, false);
+  });
+  document.addEventListener("mouseup", function () {
+    if (!sourisSecours) return;
+    sourisSecours = false;
+    endDrag();
+  });
+  document.addEventListener("selectstart", function (e) { if (dragging) e.preventDefault(); });
   launcher.addEventListener("pointercancel", endDrag);
   window.addEventListener("pointerup", endDrag, true);
   window.addEventListener("blur", endDrag);
