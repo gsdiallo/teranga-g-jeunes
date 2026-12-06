@@ -1298,10 +1298,11 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 
 /* --- Assistante d'accueil ---------------------------------------------- */
 .ta {
-  position: fixed; right: 22px; bottom: 22px; z-index: 120;
-  display: flex; flex-direction: column; align-items: flex-end;
+  position: fixed; left: 24px; top: 96px; z-index: 120;
+  display: flex; flex-direction: column; align-items: flex-start;
 }
-.ta.is-placed { right: auto; bottom: auto; }
+.ta.is-placed { left: auto; top: auto; }
+.ta-launcher__label { align-self: center; }
 
 .ta-launcher {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
@@ -1400,7 +1401,7 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .ta.has-figure .ta-launcher__fig {
   width: 168px; height: 198px; border-radius: 0; background: none; border: 0;
   box-shadow: none; overflow: visible;
-  filter: drop-shadow(0 12px 18px rgba(14, 33, 28, .26));
+  filter: drop-shadow(0 0 14px rgba(251, 248, 241, .40)) drop-shadow(0 12px 18px rgba(14, 33, 28, .30));
 }
 .ta.has-figure .ta-launcher__img { width: 168px; height: 198px; object-fit: contain; }
 .ta.has-figure .ta-launcher:hover .ta-launcher__fig { box-shadow: none; transform: translateY(-3px); }
@@ -1412,7 +1413,8 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 }
 
 @media (max-width: 640px) {
-  .ta { right: 14px; bottom: 14px; }
+  .ta { left: 10px; top: auto; bottom: 14px; }
+  .ta.is-placed { left: auto; top: auto; bottom: auto; }
   .ta-launcher__fig, .ta-launcher__img { width: 74px; height: 74px; }
   .ta-launcher__medaille { width: 74px; height: 74px; }
   .ta-launcher__medaille img { width: 42px; height: 42px; }
