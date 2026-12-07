@@ -1476,7 +1476,7 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .ta.has-figure .ta-launcher__label { display: none; }
 .ta-bubble {
   position: absolute; left: calc(100% + 12px); top: 14px;
-  width: 196px; margin: 0; padding: 10px 14px;
+  width: 206px; margin: 0; padding: 10px 14px;
   background: var(--paper); color: var(--forest);
   border: 1px solid var(--line); border-radius: 14px 14px 14px 4px;
   font-family: var(--sans); font-size: 13px; line-height: 1.45;
