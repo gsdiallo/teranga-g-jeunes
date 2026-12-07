@@ -416,6 +416,7 @@
       '</span>' +
       '<span class="ta-launcher__label">Une question ?</span>' +
     '</button>' +
+    '<p class="ta-bubble" aria-hidden="true">Moi c\'est Aïda, une question ?</p>' +
     '<div class="ta-veil" hidden></div>' +
     '<section class="ta-panel" role="dialog" aria-label="Aïda, assistante virtuelle" aria-modal="false" hidden>' +
       '<div class="ta-stage"><img class="ta-stage__img" alt="" hidden></div>' +

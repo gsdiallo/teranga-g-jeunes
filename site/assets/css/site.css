@@ -1471,3 +1471,30 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   .ta-panel.is-sheet { grid-template-columns: 1fr; }
   .ta-panel.is-sheet .ta-stage { display: none; }
 }
+
+/* --- Bulle au survol, à hauteur de bouche ------------------------------ */
+.ta.has-figure .ta-launcher__label { display: none; }
+.ta-bubble {
+  position: absolute; left: calc(100% + 12px); top: 14px;
+  width: 196px; margin: 0; padding: 10px 14px;
+  background: var(--paper); color: var(--forest);
+  border: 1px solid var(--line); border-radius: 14px 14px 14px 4px;
+  font-family: var(--sans); font-size: 13px; line-height: 1.45;
+  box-shadow: 0 14px 30px rgba(14, 33, 28, .18);
+  opacity: 0; transform: translateX(-8px) scale(.94); transform-origin: 0 100%;
+  transition: opacity .18s ease, transform .24s cubic-bezier(.2, .7, .3, 1);
+  pointer-events: none; z-index: 3;
+}
+.ta-bubble::after {
+  content: ""; position: absolute; left: -6px; top: 36px;
+  width: 12px; height: 12px; background: var(--paper);
+  border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  transform: rotate(45deg); border-radius: 0 0 0 2px;
+}
+.ta:hover .ta-bubble,
+.ta:focus-within .ta-bubble { opacity: 1; transform: translateX(0) scale(1); }
+.ta.is-open .ta-bubble { opacity: 0; transform: translateX(-8px) scale(.94); }
+@media (max-width: 640px) {
+  .ta-bubble { width: 168px; font-size: 12px; top: 10px; }
+  .ta-bubble::after { top: 30px; }
+}
