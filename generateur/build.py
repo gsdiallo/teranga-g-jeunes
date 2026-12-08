@@ -1911,7 +1911,7 @@ BUREAU = [
 BLOCS = [
     ("Responsables Finance – Logistique – Économat", "main",
      "Achats, stocks, moyens généraux et organisation matérielle.",
-     [("Responsable logistique Finance", "Responsable logistique Finance", 1),
+     [("Responsable logistique & finance", "Responsable logistique & finance", 1),
       ("Responsable logistique – économat", "Responsable logistique – économat", 1)]),
     ("Pôle éducatif", "main",
      "Le cœur du métier : l'accompagnement quotidien des jeunes accueillis.",
@@ -2005,6 +2005,12 @@ PERSONNES_CONNUES = {
         "role": "Coordinatrice des projets individuels",
         "bio": "Coordination des projets individualisés des jeunes, pour sécuriser les parcours vers l'autonomie. Intervention comme tiers neutre dans les médiations familiales, afin de rétablir le dialogue. Accompagnement global articulant suivi socio-éducatif et résolution des conflits.",
         "photo": "assets/img/equipe/sarafina-diedhiou.jpg",
+    }],
+    "Responsable logistique & finance": [{
+        "nom": "Woula Sanou Ndiaye",
+        "role": "Responsable logistique et finance",
+        "bio": "Responsable logistique et finance : achats, stocks, moyens généraux et organisation matérielle du site, avec le suivi budgétaire et la justification des dépenses qui en découlent.",
+        "photo": "assets/img/equipe/woula-sanou-ndiaye.jpg",
     }],
     "Comptable": [{
         "nom": "Gora Ndiaye",
