@@ -8,6 +8,8 @@ RACINE = pathlib.Path(__file__).resolve().parent.parent
 SITE = RACINE / "site"
 CONTENU = RACINE / "contenu"
 VERSION_SITE = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+# À incrémenter dès qu'un portrait change : force le navigateur à recharger les photos.
+PHOTOS_V = "20261208c"
 
 SITE_URL = "https://teranga-g-jeunes.org"
 
@@ -317,9 +319,14 @@ def appliquer_contenu(slug, html):
     return html
 
 
+def _versionner_photos(html):
+    """Ajoute ?v=... aux portraits pour contourner le cache du navigateur."""
+    return re.sub(r'(assets/img/equipe/[A-Za-z0-9\-]+\.jpg)(?!\?)', r'\1?v=' + PHOTOS_V, html)
+
+
 def page(title, desc, slug, body, active="", og="hero-og.webp", preload_hero=False, noindex=False):
     html = head(title, desc, slug, og, preload_hero, noindex) + header(active) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
-    html = appliquer_contenu(slug, html)
+    html = _versionner_photos(appliquer_contenu(slug, html))
     out = SITE / slug
     out.write_text(html, encoding="utf-8")
     return out
