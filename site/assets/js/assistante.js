@@ -6,6 +6,8 @@
 
   var SCRIPT = document.currentScript;
   var IMG = SCRIPT ? new URL("../img/assistante/", SCRIPT.src).href : "assets/img/assistante/";
+  /* Incrémenter dès qu\'une pose change : contourne le cache du navigateur. */
+  var IMG_V = "20261209";
   var LOGO = SCRIPT ? new URL("../img/favicon.png", SCRIPT.src).href : "assets/img/favicon.png";
 
   function esc(s) {
@@ -455,7 +457,7 @@
 
   function setFigure(name) {
     if (!imgL || POSES === false) return;
-    var src = IMG + name + ".webp";
+    var src = IMG + name + ".webp?v=" + IMG_V;
     if (imgL.getAttribute("src") !== src) {
       imgL.src = src;
       imgA.src = src;
