@@ -1300,6 +1300,14 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .ta {
   position: fixed; left: 24px; top: 96px; z-index: 120;
   display: flex; flex-direction: column; align-items: flex-start;
+  animation: ta-arrivee .5s cubic-bezier(.2, .7, .3, 1) 3s both;
+}
+@keyframes ta-arrivee {
+  from { opacity: 0; transform: translateY(12px); visibility: hidden; }
+  to { opacity: 1; transform: none; visibility: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ta { animation-duration: .01s; animation-delay: 0s; }
 }
 .ta.is-placed { left: auto; top: auto; }
 .ta-launcher__label { align-self: center; }
@@ -1403,17 +1411,17 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 
 /* Le personnage en pied : on retire la pastille, on garde une ombre portée. */
 .ta.has-figure .ta-launcher__fig {
-  width: 168px; height: 198px; border-radius: 0; background: none; border: 0;
+  width: 140px; height: 166px; border-radius: 0; background: none; border: 0;
   box-shadow: none; overflow: visible;
   filter: drop-shadow(0 0 14px rgba(251, 248, 241, .40)) drop-shadow(0 12px 18px rgba(14, 33, 28, .30));
 }
-.ta.has-figure .ta-launcher__img { width: auto; height: 202px; object-fit: contain; }
+.ta.has-figure .ta-launcher__img { width: auto; height: 168px; object-fit: contain; }
 .ta.has-figure .ta-launcher:hover .ta-launcher__fig { box-shadow: none; transform: translateY(-3px); }
 .ta.has-figure .ta-launcher__label { margin-top: -6px; }
 
 @media (max-width: 640px) {
   .ta.has-figure .ta-launcher__fig,
-  .ta.has-figure .ta-launcher__img { width: auto; height: 148px; }
+  .ta.has-figure .ta-launcher__img { width: auto; height: 118px; }
 }
 
 @media (max-width: 640px) {
@@ -1485,6 +1493,20 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   transition: opacity .18s ease, transform .24s cubic-bezier(.2, .7, .3, 1);
   pointer-events: none; z-index: 3;
 }
+.ta-bubble__greet { display: none; }
+.ta-bubble__greet em {
+  display: block; margin-top: 9px; font-style: normal;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--terracotta);
+}
+/* Elle prend la parole trois secondes après l'arrivée. */
+.ta.is-greet .ta-bubble {
+  width: 248px; max-width: 248px; white-space: normal;
+  opacity: 1; transform: none; pointer-events: auto; cursor: pointer;
+}
+.ta.is-greet .ta-bubble::after { top: 26px; }
+.ta.is-greet .ta-bubble__short { display: none; }
+.ta.is-greet .ta-bubble__greet { display: block; }
 .ta-bubble::after {
   content: ""; position: absolute; left: -6px; top: 50%; margin-top: -5.5px;
   width: 11px; height: 11px; background: var(--paper);
@@ -1496,5 +1518,14 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .ta.is-open .ta-bubble { opacity: 0; transform: translateX(-6px) scale(.96); }
 @media (max-width: 640px) {
   .ta-bubble { white-space: normal; width: 168px; font-size: 12px; left: -6px; }
+  .ta.is-greet .ta-bubble {
+    left: 0; top: auto; bottom: calc(100% + 8px);
+    width: min(300px, calc(100vw - 28px)); max-width: none;
+  }
+  .ta.is-greet .ta-bubble::after {
+    left: 34px; top: auto; bottom: -6px; margin-top: 0;
+    border: 0; border-right: 1px solid rgba(18, 52, 44, .10); border-bottom: 1px solid rgba(18, 52, 44, .10);
+    border-radius: 0 0 2px 0;
+  }
   .ta-bubble::after { left: 22px; }
 }

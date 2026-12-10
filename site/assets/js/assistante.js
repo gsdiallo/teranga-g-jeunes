@@ -418,7 +418,11 @@
       '</span>' +
       '<span class="ta-launcher__label">Une question ?</span>' +
     '</button>' +
-    '<p class="ta-bubble" aria-hidden="true">Moi c\'est Aïda, une question ?</p>' +
+    '<p class="ta-bubble" aria-hidden="true">' +
+      '<span class="ta-bubble__short">Moi c\'est Aïda, une question\u00a0?</span>' +
+      '<span class="ta-bubble__greet">Bonjour, je suis Aïda, l\'assistante virtuelle de Téranga-G Jeunes Sénégal. ' +
+        'Comment puis-je vous assister\u00a0?<em>Cliquez ici</em></span>' +
+    '</p>' +
     '<div class="ta-veil" hidden></div>' +
     '<section class="ta-panel" role="dialog" aria-label="Aïda, assistante virtuelle" aria-modal="false" hidden>' +
       '<div class="ta-stage"><img class="ta-stage__img" alt="" hidden></div>' +
@@ -452,6 +456,7 @@
   var imgA = wrap.querySelector(".ta-avatar");
   var imgS = wrap.querySelector(".ta-stage__img");
   var veil = wrap.querySelector(".ta-veil");
+  var bubble = wrap.querySelector(".ta-bubble");
   /* Les poses sont optionnelles : un seul essai, puis on garde la médaille. */
   var POSES = null;
 
@@ -467,6 +472,18 @@
       wrap.classList.add("has-figure");
     }
   }
+  /* Elle prend la parole trois secondes apres son arrivee. */
+  var greetTimer = setTimeout(function () {
+    if (panel.classList.contains("is-open")) return;
+    wrap.classList.add("is-greet");
+  }, 3000);
+  if (bubble) {
+    bubble.addEventListener("click", function () {
+      clearTimeout(greetTimer);
+      openPanel();
+    });
+  }
+
   imgL.addEventListener("load", function () { POSES = true; });
   imgL.addEventListener("error", function () {
     POSES = false;
@@ -557,7 +574,9 @@
     send(input.value);
   });
 
+  var walkTimer = null;
   function openPanel() {
+    wrap.classList.remove("is-greet");
     panel.hidden = false;
     panel.classList.add("is-open");
     var large = window.innerWidth >= 900 && POSES !== false;
@@ -574,6 +593,14 @@
     }
     input.focus();
     layoutPanel();
+    /* Elle arrive en marchant, puis s'installe face au visiteur. */
+    if (POSES !== false) {
+      setFigure("marche");
+      clearTimeout(walkTimer);
+      walkTimer = setTimeout(function () {
+        if (panel.classList.contains("is-open")) setFigure("debout");
+      }, 1600);
+    }
   }
   function closePanel() {
     panel.classList.remove("is-open");
