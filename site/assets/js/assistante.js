@@ -581,6 +581,7 @@
     panel.classList.add("is-open");
     var large = window.innerWidth >= 900 && POSES !== false;
     panel.classList.toggle("is-sheet", large);
+    fitPanel();
     if (veil) veil.hidden = !large;
     launcher.setAttribute("aria-expanded", "true");
     wrap.classList.add("is-open");
@@ -652,7 +653,22 @@
       : Math.min(r.bottom + 14, Math.max(10, window.innerHeight - ph - 10));
     panel.style.top = top + "px";
     panel.style.bottom = "auto";
+    fitPanel();
   }
+  /* Ramène le panneau dans la fenêtre, quelle que soit la position du personnage. */
+  function fitPanel() {
+    if (panel.hidden) return;
+    panel.style.marginLeft = panel.style.marginTop = "";
+    var r = panel.getBoundingClientRect();
+    var dx = 0, dy = 0;
+    if (r.left < 10) dx = 10 - r.left;
+    else if (r.right > window.innerWidth - 10) dx = window.innerWidth - 10 - r.right;
+    if (r.top < 10) dy = 10 - r.top;
+    else if (r.bottom > window.innerHeight - 10) dy = window.innerHeight - 10 - r.bottom;
+    if (dx) panel.style.marginLeft = Math.round(dx) + "px";
+    if (dy) panel.style.marginTop = Math.round(dy) + "px";
+  }
+
   function place(x, y, remember) {
     var b = bounds();
     x = clamp(x, 8, b.maxX);
