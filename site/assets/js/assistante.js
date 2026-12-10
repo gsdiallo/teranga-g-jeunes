@@ -635,15 +635,30 @@
   }
   function layoutPanel() {
     if (panel.hidden) return;
+    var r = wrap.getBoundingClientRect();
     if (panel.classList.contains("is-sheet")) {
-      /* Le panneau large est centré par la feuille de style :
-         les positions calculées pour la version compacte le décaleraient. */
-      panel.style.left = panel.style.top = "";
-      panel.style.right = panel.style.bottom = "";
-      panel.style.height = "";
+      /* Le panneau large se pose à côté du personnage, jamais par-dessus. */
+      var pw = Math.min(960, window.innerWidth - 40);
+      var ph = Math.min(680, window.innerHeight - 48);
+      panel.style.width = pw + "px";
+      panel.style.height = ph + "px";
+      var gauche;
+      if (r.left + r.width / 2 < window.innerWidth / 2) {
+        gauche = r.right + 20;
+        if (gauche + pw > window.innerWidth - 10) gauche = window.innerWidth - 10 - pw;
+      } else {
+        gauche = r.left - 20 - pw;
+        if (gauche < 10) gauche = 10;
+      }
+      gauche = Math.max(10, Math.min(gauche, window.innerWidth - 10 - pw));
+      var haut = Math.max(10, Math.min(r.top, window.innerHeight - 10 - ph));
+      panel.style.left = Math.round(gauche) + "px";
+      panel.style.top = Math.round(haut) + "px";
+      panel.style.right = "auto";
+      panel.style.bottom = "auto";
+      fitPanel();
       return;
     }
-    var r = wrap.getBoundingClientRect();
     var pw = Math.min(392, window.innerWidth - 20);
     var ph = Math.min(600, window.innerHeight - 40);
     panel.style.left = clamp(r.left, 10, Math.max(10, window.innerWidth - pw - 10)) + "px";
