@@ -634,7 +634,14 @@
   }
   function layoutPanel() {
     if (panel.hidden) return;
-    if (panel.classList.contains("is-sheet")) return;
+    if (panel.classList.contains("is-sheet")) {
+      /* Le panneau large est centré par la feuille de style :
+         les positions calculées pour la version compacte le décaleraient. */
+      panel.style.left = panel.style.top = "";
+      panel.style.right = panel.style.bottom = "";
+      panel.style.height = "";
+      return;
+    }
     var r = wrap.getBoundingClientRect();
     var pw = Math.min(392, window.innerWidth - 20);
     var ph = Math.min(600, window.innerHeight - 40);
