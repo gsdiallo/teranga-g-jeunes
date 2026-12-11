@@ -187,8 +187,29 @@ strong { font-weight: 600; }
 .stack-32 > * + * { margin-top: 32px; }
 
 /* 05. EN-TÊTE & NAVIGATION ------------------------------------------------ */
+/* --- Bandeau supérieur (contact + réseaux) ------------------------------ */
+.topbar {
+  position: fixed; inset: 0 0 auto; z-index: 101;
+  background: var(--forest); color: var(--sand);
+  font-family: var(--sans); font-size: 12.5px; letter-spacing: .008em;
+}
+.topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 38px; }
+.topbar__contact { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); }
+.topbar__contact a { display: inline-flex; align-items: center; gap: 8px; color: rgba(243, 236, 223, .84); }
+.topbar__contact a:hover { color: var(--gold); }
+.topbar__contact svg { opacity: .8; flex-shrink: 0; }
+.topbar__right { display: flex; align-items: center; gap: 14px; }
+.topbar__label { color: rgba(243, 236, 223, .55); }
+.topbar__social { display: flex; align-items: center; gap: 11px; }
+.topbar__social a { display: grid; place-items: center; color: rgba(243, 236, 223, .78); }
+.topbar__social a:hover { color: var(--gold); }
+.topbar__lang { display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; padding: 3px; border-radius: 999px; background: rgba(243, 236, 223, .11); }
+.topbar__lang a { padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: .05em; color: rgba(243, 236, 223, .72); }
+.topbar__lang a:hover { color: var(--sand); }
+.topbar__lang a[aria-current="true"] { background: var(--sand); color: var(--forest); }
+
 .header {
-  position: fixed; inset: 0 0 auto; z-index: 100;
+  position: fixed; inset: 0 0 auto; top: 38px; z-index: 100;
   background: rgba(251, 248, 241, .97);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -340,7 +361,6 @@ strong { font-weight: 600; }
   .mega__figure { display: none; }
   .mega__grid { column-gap: 28px; }
 }
-}
 
 /* Menu mobile */
 .burger {
@@ -415,7 +435,7 @@ strong { font-weight: 600; }
 .hero {
   position: relative; min-height: 92svh; display: flex; align-items: flex-end;
   background: var(--forest); color: var(--sand); overflow: hidden;
-  padding-block: 160px 56px;
+  padding-block: 198px 56px;
 }
 .hero__media { position: absolute; inset: 0; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
@@ -455,7 +475,7 @@ strong { font-weight: 600; }
 @keyframes scrollPulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
 
 .hero--page {
-  min-height: 62svh; padding-block: 180px 64px;
+  min-height: 62svh; padding-block: 218px 64px;
   background: var(--forest); position: relative; overflow: hidden;
 }
 .hero--page h1 { max-width: 20ch; }
@@ -1041,7 +1061,7 @@ button.face:hover { transform: translateY(-2px); }
 .cta-band .btn { margin-inline: 6px; }
 
 /* 18bis. ANCRES ----------------------------------------------------------- */
-[id] { scroll-margin-top: 108px; }
+[id] { scroll-margin-top: 146px; }
 
 /* 19. RESPONSIVE ---------------------------------------------------------- */
 @media (max-width: 1100px) {
@@ -1345,7 +1365,7 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 
 /* --- Assistante d'accueil ---------------------------------------------- */
 .ta {
-  position: fixed; left: 24px; top: 96px; z-index: 120;
+  position: fixed; left: 24px; top: 134px; z-index: 90;
   display: flex; flex-direction: column; align-items: flex-start;
   animation: ta-arrivee .5s cubic-bezier(.2, .7, .3, 1) 3s backwards;
 }
@@ -1462,13 +1482,13 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   box-shadow: none; overflow: visible;
   filter: drop-shadow(0 0 14px rgba(251, 248, 241, .40)) drop-shadow(0 12px 18px rgba(14, 33, 28, .30));
 }
-.ta.has-figure .ta-launcher__img { width: auto; height: 168px; object-fit: contain; }
+.ta.has-figure .ta-launcher__img { width: auto; height: 205px; object-fit: contain; }
 .ta.has-figure .ta-launcher:hover .ta-launcher__fig { box-shadow: none; transform: translateY(-3px); }
 .ta.has-figure .ta-launcher__label { margin-top: -6px; }
 
 @media (max-width: 640px) {
   .ta.has-figure .ta-launcher__fig,
-  .ta.has-figure .ta-launcher__img { width: auto; height: 118px; }
+  .ta.has-figure .ta-launcher__img { width: auto; height: 144px; }
 }
 
 @media (max-width: 640px) {
@@ -1566,13 +1586,20 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 @media (max-width: 640px) {
   .ta-bubble { white-space: normal; width: 168px; font-size: 12px; left: -6px; }
   .ta.is-greet .ta-bubble {
-    left: 0; top: auto; bottom: calc(100% + 8px);
-    width: min(300px, calc(100vw - 28px)); max-width: none;
+    left: calc(100% + 10px); top: 6px; bottom: auto;
+    width: min(270px, calc(100vw - 96px)); max-width: none;
   }
   .ta.is-greet .ta-bubble::after {
-    left: 34px; top: auto; bottom: -6px; margin-top: 0;
-    border: 0; border-right: 1px solid rgba(18, 52, 44, .10); border-bottom: 1px solid rgba(18, 52, 44, .10);
-    border-radius: 0 0 2px 0;
+    left: -6px; top: 32px; bottom: auto; margin-top: 0;
+    border: 0; border-left: 1px solid rgba(18, 52, 44, .10); border-bottom: 1px solid rgba(18, 52, 44, .10);
+    border-radius: 0 0 0 2px;
   }
   .ta-bubble::after { left: 22px; }
+}
+
+
+/* --- Bandeau masqué sur mobile ------------------------------------------ */
+@media (max-width: 860px) {
+  .topbar { display: none; }
+  .header { top: 0; }
 }
