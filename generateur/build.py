@@ -27,25 +27,51 @@ ARROW = """<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 1
 
 NAV = [
     ("association", "L'association", "a-propos.html", [
-        ("Qui sommes-nous", "a-propos.html"),
-        ("Vision, mission, valeurs", "a-propos.html#vision"),
-        ("Gouvernance", "a-propos.html#gouvernance"),
-        ("Le bureau exécutif", "a-propos.html#equipe"),
-        ("Notre équipe", "equipe.html"),
-        ("France – Sénégal", "a-propos.html#deux-rives"),
-        ("Protection de l'enfance", "protection-enfance.html"),
-        ("Questions fréquentes", "faq.html"),
-        ("Documents & transparence", "impact.html#documents"),
-    ]),
+        ("L'association", [
+            ("Qui sommes-nous", "a-propos.html",
+             "Deux associations, un même projet, depuis juin 2025."),
+            ("Vision, mission, valeurs", "a-propos.html#vision",
+             "La jeunesse est la première force de transformation d'un pays."),
+            ("Gouvernance", "a-propos.html#gouvernance",
+             "Un conseil d'administration, des règles écrites, des mandats datés."),
+            ("Le bureau exécutif", "a-propos.html#equipe",
+             "Quatre fonctions, quatre responsabilités nommées."),
+        ]),
+        ("Équipe et protection", [
+            ("Notre équipe", "equipe.html",
+             "Vingt-huit professionnels, du veilleur de nuit à la coordinatrice."),
+            ("Protection de l'enfance", "protection-enfance.html",
+             "Une charte opposable, un point focal, un canal de signalement."),
+        ]),
+        ("S'informer", [
+            ("France – Sénégal", "a-propos.html#deux-rives",
+             "Lyon et Dakar, une seule chaîne de décision."),
+            ("Questions fréquentes", "faq.html",
+             "Dix questions, dix réponses courtes."),
+            ("Documents & transparence", "impact.html#documents",
+             "Statuts, rapport d'activité, comptes : tout est en ligne."),
+        ]),
+    ], "Toute l'association"),
     ("programmes", "Programmes", "programmes.html", [
-        ("Séjours de rupture", "sejours-de-rupture.html"),
-        ("Éducation, formation & sport", "programmes.html#education"),
-        ("Prévention & bienveillance", "programmes.html#prevention"),
-        ("Santé communautaire", "programmes.html#sante"),
-        ("Citoyenneté & engagement", "programmes.html#citoyennete"),
-        ("Altérité & interculturalité", "programmes.html#alterite"),
-        ("Résilience économique des jeunes", "programmes.html#resilience"),
-    ]),
+        ("Le dispositif", [
+            ("Séjours de rupture", "sejours-de-rupture.html",
+             "Deux lieux de vie, quatorze jeunes, six mois renouvelables."),
+        ]),
+        ("Les six axes", [
+            ("Éducation, formation & sport", "programmes.html#education",
+             "Scolarité, orientation, académie Xamtu-Xamlé, Baby Basket."),
+            ("Prévention & bienveillance", "programmes.html#prevention",
+             "Repérer tôt, encadrer, proposer une autre trajectoire."),
+            ("Santé communautaire", "programmes.html#sante",
+             "Soins de proximité, prévention, accompagnement des familles."),
+            ("Citoyenneté & engagement", "programmes.html#citoyennete",
+             "Apprendre à prendre sa place dans la cité."),
+            ("Altérité & interculturalité", "programmes.html#alterite",
+             "Rencontrer l'autre, comprendre la différence."),
+            ("Résilience économique des jeunes", "programmes.html#resilience",
+             "Un métier, un revenu, une place dans la chaîne de production."),
+        ]),
+    ], "Tous les programmes"),
 ]
 
 
@@ -100,33 +126,41 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261211a"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261211b"   # à incrémenter à chaque modification de site.css
 
 
 def header(active=""):
     items = ""
-    for key, label, href, links in NAV:
+    for key, label, href, groupes, lien_pied in NAV:
         cur = ' aria-current="page"' if active == key else ""
-        cols = "".join(
-            f'<li><a class="mega__link" href="{u}"><span class="mega__num">{i:02d}</span>{t}</a></li>'
-            for i, (t, u) in enumerate(links, 1)
-        )
+        blocs = ""
+        for titre_groupe, liens in groupes:
+            cartes = "".join(
+                f'<li><a class="mega__item" href="{u}">'
+                f'<span class="mega__name">{tt}</span>'
+                f'<span class="mega__desc">{dd}</span></a></li>'
+                for tt, u, dd in liens
+            )
+            blocs += f'<p class="mega__caption">{titre_groupe}</p><ul class="mega__grid">{cartes}</ul>'
         aside_img = "assets/img/peche.webp" if key == "association" else "assets/img/classe.webp"
+        aside_eye = "Le cabinet" if key == "association" else "Nos programmes"
         aside_txt = ("Deux associations, un même projet éducatif et thérapeutique."
-                     if key == "association" else "Sept axes, un seul objectif : qu'aucun jeune ne reste sans recours.")
+                     if key == "association" else "Sept axes, un seul objectif : " 
+                     "qu'aucun jeune ne reste sans recours.")
         items += f"""
       <li class="nav__item nav__item--has-mega">
         <a class="nav__link" href="{href}" aria-expanded="false"{cur}>{label}
           <svg class="nav__caret" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
         </a>
         <div class="mega" role="group" aria-label="{label}">
-          <div>
-            <ul class="mega__cols">{cols}</ul>
+          <div class="mega__panel">
+            {blocs}
+            <a class="mega__more" href="{href}">{lien_pied} {ARROW}</a>
           </div>
           <a class="mega__figure" href="{href}" tabindex="-1">
             <img src="{aside_img}" alt="" width="640" height="800" loading="lazy">
             <span class="mega__overlay">
-              <span class="mega__caption">Explorer</span>
+              <span class="mega__eyebrow">{aside_eye}</span>
               <span class="mega__title">{aside_txt}</span>
             </span>
           </a>
