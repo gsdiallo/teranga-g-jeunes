@@ -118,13 +118,15 @@ def header(active=""):
         </a>
         <div class="mega" role="group" aria-label="{label}">
           <div>
-            <p class="mega__caption">Explorer</p>
             <ul class="mega__cols">{cols}</ul>
           </div>
-          <div class="mega__aside">
-            <a class="mega__figure" href="{href}" tabindex="-1"><img src="{aside_img}" alt="" width="640" height="480" loading="lazy"></a>
-            <p class="mega__title">{aside_txt}</p>
-          </div>
+          <a class="mega__figure" href="{href}" tabindex="-1">
+            <img src="{aside_img}" alt="" width="640" height="800" loading="lazy">
+            <span class="mega__overlay">
+              <span class="mega__caption">Explorer</span>
+              <span class="mega__title">{aside_txt}</span>
+            </span>
+          </a>
         </div>
       </li>"""
     impact_cur = ' aria-current="page"' if active == "impact" else ""
