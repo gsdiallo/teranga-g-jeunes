@@ -126,7 +126,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261211d"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261211e"   # à incrémenter à chaque modification de site.css
 
 
 def header(active=""):
