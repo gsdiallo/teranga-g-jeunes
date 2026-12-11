@@ -90,7 +90,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <meta name="twitter:image" content="{SITE_URL}/assets/img/{og}">
 {preload}<link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261129b">
+<link rel="stylesheet" href="assets/css/site.css?v={CSS_V}">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js" defer></script>
@@ -98,6 +98,9 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
+
+
+CSS_V = "20261211a"   # à incrémenter à chaque modification de site.css
 
 
 def header(active=""):
