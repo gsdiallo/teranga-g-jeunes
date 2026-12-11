@@ -126,10 +126,15 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261211e"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261212a"   # à incrémenter à chaque modification de site.css
 
 
-def header(active=""):
+EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
+          "programmes.html": "en/programmes.html", "impact.html": "en/impact.html",
+          "agir.html": "en/get-involved.html", "contact.html": "en/contact.html"}
+
+
+def header(active="", slug="index.html"):
     items = ""
     for key, label, href, groupes, lien_pied in NAV:
         cur = ' aria-current="page"' if active == key else ""
@@ -190,7 +195,7 @@ def header(active=""):
         <a href="#" aria-label="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>
         <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.5a2.6 2.6 0 00-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.8.5A2.6 2.6 0 002.4 7.5 27 27 0 002 12a27 27 0 00.4 4.5 2.6 2.6 0 001.8 1.8c1.7.5 7.8.5 7.8.5s6.1 0 7.8-.5a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.5zM10 15V9l5.2 3z"/></svg></a>
       </div>
-      <span class="topbar__lang"><a href="#" aria-current="true">FR</a><a href="#">EN</a><a href="#">AR</a></span>
+      <span class="topbar__lang"><a href="{slug}" aria-current="true">FR</a><a href="{EN_MAP.get(slug, 'en/index.html')}">EN</a></span>
     </div>
   </div>
 </div>
@@ -389,7 +394,7 @@ def _versionner_photos(html):
 
 
 def page(title, desc, slug, body, active="", og="hero-og.webp", preload_hero=False, noindex=False):
-    html = head(title, desc, slug, og, preload_hero, noindex) + header(active) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
+    html = head(title, desc, slug, og, preload_hero, noindex) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
     html = _versionner_photos(appliquer_contenu(slug, html))
     out = SITE / slug
     out.write_text(html, encoding="utf-8")
@@ -3030,5 +3035,17 @@ def main():
         print(f"  écrit  {p.name:28s} {p.stat().st_size/1024:6.1f} Ko")
 
 
+def _build_en():
+    """Construit site/en/ après la version française."""
+    try:
+        import build_en
+        build_en.main()
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        print("  version anglaise : ECHEC —", e)
+        traceback.print_exc()
+
+
 if __name__ == "__main__":
     main()
+    _build_en()

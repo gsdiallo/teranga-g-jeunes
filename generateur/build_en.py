@@ -1,0 +1,618 @@
+# -*- coding: utf-8 -*-
+"""
+Version anglaise du site — construite dans site/en/.
+
+Six pages : home, about, programmes, impact, get-involved, contact.
+Le gabarit (en-tête, pied de page, feuille de style) est le même que la
+version française ; seuls les textes et les chemins changent (../assets/).
+"""
+
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+SITE = HERE.parent / "site"
+EN = SITE / "en"
+
+SITE_URL = "https://teranga-g-jeunes.org"
+CSS_V = "20261212a"
+ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+         'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
+         'stroke-linejoin="round"/></svg>')
+
+# page anglaise -> page française correspondante
+PAIRES = {
+    "index.html": "index.html",
+    "about.html": "a-propos.html",
+    "programmes.html": "programmes.html",
+    "impact.html": "impact.html",
+    "get-involved.html": "agir.html",
+    "contact.html": "contact.html",
+}
+
+NAV_EN = [
+    ("about", "About", "about.html", [
+        ("THE ASSOCIATION", [
+            ("Who we are", "about.html#who", "Two associations, one project, since June 2025."),
+            ("Vision and values", "about.html#vision", "Young people are a country's first force for change."),
+            ("Governance", "about.html#governance", "A board, written rules, dated mandates."),
+        ]),
+        ("PROTECTION", [
+            ("Child protection", "about.html#protection", "A written policy, a focal point, a reporting channel."),
+            ("France – Senegal", "about.html#rives", "Lyon and Dakar, a single chain of decision."),
+        ]),
+    ], ("More about us", "about.html")),
+    ("programmes", "Programmes", "programmes.html", [
+        ("THE DISPOSITIVE", [
+            ("Residential break programmes", "programmes.html#sejours", "Two homes, fourteen young people, six renewable months."),
+        ]),
+        ("THE SEVEN AREAS", [
+            ("Education, training and sport", "programmes.html#education", "Schooling, guidance, the Xamtu-Xamlé academy."),
+            ("Prevention and safeguarding", "programmes.html#prevention", "Spot early, support, open another path."),
+            ("Community health", "programmes.html#health", "Close care, screening, families."),
+            ("Citizenship and engagement", "programmes.html#citizenship", "Learning to take one's place in the city."),
+            ("Otherness and interculturality", "programmes.html#otherness", "Meeting the other as a method."),
+            ("Economic resilience", "programmes.html#resilience", "A trade, an income, a place in the economy."),
+        ]),
+    ], ("All programmes", "programmes.html")),
+    ("impact", "Impact", "impact.html", None, None),
+    ("get-involved", "Get involved", "get-involved.html", None, None),
+    ("contact", "Contact", "contact.html", None, None),
+]
+
+
+# --------------------------------------------------------------------------
+# Gabarit
+# --------------------------------------------------------------------------
+def head(title, desc, slug):
+    canonical = f"{SITE_URL}/en/{'' if slug == 'index.html' else slug}"
+    fr = PAIRES.get(slug, "index.html")
+    return f"""<!-- Téranga-G Jeunes Sénégal — English version -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | Téranga-G Jeunes Sénégal</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#12342C">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="fr" href="{SITE_URL}/{'' if fr == 'index.html' else fr}">
+<link rel="alternate" hreflang="en" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Téranga-G Jeunes Sénégal">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="{canonical}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE_URL}/assets/img/hero-og-marque.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v={CSS_V}">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/img/favicon.png">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Skip to content</a>"""
+
+
+def topbar(slug):
+    fr = PAIRES.get(slug, "index.html")
+    fr_href = "index.html" if fr == "index.html" else fr
+    return f"""
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__contact">
+      <a href="mailto:gorgui.diallo@teranga-g-jeunes.org">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6" stroke-linecap="round"/></svg>
+        gorgui.diallo@teranga-g-jeunes.org
+      </a>
+      <a href="tel:+221338017178">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 006.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 014.2 5.5c0-1.1.9-2 2-2z" stroke-linejoin="round"/></svg>
+        +221 33 801 7178
+      </a>
+    </div>
+    <div class="topbar__right">
+      <span class="topbar__label">Follow us:</span>
+      <div class="topbar__social">
+        <a href="#" aria-label="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.14v2.31H7.5V14h2.76v8h3.24z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.5a2.6 2.6 0 00-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.8.5A2.6 2.6 0 002.4 7.5 27 27 0 002 12a27 27 0 00.4 4.5 2.6 2.6 0 001.8 1.8c1.7.5 7.8.5 7.8.5s6.1 0 7.8-.5a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.5zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+      <span class="topbar__lang"><a href="{fr_href}">FR</a><a href="#" aria-current="true">EN</a></span>
+    </div>
+  </div>
+</div>"""
+
+
+def header(active, slug):
+    items = ""
+    for key, label, href, groupes, pied in NAV_EN:
+        cur = ' aria-current="page"' if active == key else ""
+        if groupes:
+            blocs = ""
+            for titre, liens in groupes:
+                cartes = "".join(
+                    f'<li><a class="mega__item" href="{u}">'
+                    f'<span class="mega__name">{tt}</span>'
+                    f'<span class="mega__desc">{dd}</span></a></li>'
+                    for tt, u, dd in liens
+                )
+                blocs += f'<p class="mega__caption">{titre}</p><ul class="mega__grid">{cartes}</ul>'
+            items += f"""
+      <div class="nav__item nav__item--has-mega">
+        <a class="nav__link" href="{href}"{cur}>{label}
+          <svg class="nav__chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round"/></svg>
+        </a>
+        <div class="mega">
+          <div class="mega__panel">
+            {blocs}
+            <a class="mega__more" href="{pied[1]}">{pied[0]} {ARROW}</a>
+          </div>
+          <a class="mega__figure" href="{href}">
+            <img src="../assets/img/groupe.webp" alt="" width="700" height="900" loading="lazy">
+            <span class="mega__overlay">
+              <span class="mega__eyebrow">TÉRANGA-G</span>
+              <span class="mega__title">Seven areas, one objective: no young person left without a path.</span>
+            </span>
+          </a>
+        </div>
+      </div>"""
+        else:
+            items += f'\n      <div class="nav__item"><a class="nav__link" href="{href}"{cur}>{label}</a></div>'
+
+    return f"""{topbar(slug)}
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home">
+      <img class="brand__logo" src="../assets/img/logo-color-compact.png" alt="" aria-hidden="true" width="496" height="140">
+    </a>
+    <nav class="nav" aria-label="Main navigation">{items}
+    </nav>
+    <div class="header__actions">
+      <a class="btn" href="get-involved.html#donate">Donate {ARROW}</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__top">
+    <a class="brand" href="index.html"><img class="brand__logo" src="../assets/img/logo-color-compact.png" alt="Téranga-G Jeunes Sénégal" width="496" height="140"></a>
+    <button class="drawer__close" aria-label="Close menu">&times;</button>
+  </div>
+  <nav class="drawer__nav" aria-label="Mobile navigation">
+    <a href="about.html">About <span>01</span></a>
+    <a href="programmes.html">Programmes <span>02</span></a>
+    <a href="impact.html">Impact <span>03</span></a>
+    <a href="get-involved.html">Get involved <span>04</span></a>
+    <a href="contact.html">Contact <span>05</span></a>
+  </nav>
+  <a class="btn drawer__cta" href="get-involved.html#donate">Donate {ARROW}</a>
+  <div class="drawer__foot"><a href="index.html">Français</a></div>
+</div>"""
+
+
+def footer():
+    return f"""
+<footer class="footer">
+  <img class="footer__mark" src="../assets/img/logo-sand.png" alt="" aria-hidden="true" loading="lazy">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="../assets/img/logo-color-compact.png" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
+        <p class="footer__tagline">Senegalese association for education, health and the protection of children and young people. The Senegalese branch of Téranga-G Jeunes (Lyon, France).</p>
+        <p class="small" style="margin-top:18px;color:rgba(243,236,223,.55)">Résidence Amina, SIPRES II Prolongé<br>Sud Foire — Dakar, Senegal<br>
+        <a href="tel:+221338017178">+221 33 801 7178</a> · <a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a></p>
+      </div>
+      <div>
+        <h3>The association</h3>
+        <ul>
+          <li><a href="about.html#who">Who we are</a></li>
+          <li><a href="about.html#vision">Vision and values</a></li>
+          <li><a href="about.html#governance">Governance</a></li>
+          <li><a href="about.html#protection">Child protection</a></li>
+          <li><a href="about.html#rives">France – Senegal</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Programmes</h3>
+        <ul>
+          <li><a href="programmes.html#sejours">Residential break programmes</a></li>
+          <li><a href="programmes.html#education">Education, training and sport</a></li>
+          <li><a href="programmes.html#prevention">Prevention and safeguarding</a></li>
+          <li><a href="programmes.html#health">Community health</a></li>
+          <li><a href="programmes.html#citizenship">Citizenship and engagement</a></li>
+          <li><a href="programmes.html#otherness">Otherness and interculturality</a></li>
+          <li><a href="programmes.html#resilience">Economic resilience</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Act</h3>
+        <ul>
+          <li><a href="get-involved.html#donate">Donate</a></li>
+          <li><a href="get-involved.html#volunteer">Volunteer</a></li>
+          <li><a href="get-involved.html#partners">Become a partner</a></li>
+          <li><a href="get-involved.html#companies">Companies and foundations</a></li>
+        </ul>
+        <div class="footer__social" style="margin-top:18px">
+          <a href="#" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.14v2.31H7.5V14h2.76v8h3.24z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Association Téranga-G Jeunes Sénégal — Dakar. All rights reserved.</p>
+      <p><a href="{SITE_URL}/mentions-legales.html">Legal notice (FR)</a> · <a href="{SITE_URL}/confidentialite.html">Privacy (FR)</a> · <a href="{SITE_URL}/">Version française</a></p>
+    </div>
+  </div>
+</footer>"""
+
+
+def page(title, desc, slug, body, active=""):
+    html = head(title, desc, slug) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
+    EN.mkdir(parents=True, exist_ok=True)
+    (EN / slug).write_text(html, encoding="utf-8")
+
+
+def cta(title, text, primary=("Donate", "get-involved.html#donate"),
+        secondary=("Become a partner", "get-involved.html#partners")):
+    return f"""
+<section class="cta-band">
+  <div class="container">
+    <p class="eyebrow eyebrow--light" style="justify-content:center">Take action</p>
+    <h2>{title}</h2>
+    <p class="lede lede--light">{text}</p>
+    <a class="btn" href="{primary[1]}">{primary[0]} {ARROW}</a>
+    <a class="btn btn--ghost" href="{secondary[1]}" style="color:var(--sand)">{secondary[0]}</a>
+  </div>
+</section>"""
+
+
+# --------------------------------------------------------------------------
+# Pages
+# --------------------------------------------------------------------------
+def build_index():
+    stats = "".join(f"""<div class="stat"><div class="stat__num">{n}</div>
+        <div class="stat__label"><strong style="color:var(--sand);display:block;margin-bottom:4px">{lab}</strong>{txt}</div></div>"""
+                    for n, lab, txt in [
+                        ("2", "countries", "Senegal and France, joined in one educational and therapeutic project."),
+                        ("7", "areas of work", "From education to health, from prevention to citizenship."),
+                        ("3", "sites in Senegal", "Dakar (head office), Mbour (outreach), Saly (residential home)."),
+                        ("2026", "first year of action", "Consolidate the foundations, launch the programmes, report back."),
+                    ])
+
+    axes = [
+        ("01", "Residential break programmes", "Leaving daily life behind to rebuild."),
+        ("02", "Education, training and sport", "School, training and sport as routes to independence."),
+        ("03", "Prevention and safeguarding", "Sport, music and theatre as education."),
+        ("04", "Community health", "Screen earlier, support better: mental health and neurodevelopment."),
+        ("05", "Citizenship and engagement", "Youth clubs that speak up."),
+        ("06", "Otherness and interculturality", "Meeting the other as a method."),
+        ("07", "Economic resilience", "Train, fund, integrate: a local economy that keeps its young people."),
+    ]
+    cartes = "".join(f"""<a class="card reveal" href="programmes.html">
+        <figure class="card__figure"><span class="card__num">{n}</span></figure>
+        <div class="card__body"><h3 class="card__title">{t}</h3><p class="card__text">{d}</p></div></a>""" for n, t, d in axes)
+
+    actions = "".join(f"""<a class="action reveal" href="{h}">
+        <h3>{t}</h3><p>{d}</p><span class="action__link">Learn more {ARROW}</span></a>"""
+                      for t, d, h in [
+                          ("Donate", "A one-off or regular gift, allocated to programmes and approved by the general assembly.", "get-involved.html#donate"),
+                          ("Volunteer", "Time, a skill: tutoring, communication, accounting, fieldwork.", "get-involved.html#volunteer"),
+                          ("Become a partner", "Local authorities, schools, health centres, associations: build shared answers.", "get-involved.html#partners"),
+                          ("Companies and foundations", "Financial or in-kind support, skills: attach your organisation to a legible project.", "get-involved.html#companies"),
+                      ])
+
+    body = f"""
+<section class="hero">
+  <div class="hero__media"><img src="../assets/img/hero.webp" alt="" width="2200" height="1240" fetchpriority="high" decoding="async"></div>
+  <div class="hero__grain"></div>
+  <div class="container hero__inner">
+    <p class="eyebrow eyebrow--light">Dakar · Mbour · Saly — Senegal</p>
+    <h1 class="hero__title">Welcome every young person, <em>without condition</em>.</h1>
+    <p class="hero__lead">Education, health, protection and citizenship: we stand beside children and adolescents whose lives have been fractured, with one conviction — young people are a country's first force for change.</p>
+    <div class="hero__actions">
+      <a class="btn" href="programmes.html">Discover our programmes {ARROW}</a>
+      <a class="btn btn--ghost" href="get-involved.html#donate" style="color:var(--sand)">Support the association</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight bg-forest">
+  <div class="container"><div class="stats">{stats}</div></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="h2">Téranga is not a word: it is a way of welcoming.</h2>
+      </div>
+      <p class="lede">Born in Dakar on 12 June 2025, Téranga-G Jeunes Sénégal is the Senegalese branch of Téranga-G Jeunes, based in Lyon. Two associations, one educational and therapeutic project, run simultaneously in both countries.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-sand">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Our work</p>
+        <h2 class="h2">Seven areas, one objective.</h2>
+      </div>
+      <p class="lede">Our seven programmes are not seven silos: they form a single path. School and vocational training open the way; sport builds confidence; economic resilience prepares a trade and an income.</p>
+    </div>
+    <div class="cards">{cartes}</div>
+  </div>
+</section>
+
+<section class="section section--tight bg-sand">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">Act</p><h2 class="h2">Your support opens doors.</h2>
+    </div></div>
+    <div class="actions">{actions}</div>
+  </div>
+</section>
+{cta("Your support opens doors.", "A gift, a skill, a partnership: every contribution becomes time of welcome, hours of class, care.")}"""
+    page("Home", "Senegalese association for education, health, protection and citizenship, for children and young people in Dakar, Mbour and Saly.", "index.html", body)
+
+
+def build_about():
+    body = f"""
+<section class="page-hero">
+  <div class="page-hero__media"><img src="../assets/img/bibliotheque.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">About</span></nav>
+    <p class="eyebrow eyebrow--light">The association</p>
+    <h1>Two associations, one project.</h1>
+    <p class="lede lede--light">Téranga-G Jeunes has worked since 2020 in Lyon with children placed by French child protection services. Its Senegalese branch, created in Dakar in June 2025, runs the same educational and therapeutic project in Senegal.</p>
+  </div>
+</section>
+
+<section class="section" id="who">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text"><p class="eyebrow">Who we are</p><h2 class="h2">A Senegalese association, rooted in two countries.</h2></div>
+      <p class="lede">We welcome children entrusted to us, adolescents in crisis and vulnerable young adults — those whom illness, family breakdown or violence have pushed away from school and from care.</p>
+    </div>
+    <p class="lede" style="margin-top:26px">We work within the framework of the International Convention on the Rights of the Child, with particular attention to young people with complex needs. Our method is simple: a stable home, adults who stay, and a project that belongs to the young person.</p>
+  </div>
+</section>
+
+<section class="section section--tight bg-sand" id="vision">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text"><p class="eyebrow">Vision and values</p><h2 class="h2">Dignity, evidence, continuity.</h2></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="card__body"><h3 class="card__title">Dignity</h3><p class="card__text">We show young people who act, never misery in close-up. Every photograph and every testimony is authorised.</p></div></div>
+      <div class="card"><div class="card__body"><h3 class="card__title">Evidence</h3><p class="card__text">Every figure is sourced. Every promise is kept, or explained. Our accounts are published each year.</p></div></div>
+      <div class="card"><div class="card__body"><h3 class="card__title">Continuity</h3><p class="card__text">Young people are accompanied over months, not sessions. The same adults, from arrival to exit.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="governance">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text"><p class="eyebrow">Governance</p><h2 class="h2">Written rules, dated mandates.</h2></div>
+      <p class="lede">A board of directors, an executive committee of four office holders, an annual general assembly. Statutes filed in Dakar, a recognised association (receipt No. 022593).</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="protection">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text"><p class="eyebrow">Child protection</p><h2 class="h2">A written policy, a focal point, a reporting channel.</h2></div>
+      <p class="lede">The confidence young people place in us is the first condition of any educational action. Our protection policy is binding on everyone acting in the association's name.</p>
+    </div>
+    <p class="lede" style="margin-top:24px">To report a concern: <a href="mailto:protection@teranga-g-jeunes.org">protection@teranga-g-jeunes.org</a> — or by telephone on +221 33 801 7178, asking for the protection focal point.</p>
+  </div>
+</section>
+
+<section class="section section--tight bg-forest" id="rives">
+  <div class="container">
+    <p class="eyebrow eyebrow--light">France – Senegal</p>
+    <h2 class="h2" style="color:var(--sand)">One chain of decision, two legal frameworks.</h2>
+    <p class="lede lede--light">Actions carried out in France fall under French regulation; actions in Senegal under Senegalese regulation, in particular for human resources. This rigour is what makes the arrangements legible to the services that entrust young people to us.</p>
+  </div>
+</section>
+{cta("Come and see.", "A visit, a conversation, a question about our methods: we answer within 48 hours.")}"""
+    page("About", "Who we are, our vision, our governance and our child protection policy.", "about.html", body, "about")
+
+
+def build_programmes():
+    blocs = [
+        ("sejours", "01", "Residential break programmes", "Two homes of seven places each, fourteen young people aged 10 to 21, a six-month renewable pathway.", "The programme takes a young person away from a dangerous environment, offers a breathing space, then works on remobilisation — schooling, activities, a project."),
+        ("education", "02", "Education, training and sport", "Schooling, catch-up, guidance, vocational training.", "The Xamtu-Xamlé academy, the sport-studies section and Baby Basket use sport as a tool for integration and social recognition."),
+        ("prevention", "03", "Prevention and safeguarding", "Spot early, support, offer another path.", "The street must not be the only option. Sport, music and theatre give young people a place to be seen and heard."),
+        ("health", "04", "Community health", "Close care, prevention, support for families.", "The TÀMBALI project works on mental health and neurodevelopment: screening, referral, and support for families in Mbour and Saly."),
+        ("citizenship", "05", "Citizenship and engagement", "Rights, duties, engagement: learning to take one's place in the city.", "Youth clubs give young people a voice, and adults the obligation to listen."),
+        ("otherness", "06", "Otherness and interculturality", "Meeting the other, understanding difference, living together.", "The exact opposite of relegation: exchanges between Lyon and Dakar, shared projects, a common culture."),
+        ("resilience", "07", "Economic resilience", "A trade, an income, a place in the production chain: leaving assistance behind and standing on one's own.", "Training, micro-finance and support towards employment for young people who cannot or will not return to school."),
+    ]
+    cartes = "".join(f"""<article class="card reveal" id="{cle}">
+        <div class="card__body">
+          <span class="card__num">{num}</span>
+          <h2 class="card__title" style="margin-top:10px">{titre}</h2>
+          <p class="card__text">{resume}</p>
+          <p class="card__text" style="margin-top:12px">{detail}</p>
+        </div></article>""" for cle, num, titre, resume, detail in blocs)
+
+    body = f"""
+<section class="page-hero">
+  <div class="page-hero__media"><img src="../assets/img/classe.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">Programmes</span></nav>
+    <p class="eyebrow eyebrow--light">Our programmes</p>
+    <h1>Seven areas, one path.</h1>
+    <p class="lede lede--light">School and training open the way; sport builds confidence; economic resilience prepares a trade. Around this base, health, prevention, citizenship and otherness keep the young person standing.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">The programme</p><h2 class="h2">Residential break programmes.</h2>
+    </div>
+    <p class="lede">Two homes of seven places each — two reserved for occasional respite — fourteen young people aged 10 to 21 under a protection measure, and a six-month renewable pathway between Savoie and the Petite Côte.</p></div>
+    <p class="lede" style="margin-top:22px">The name says the essential: a comet traces its path and disappears; Sisyphus starts again every day. Our work is to make sure the young person does not have to start again alone.</p>
+  </div>
+</section>
+
+<section class="section bg-sand">
+  <div class="container"><div class="cards">{cartes}</div></div>
+</section>
+{cta("Support a programme.", "Each programme has a cost, and each cost has a use: meals, schooling, care, a teacher's salary.")}"""
+    page("Programmes", "Residential break programmes, education and sport, prevention, community health, citizenship, otherness, economic resilience.", "programmes.html", body, "programmes")
+
+
+def build_impact():
+    body = f"""
+<section class="page-hero">
+  <div class="page-hero__media"><img src="../assets/img/horizon.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">Impact</span></nav>
+    <p class="eyebrow eyebrow--light">Impact</p>
+    <h1>What we change, and how we prove it.</h1>
+    <p class="lede lede--light">Numbers, documents, accounts. We publish what we do, what it costs and what it produces — including what does not work.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">2026</p><h2 class="h2">A first year of foundations.</h2>
+    </div>
+    <p class="lede">2026 is the year the association consolidates its foundations, launches its programmes and sets up its reporting. We would rather publish a small, true number than a large, uncertain one.</p></div>
+    <div class="cards" style="margin-top:34px">
+      <div class="card"><div class="card__body"><h3 class="card__title">14 places</h3><p class="card__text">Two homes of seven places, in Savoie and on the Petite Côte.</p></div></div>
+      <div class="card"><div class="card__body"><h3 class="card__title">28 professionals</h3><p class="card__text">From the night watchman to the coordinator: one team, two countries.</p></div></div>
+      <div class="card"><div class="card__body"><h3 class="card__title">100% allocated</h3><p class="card__text">Gifts are allocated to programmes approved by the general assembly, and a receipt is issued.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight bg-sand">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">Transparency</p><h2 class="h2">Documents, accounts, reports.</h2>
+    </div>
+    <p class="lede">Statutes, activity report, accounts: the reference documents are published in French on the French site.</p></div>
+    <p style="margin-top:24px"><a class="btn" href="{SITE_URL}/transparence.html">Transparency (FR) {ARROW}</a></p>
+  </div>
+</section>
+{cta("Ask us anything.", "A figure, a method, a doubt: we answer precisely, and in public when the question concerns everyone.")}"""
+    page("Impact", "Our results, our figures and our transparency documents.", "impact.html", body, "impact")
+
+
+def build_get_involved():
+    body = f"""
+<section class="page-hero">
+  <div class="page-hero__media"><img src="../assets/img/mains.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">Get involved</span></nav>
+    <p class="eyebrow eyebrow--light">Get involved</p>
+    <h1>Your support opens doors.</h1>
+    <p class="lede lede--light">A gift, a skill, a partnership: every contribution becomes time of welcome, hours of class, care.</p>
+  </div>
+</section>
+
+<section class="section" id="donate">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">Donate</p><h2 class="h2">A one-off or regular gift.</h2>
+    </div>
+    <p class="lede">Gifts are allocated to the programmes approved by the general assembly. A receipt is issued, whatever the amount. For a transfer, write to us and we will send the association's bank details.</p></div>
+    <p style="margin-top:26px"><a class="btn" href="mailto:gorgui.diallo@teranga-g-jeunes.org?subject=Donation">Write to us to donate {ARROW}</a></p>
+  </div>
+</section>
+
+<section class="section section--tight bg-sand" id="volunteer">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">Volunteer</p><h2 class="h2">Time and skills.</h2>
+    </div>
+    <p class="lede">Tutoring, communication, accounting, fieldwork in Mbour or Dakar: we match what you can offer with what the association needs, and we say clearly when we have nothing to offer you.</p></div>
+  </div>
+</section>
+
+<section class="section" id="partners">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">Partners</p><h2 class="h2">Local authorities, schools, health centres.</h2>
+    </div>
+    <p class="lede">We build shared answers with public and associative partners: referrals, screening, schooling, training. A partnership starts with a conversation, not a convention.</p></div>
+  </div>
+</section>
+
+<section class="section section--tight bg-sand" id="companies">
+  <div class="container">
+    <div class="section-head"><div class="section-head__text">
+      <p class="eyebrow">Companies and foundations</p><h2 class="h2">Attach your organisation to a legible project.</h2>
+    </div>
+    <p class="lede">Financial support, skills-based sponsorship, in-kind gifts. Each programme has a documented cost, a named manager and a report at the end of the year.</p></div>
+  </div>
+</section>
+{cta("Talk to us.", "One hour with the founder, no commitment: we tell you whether we are the right association for what you want to do — or not.")}"""
+    page("Get involved", "Donate, volunteer, become a partner or a corporate supporter of Téranga-G Jeunes Sénégal.", "get-involved.html", body, "get-involved")
+
+
+def build_contact():
+    body = f"""
+<section class="page-hero">
+  <div class="page-hero__media"><img src="../assets/img/marche.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">Contact</span></nav>
+    <p class="eyebrow eyebrow--light">Contact</p>
+    <h1>Write to us, we answer within 48 hours.</h1>
+    <p class="lede lede--light">A question about a gift, a partnership, a young person's situation: one address, and a named person at the other end.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cards">
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Head office</h3>
+        <p class="card__text">Résidence Amina, SIPRES II Prolongé<br>Sud Foire — Dakar, Senegal</p>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Write</h3>
+        <p class="card__text"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br>
+        Protection: <a href="mailto:protection@teranga-g-jeunes.org">protection@teranga-g-jeunes.org</a></p>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Call</h3>
+        <p class="card__text"><a href="tel:+221338017178">+221 33 801 7178</a><br>Monday to Friday, 9 am – 6 pm (GMT)</p>
+      </div></div>
+    </div>
+    <p style="margin-top:34px"><a class="btn" href="mailto:gorgui.diallo@teranga-g-jeunes.org">Write to us {ARROW}</a></p>
+  </div>
+</section>
+{cta("Come and see.", "A visit to Mbour or Dakar can be arranged. We will tell you honestly what can and cannot be shown.")}"""
+    page("Contact", "Contact Téranga-G Jeunes Sénégal: address in Dakar, email and telephone.", "contact.html", body, "contact")
+
+
+def main():
+    EN.mkdir(parents=True, exist_ok=True)
+    build_index()
+    build_about()
+    build_programmes()
+    build_impact()
+    build_get_involved()
+    build_contact()
+    print("  version anglaise : 6 pages dans site/en/")
+
+
+if __name__ == "__main__":
+    main()
