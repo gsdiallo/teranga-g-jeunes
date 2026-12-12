@@ -333,3 +333,28 @@
     video.appendChild(nouvelle);
     activer();
   });
+
+
+/* --- Visionneuse : les photos s'ouvrent au lieu de se telecharger ------ */
+(function () {
+  var boite = document.getElementById("visionneuse");
+  if (!boite) return;
+  var image = boite.querySelector("img");
+
+  document.addEventListener("click", function (e) {
+    var lien = e.target.closest ? e.target.closest("[data-plein]") : null;
+    if (!lien) return;
+    e.preventDefault();
+    var vignette = lien.querySelector("img");
+    image.src = lien.getAttribute("data-plein");
+    image.alt = vignette ? vignette.alt : "";
+    if (typeof boite.showModal === "function") boite.showModal();
+    else boite.setAttribute("open", "");
+  });
+
+  boite.addEventListener("click", function (e) {
+    if (e.target === boite) boite.close();
+  });
+  var fermer = boite.querySelector(".visionneuse__fermer");
+  if (fermer) fermer.addEventListener("click", function () { boite.close(); });
+})();

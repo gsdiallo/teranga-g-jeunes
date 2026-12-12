@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261212a"
+CSS_V = "20261212b"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -91,7 +91,7 @@ def head(title, desc, slug):
 <link rel="stylesheet" href="../assets/css/site.css?v={CSS_V}">
 <link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="../assets/img/favicon.png">
-<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/site.js?v={CSS_V}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Skip to content</a>"""
@@ -99,7 +99,7 @@ def head(title, desc, slug):
 
 def topbar(slug):
     fr = PAIRES.get(slug, "index.html")
-    fr_href = "index.html" if fr == "index.html" else fr
+    fr_href = "../" + fr
     return f"""
 <div class="topbar">
   <div class="container topbar__inner">
@@ -431,49 +431,187 @@ def build_about():
 
 
 def build_programmes():
-    blocs = [
-        ("sejours", "01", "Residential break programmes", "Two homes of seven places each, fourteen young people aged 10 to 21, a six-month renewable pathway.", "The programme takes a young person away from a dangerous environment, offers a breathing space, then works on remobilisation — schooling, activities, a project."),
-        ("education", "02", "Education, training and sport", "Schooling, catch-up, guidance, vocational training.", "The Xamtu-Xamlé academy, the sport-studies section and Baby Basket use sport as a tool for integration and social recognition."),
-        ("prevention", "03", "Prevention and safeguarding", "Spot early, support, offer another path.", "The street must not be the only option. Sport, music and theatre give young people a place to be seen and heard."),
-        ("health", "04", "Community health", "Close care, prevention, support for families.", "The TÀMBALI project works on mental health and neurodevelopment: screening, referral, and support for families in Mbour and Saly."),
-        ("citizenship", "05", "Citizenship and engagement", "Rights, duties, engagement: learning to take one's place in the city.", "Youth clubs give young people a voice, and adults the obligation to listen."),
-        ("otherness", "06", "Otherness and interculturality", "Meeting the other, understanding difference, living together.", "The exact opposite of relegation: exchanges between Lyon and Dakar, shared projects, a common culture."),
-        ("resilience", "07", "Economic resilience", "A trade, an income, a place in the production chain: leaving assistance behind and standing on one's own.", "Training, micro-finance and support towards employment for young people who cannot or will not return to school."),
+    axes = [
+        ("sejours", "01", "Residential break programmes", "horizon.webp",
+         "An educational placement for young people in serious difficulty: violence, school dropout, "
+         "risky behaviour. The aim is to take them away from their usual environment, trigger a positive "
+         "shift, restore trust and build a life plan.",
+         ["Strong cultural immersion: a radical change of bearings, discovering solidarity and respect.",
+          "A structured educational setting: teaching, sport and humanitarian activities.",
+          "Professional supervision: specialist educators, psychological follow-up, coordination with the "
+          "French authorities, under our child protection charter.",
+          "Preparing the return: an end-of-stay review and a plan for reintegration."],
+         "sejours@teranga-g-jeunes.org"),
+        ("education", "02", "Education, training and sport", "classe.webp",
+         "School is the first door back; a trade is the second. Around both, sport gives young people "
+         "a place where they are seen, trusted and held to a standard.",
+         ["Tutoring and return to school, guidance, vocational training.",
+          "The Xamtu-Xamlé basketball academy, opened in Mbour.",
+          "The sport-studies section: school in the morning, training in the afternoon.",
+          "Baby Basket for the youngest and Seniors for the oldest: a pathway, not a trial."],
+         "education@teranga-g-jeunes.org"),
+        ("prevention", "03", "Prevention and safeguarding", "marche.webp",
+         "Spot early, frame, offer another path. The street must not be the only option left to a "
+         "fifteen-year-old.",
+         ["Presence in the neighbourhoods, evenings and weekends.",
+          "Sport, music and theatre workshops: a place to be seen and heard.",
+          "Family mediation and referral to the right service.",
+          "Partnerships with schools, health centres and the social services."],
+         "prevention@teranga-g-jeunes.org"),
+        ("health", "04", "Community health", "mains.webp",
+         "TÀMBALI works on mental health and neurodevelopment with the families of Mbour and Saly: "
+         "screening, referral, and a follow-up that does not stop at the consultation.",
+         ["Screening and referral with health centres.",
+          "Psychological consultations for children and adolescents.",
+          "Parent groups and awareness sessions.",
+          "Training for local professionals."],
+         "sante@teranga-g-jeunes.org"),
+        ("citizenship", "05", "Citizenship and engagement", "groupe.webp",
+         "Learning to take one's place in the city: rights, duties, and the habit of speaking up "
+         "in front of adults.",
+         ["Youth clubs run by the young people themselves.",
+          "Civic projects: clean-ups, awareness campaigns, neighbourhood events.",
+          "Meeting elected officials and institutions.",
+          "A place for girls, who are often the first to be kept at home."],
+         "contact@teranga-g-jeunes.org"),
+        ("otherness", "06", "Otherness and interculturality", "horizon.webp",
+         "Meeting the other, understanding difference, living together: the exact opposite of "
+         "relegation.",
+         ["Exchanges between Lyon and Dakar.",
+          "Shared projects between French and Senegalese young people.",
+          "Languages, cooking, music: culture as a common ground.",
+          "A look at migration that starts from those who live it."],
+         "contact@teranga-g-jeunes.org"),
+        ("resilience", "07", "Economic resilience", "resilience-metiers.webp",
+         "A trade, an income, a place in the production chain: leaving assistance behind and "
+         "standing on one's own.",
+         ["Vocational training: sewing, digital trades, agriculture, fishing, commerce.",
+          "Micro-finance and support towards employment.",
+          "Support for young entrepreneurs.",
+          "A network of local employers and craftspeople."],
+         "resilience@teranga-g-jeunes.org"),
     ]
-    cartes = "".join(f"""<article class="card reveal" id="{cle}">
-        <div class="card__body">
-          <span class="card__num">{num}</span>
-          <h2 class="card__title" style="margin-top:10px">{titre}</h2>
-          <p class="card__text">{resume}</p>
-          <p class="card__text" style="margin-top:12px">{detail}</p>
-        </div></article>""" for cle, num, titre, resume, detail in blocs)
 
-    body = f"""
+    fleche = ('<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" '
+              'stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+    blocs = ""
+    for cle, num, titre, img, lede, points, mail in axes:
+        li = "".join(f"<li>{p}</li>" for p in points)
+        blocs += f"""
+    <section class="axis" id="{cle}">
+      <div class="axis__col">
+        <div class="axis__media reveal"><img src="../assets/img/{img}" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="reveal" style="--d:100ms">
+        <span class="axis__num">Area {num}</span>
+        <h2>{titre}</h2>
+        <p class="lede">{lede}</p>
+        <ul class="checklist">{li}</ul>
+        <p class="axis__contact">Contact: <a href="mailto:{mail}">{mail}</a> &middot; <a href="tel:+221338017178">+221 33 801 1781</a></p>
+        <p style="margin-top:28px"><a class="link-arrow" href="get-involved.html">Support this programme {fleche}</a></p>
+      </div>
+    </section>"""
+
+    basket = [
+        ("basket-equipe", "The Takander team", "Lans Elite tournament, Mbour."),
+        ("basket-groupe", "The sport-studies section", "The players signed for the season."),
+        ("basket-joueur-1", "On the court", "Before the game, on the outdoor court."),
+        ("basket-joueur-2", "Number 25", "The sport-studies jersey."),
+        ("basket-navetanes-equipe", "Navétanes 2026", "The team lined up before a game, in Mbour."),
+        ("basket-navetanes-action", "Under the floodlights", "A group-stage game in the evening."),
+        ("basket-navetanes-duel", "The duel", "Two players, one court."),
+        ("basket-navetanes-match", "Before the restart", "The bench, the crowd, the heat."),
+    ]
+    cartes = "".join(f"""
+          <a class="press-photo" href="#" data-plein="../assets/img/{f}.webp">
+            <img src="../assets/img/{f}.webp" alt="{t}" loading="lazy" decoding="async">
+            <span class="press-photo__cap"><strong>{t}</strong><span>{c}</span></span>
+          </a>""" for f, t, c in basket)
+
+    metiers = [
+        ("resilience-numerique", "Digital trades", "Learning a trade of the future."),
+        ("resilience-agriculture", "Farming", "The land, the country's first employer."),
+        ("resilience-couture", "Sewing workshop", "A skill that makes a living."),
+        ("resilience-marche", "Trade and fishing", "Women at the heart of the local economy."),
+        ("resilience-formation", "Meeting", "Talking to young people where they are."),
+        ("resilience-metiers", "A trade, a future", "Young people at work."),
+    ]
+    cartes2 = "".join(f"""
+          <a class="press-photo" href="#" data-plein="../assets/img/{f}.webp">
+            <img src="../assets/img/{f}.webp" alt="{t}" loading="lazy" decoding="async">
+            <span class="press-photo__cap"><strong>{t}</strong><span>{c}</span></span>
+          </a>""" for f, t, c in metiers)
+
+    return page(
+        "Programmes",
+        "Seven areas of work in Mbour and Saly: residential breaks, education and sport, prevention, "
+        "community health, citizenship, otherness and economic resilience.",
+        "programmes.html",
+        body=f"""
 <section class="page-hero">
   <div class="page-hero__media"><img src="../assets/img/classe.webp" alt="" width="1600" height="900" loading="eager" decoding="async"></div>
   <div class="container page-hero__inner">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">Programmes</span></nav>
     <p class="eyebrow eyebrow--light">Our programmes</p>
-    <h1>Seven areas, one path.</h1>
-    <p class="lede lede--light">School and training open the way; sport builds confidence; economic resilience prepares a trade. Around this base, health, prevention, citizenship and otherness keep the young person standing.</p>
+    <h1 class="page-hero__title">Seven areas, one path.</h1>
+    <p class="page-hero__lead">School and training open the way; sport builds confidence; economic resilience
+    prepares a trade. Around this base, health, prevention, citizenship and otherness keep the young person standing.</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tight">
   <div class="container">
-    <div class="section-head"><div class="section-head__text">
-      <p class="eyebrow">The programme</p><h2 class="h2">Residential break programmes.</h2>
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">How it fits together</p>
+        <h2>One need, one response, one proof.</h2>
+      </div>
+      <div class="reveal" style="--d:120ms">
+        <p class="lede">A young person never arrives with a single problem. The seven areas are not seven
+        silos: they form one pathway, and the same young person is often accompanied on several at once.
+        It is that continuity, more than any single scheme, that produces lasting change.</p>
+        <p style="margin-top:22px"><a class="link-arrow" href="#sejours">Start with the first area {fleche}</a></p>
+      </div>
     </div>
-    <p class="lede">Two homes of seven places each — two reserved for occasional respite — fourteen young people aged 10 to 21 under a protection measure, and a six-month renewable pathway between Savoie and the Petite Côte.</p></div>
-    <p class="lede" style="margin-top:22px">The name says the essential: a comet traces its path and disappears; Sisyphus starts again every day. Our work is to make sure the young person does not have to start again alone.</p>
   </div>
 </section>
+{blocs}
 
-<section class="section bg-sand">
-  <div class="container"><div class="cards">{cartes}</div></div>
+    <section class="section bg-sand" id="sport-etudes">
+      <div class="container">
+        <p class="eyebrow">Sport-studies</p>
+        <h2>The first steps of the academy.</h2>
+        <p class="lede" style="max-width:64ch">Before the Xamtu-Xamlé academy opens, the sport-studies section
+        has entered its team in the Mbour tournaments — Lans Elite, then the Navétanes 2026. Eight images
+        from these first competitions.</p>
+        <div class="press-gallery press-gallery--four">{cartes}
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-sand" id="resilience-images">
+      <div class="container">
+        <p class="eyebrow">In pictures</p>
+        <h2>Work, land, market.</h2>
+        <div class="press-gallery press-gallery--strip">{cartes2}
+        </div>
+      </div>
+    </section>
+
+<section class="cta-band">
+  <div class="container cta-band__inner">
+    <div>
+      <p class="eyebrow eyebrow--light">Get involved</p>
+      <h2>A programme can change a trajectory.</h2>
+      <p>One hour, one skill, one donation: every contribution lands in one of these seven areas.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--solid" href="get-involved.html">Support the association {fleche}</a>
+    </div>
+  </div>
 </section>
-{cta("Support a programme.", "Each programme has a cost, and each cost has a use: meals, schooling, care, a teacher's salary.")}"""
-    page("Programmes", "Residential break programmes, education and sport, prevention, community health, citizenship, otherness, economic resilience.", "programmes.html", body, "programmes")
+""", active="programmes")
 
 
 def build_impact():

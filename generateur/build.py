@@ -119,14 +119,14 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="stylesheet" href="assets/css/site.css?v={CSS_V}">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<script src="assets/js/site.js" defer></script>
+<script src="assets/js/site.js?v={CSS_V}" defer></script>
   <script src="assets/js/assistante.js?v=20261206" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261212a"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261212b"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -314,6 +314,10 @@ def footer():
   </div>
 </dialog>
 </footer>
+<dialog id="visionneuse" class="visionneuse" aria-label="Photo">
+  <button type="button" class="visionneuse__fermer" aria-label="Fermer">&#10005;</button>
+  <img alt="">
+</dialog>
 </body>
 </html>"""
 
@@ -932,35 +936,35 @@ def build_programmes():
         sport-études a engagé son équipe sur les tournois de Mbour — Lans Elite, puis les Navétanes 2026.
         Huit images de ces premières compétitions.</p>
         <div class="press-gallery press-gallery--four">
-          <a class="press-photo" href="assets/img/basket-equipe.webp" download>
+          <a class="press-photo" href="assets/img/basket-equipe.webp" data-plein="assets/img/basket-equipe.webp">
             <img src="assets/img/basket-equipe.webp" alt="L'équipe Takander au tournoi Lans Elite" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>L'équipe Takander</strong><span>Tournoi Lans Elite, Mbour.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-groupe.webp" download>
+          <a class="press-photo" href="assets/img/basket-groupe.webp" data-plein="assets/img/basket-groupe.webp">
             <img src="assets/img/basket-groupe.webp" alt="Les joueurs de la section sport-études" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>La section sport-études</strong><span>Les joueurs engagés pour la saison.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-joueur-1.webp" download>
+          <a class="press-photo" href="assets/img/basket-joueur-1.webp" data-plein="assets/img/basket-joueur-1.webp">
             <img src="assets/img/basket-joueur-1.webp" alt="Un joueur de l'équipe sur le terrain" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Sur le terrain</strong><span>Avant le match, sur le parquet extérieur.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-joueur-2.webp" download>
+          <a class="press-photo" href="assets/img/basket-joueur-2.webp" data-plein="assets/img/basket-joueur-2.webp">
             <img src="assets/img/basket-joueur-2.webp" alt="Un joueur de l'équipe, maillot numéro 25" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Numéro 25</strong><span>Le maillot de la section sport-études.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-navetanes-equipe.webp" download>
+          <a class="press-photo" href="assets/img/basket-navetanes-equipe.webp" data-plein="assets/img/basket-navetanes-equipe.webp">
             <img src="assets/img/basket-navetanes-equipe.webp" alt="L'équipe alignée avant un match des Navétanes" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Navétanes 2026</strong><span>L'équipe alignée avant un match, à Mbour.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-navetanes-action.webp" download>
+          <a class="press-photo" href="assets/img/basket-navetanes-action.webp" data-plein="assets/img/basket-navetanes-action.webp">
             <img src="assets/img/basket-navetanes-action.webp" alt="Action de jeu sous les projecteurs" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Sous les projecteurs</strong><span>Un match de poule, en soirée.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-navetanes-duel.webp" download>
+          <a class="press-photo" href="assets/img/basket-navetanes-duel.webp" data-plein="assets/img/basket-navetanes-duel.webp">
             <img src="assets/img/basket-navetanes-duel.webp" alt="Deux joueurs se parlent sur le terrain" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Le duel</strong><span>Deux joueurs, un même terrain.</span></span>
           </a>
-          <a class="press-photo" href="assets/img/basket-navetanes-match.webp" download>
+          <a class="press-photo" href="assets/img/basket-navetanes-match.webp" data-plein="assets/img/basket-navetanes-match.webp">
             <img src="assets/img/basket-navetanes-match.webp" alt="Joueurs et arbitre avant la reprise du jeu" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Avant la reprise</strong><span>Joueurs et arbitre, sous les projecteurs.</span></span>
           </a>
@@ -2325,7 +2329,7 @@ def build_presse():
         ("basket-joueur-2.webp", "Un jour coach, un jour joueur", "Le basket, à la fois une passion et un moyen."),
     ]
     galerie = "".join(f"""
-      <a class="press-photo" href="assets/img/{f}" download>
+      <a class="press-photo" href="assets/img/{f}" data-plein="assets/img/{f}">
         <img src="assets/img/{f}" alt="{titre}" loading="lazy" decoding="async">
         <span class="press-photo__cap"><strong>{titre}</strong><span>{legende}</span></span>
       </a>""" for f, titre, legende in PHOTOS)
