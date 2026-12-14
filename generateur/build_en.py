@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261215s"
+CSS_V = "20261215v"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -329,19 +329,26 @@ def build_index():
                       ])
 
     body = f"""
-<section class="hero hero--sejours">
-  <div class="hero__panel">
-    <p class="hero__kicker">Dakar · Mbour · Saly <span>— Senegal</span></p>
-    <h1>Grow, learn, move forward.</h1>
-    <span class="hero__filet" aria-hidden="true"></span>
-    <p class="hero__soustitre">The break-away stays of Téranga-G Jeunes Senegal</p>
-    <div class="hero__actions">
-      <a class="btn btn--light" href="programmes.html">Discover our programmes {ARROW}</a>
-      <a class="btn btn--ghost" href="get-involved.html#donate">Support the association</a>
-    </div>
+<section class="hero hero--plein">
+  <div class="hero__photo">
+    <img src="../assets/img/hero-chantier.webp" alt="" width="1800" height="1223" fetchpriority="high" decoding="async">
   </div>
-  <div class="hero__collage">
-    <img src="../assets/img/hero-sejours.webp" alt="" width="1400" height="940" fetchpriority="high" decoding="async">
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__contenu">
+    <div class="hero__principal">
+      <p class="hero__kicker">Collective work site · Mbour</p>
+      <h1>Grow, learn, move forward.</h1>
+      <p class="hero__lede">Education, health, protection and citizenship: we stand beside children and adolescents whose lives have been fractured, with one conviction — young people are a country's first force for change.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="programmes.html">Discover our programmes {ARROW}</a>
+        <a class="btn btn--ghost" href="get-involved.html#donate">Support the association</a>
+      </div>
+    </div>
+    <div class="hero__coord">
+      <p>Résidence Amina, SIPRES II Prolongé<br>Sud Foire, Dakar — Senegal</p>
+      <p><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
+      <p><a href="contact.html">Write to us</a></p>
+    </div>
   </div>
 </section>
 

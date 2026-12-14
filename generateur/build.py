@@ -81,7 +81,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
     partage = og.replace(".webp", "-partage.webp")
     if (SITE / "assets" / "img" / partage).exists():
         og = partage
-    preload = ('<link rel="preload" as="image" href="assets/img/hero-sejours.webp" fetchpriority="high">\n'
+    preload = ('<link rel="preload" as="image" href="assets/img/hero-chantier.webp" fetchpriority="high">\n'
                if preload_hero else "")
     canonical = SITE_URL + "/" if slug == "index.html" else f"{SITE_URL}/{slug}"
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
@@ -121,13 +121,13 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
-  <script src="assets/js/assistante.js?v=20261215b" defer></script>
+  <script src="assets/js/assistante.js?v=20261215c" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215s"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215v"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -619,19 +619,26 @@ def newsletter_block(dark=False):
 
 
 HOME_TEMPLATE = """
-<section class="hero hero--sejours">
-  <div class="hero__panel">
-    <p class="hero__kicker">Dakar · Mbour · Saly <span>— Sénégal</span></p>
-    <h1>Grandir, apprendre, repartir.</h1>
-    <span class="hero__filet" aria-hidden="true"></span>
-    <p class="hero__soustitre">Les séjours de rupture de Téranga-G Jeunes Sénégal</p>
-    <div class="hero__actions">
-      <a class="btn btn--light" href="programmes.html">Découvrir nos programmes ARROWICON</a>
-      <a class="btn btn--ghost" href="agir.html#donner">Soutenir l'association</a>
-    </div>
+<section class="hero hero--plein">
+  <div class="hero__photo">
+    <img src="assets/img/hero-chantier.webp" alt="Trois jeunes du séjour de rupture préparent du mortier pour un chantier collectif à Mbour." width="1800" height="1223" fetchpriority="high" decoding="async">
   </div>
-  <div class="hero__collage">
-    <img src="assets/img/hero-sejours.webp" alt="Huit scènes du séjour de rupture : chantier collectif, repas partagé, jet-ski, jeu en plein air, pêche, danse et temps d'étude." width="1400" height="940" fetchpriority="high" decoding="async">
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__contenu">
+    <div class="hero__principal">
+      <p class="hero__kicker">Chantier collectif · Mbour</p>
+      <h1>Grandir, apprendre, repartir.</h1>
+      <p class="hero__lede">Éducation, santé, protection et citoyenneté : nous accompagnons les enfants et les adolescents que la vie a fragilisés, avec une conviction — la jeunesse est la première force de transformation d'un pays.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="programmes.html">Découvrir nos programmes ARROWICON</a>
+        <a class="btn btn--ghost" href="agir.html#donner">Soutenir l'association</a>
+      </div>
+    </div>
+    <div class="hero__coord">
+      <p>Résidence Amina, SIPRES II Prolongé<br>Sud Foire, Dakar</p>
+      <p><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
+      <p><a href="contact.html">Écrivez-nous</a></p>
+    </div>
   </div>
 </section>
 

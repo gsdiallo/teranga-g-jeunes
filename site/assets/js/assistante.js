@@ -474,7 +474,7 @@
     }
   }
   /* Sur l'accueil (heros panorama), elle ne parle pas toute seule : le titre doit rester lisible. */
-  var accueil = document.querySelector(".hero--sejours");
+  var accueil = document.querySelector(".hero--sejours, .hero--plein");
   var greetTimer = setTimeout(function () {
     if (accueil) return;
     if (panel.classList.contains("is-open")) return;
