@@ -671,9 +671,12 @@ strong { font-weight: 600; }
 
 /* 16. PIED DE PAGE -------------------------------------------------------- */
 .footer { background: var(--ink); color: var(--sand); padding-block: clamp(56px, 7vw, 96px) 32px; }
-.footer__top { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: clamp(28px, 4vw, 64px); padding-bottom: 44px; border-bottom: 1px solid var(--line-dark); }
+.footer__brand { display: flex; align-items: center; gap: 24px; margin: 0 0 38px; }
+.footer__brand .brand__plate { padding: 8px 11px; }
+.footer__brand .brand__plate .brand__logo { height: 44px; }
+.footer__top { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: clamp(32px, 6vw, 96px); padding-bottom: 44px; border-bottom: 1px solid var(--line-dark); }
 .footer__brand .brand__name { font-size: 26px; }
-.footer__tagline { margin-top: 18px; font-size: 14px; line-height: 1.6; color: rgba(243,236,223,.62); max-width: 30ch; }
+.footer__tagline { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(243,236,223,.62); max-width: 62ch; }
 .footer h3 { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-family: var(--sans); font-weight: 700; color: var(--gold); margin-bottom: 10px; }
 .footer ul { display: grid; gap: 0; }
 .footer li { font-size: 12.8px; line-height: 1.25; }
@@ -681,7 +684,15 @@ strong { font-weight: 600; }
 .footer a:hover { color: var(--sand); }
 .footer__bottom { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; padding-top: 26px; font-size: 12px; color: rgba(243,236,223,.5); }
 .footer__bottom a { font-size: 12px; }
-.footer__social { display: flex; gap: 10px; }
+.footer__social { display: flex; gap: 10px; margin-top: 16px; }
+.footer__h-contact { margin-top: 26px; }
+.footer__contact { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(243,236,223,.85); }
+.footer__contact a { font-size: 14px; color: rgba(243,236,223,.85); }
+.footer__city { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(21px, 1.9vw, 28px); line-height: 1.15; color: var(--sand); }
+@media (max-width: 760px) {
+  .footer__brand { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .footer__top { gap: 34px; }
+}
 .footer__social a { width: 36px; height: 36px; border: 1px solid var(--line-dark); border-radius: 50%; display: grid; place-items: center; }
 .footer__social a:hover { border-color: var(--gold); color: var(--gold); }
 

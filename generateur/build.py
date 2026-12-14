@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215J"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215L"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -252,13 +252,11 @@ def footer():
 <footer class="footer">
   <img class="footer__mark" src="assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container">
+    <div class="footer__brand">
+      <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
+      <p class="footer__tagline">Association sénégalaise d'éducation, de santé et de protection de l'enfance et de la jeunesse. Branche sénégalaise de Téranga-G Jeunes (Lyon, France).</p>
+    </div>
     <div class="footer__top">
-      <div class="footer__brand">
-        <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
-        <p class="footer__tagline">Association sénégalaise d'éducation, de santé et de protection de l'enfance et de la jeunesse. Branche sénégalaise de Téranga-G Jeunes (Lyon, France).</p>
-        <p class="small" style="margin-top:18px;color:rgba(243,236,223,.55)">Résidence Amina, SIPRES II Prolongé<br>Sud Foire — Dakar, Sénégal<br>
-        <a href="tel:+221338017178">+221 33 801 7178</a> · <a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a></p>
-      </div>
       <div>
         <h3>L'association</h3>
         <ul>
@@ -295,6 +293,9 @@ def footer():
           <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.6V20h3.34V8.5zM5.27 3.5a1.94 1.94 0 100 3.88 1.94 1.94 0 000-3.88zM20.4 20h-3.33v-5.6c0-1.34-.48-2.25-1.68-2.25-.92 0-1.46.62-1.7 1.21-.09.21-.11.5-.11.8V20H10.2s.05-10.4 0-11.5h3.34v1.63c.44-.68 1.23-1.65 3-1.65 2.19 0 3.83 1.43 3.83 4.5V20z"/></svg></a>
           <a href="#" aria-label="YouTube" data-reseau="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
         </div>
+        <h3 class="footer__h-contact">Contact</h3>
+        <p class="footer__contact"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
+        <p class="footer__city">Dakar, Sénégal</p>
       </div>
     </div>
     <div class="footer__bottom">
