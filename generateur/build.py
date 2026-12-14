@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215N"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261216C"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -250,13 +250,15 @@ def footer():
     prog_links = "".join(f'<li><a href="programmes.html">{p}</a></li>' for p in prog)
     return f"""
 <footer class="footer">
-  <img class="footer__mark" src="assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container">
-    <div class="footer__brand">
-      <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
-      <p class="footer__tagline">Association sénégalaise d'éducation, de santé et de protection de l'enfance et de la jeunesse. Branche sénégalaise de Téranga-G Jeunes (Lyon, France).</p>
-    </div>
-    <div class="footer__top">
+    <div class="footer__wrap">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html"><img class="footer__logo" src="assets/img/logo-transparent.webp" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+        <p class="footer__tagline">Association sénégalaise d'éducation, de santé et de protection de l'enfance et de la jeunesse. Branche sénégalaise de Téranga-G Jeunes (Lyon, France).</p>
+      </div>
+      <div class="footer__bloc">
+        <img class="footer__mark" src="assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="footer__top">
       <div>
         <h3>L'association</h3>
         <ul>
@@ -296,6 +298,8 @@ def footer():
         <h3 class="footer__h-contact">Contact</h3>
         <p class="footer__contact"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
         <p class="footer__city">Dakar, Sénégal</p>
+      </div>
+      </div>
       </div>
     </div>
     <div class="footer__bottom">

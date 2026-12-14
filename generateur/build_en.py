@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261215N"
+CSS_V = "20261216C"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -199,13 +199,15 @@ def header(active, slug):
 def footer():
     return f"""
 <footer class="footer">
-  <img class="footer__mark" src="../assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container">
-    <div class="footer__brand">
-      <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="../assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
-      <p class="footer__tagline">Senegalese association for education, health and the protection of children and young people. The Senegalese branch of Téranga-G Jeunes (Lyon, France).</p>
-    </div>
-    <div class="footer__top">
+    <div class="footer__wrap">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html"><img class="footer__logo" src="assets/img/logo-transparent.webp" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+        <p class="footer__tagline">Senegalese association for education, health and the protection of children and young people. The Senegalese branch of Téranga-G Jeunes (Lyon, France).</p>
+      </div>
+      <div class="footer__bloc">
+        <img class="footer__mark" src="assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="footer__top">
       <div>
         <h3>The association</h3>
         <ul>
@@ -243,6 +245,8 @@ def footer():
         <h3 class="footer__h-contact">Contact</h3>
         <p class="footer__contact"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
         <p class="footer__city">Dakar, Senegal</p>
+      </div>
+      </div>
       </div>
     </div>
     <div class="footer__bottom">
