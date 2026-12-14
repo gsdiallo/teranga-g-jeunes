@@ -57,7 +57,7 @@ NAV = [
             ("Séjours de rupture", "sejours-de-rupture.html",
              "Deux lieux de vie, quatorze jeunes, six mois renouvelables."),
         ]),
-        ("Les six axes", [
+        ("Les sept axes", [
             ("Éducation, formation & sport", "programmes.html#education",
              "Scolarité, orientation, académie Xamtu-Xamlé, Baby Basket."),
             ("Prévention & bienveillance", "programmes.html#prevention",
@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215G"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215J"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -1910,7 +1910,7 @@ def build_404():
   <div class="container">
     <div class="org">
       <a class="org__item" href="index.html"><span class="org__tag">01</span><h3>Accueil</h3><p>La mission, les programmes et les trois sites de l'association.</p></a>
-      <a class="org__item" href="programmes.html"><span class="org__tag">02</span><h3>Programmes</h3><p>Les six axes d'intervention, dont les séjours de rupture.</p></a>
+      <a class="org__item" href="programmes.html"><span class="org__tag">02</span><h3>Programmes</h3><p>Les sept axes d'intervention, dont les séjours de rupture.</p></a>
       <a class="org__item" href="agir.html"><span class="org__tag">03</span><h3>Agir</h3><p>Donner, devenir bénévole ou partenaire.</p></a>
       <a class="org__item" href="contact.html"><span class="org__tag">04</span><h3>Contact</h3><p>Écrire à l'équipe, à Dakar ou à Mbour.</p></a>
     </div>
