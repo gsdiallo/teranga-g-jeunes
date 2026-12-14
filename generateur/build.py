@@ -893,7 +893,7 @@ def film_block():
       <video controls preload="none" playsinline width="540" height="960"
         poster="assets/video/academie-poster.webp">
         <source src="assets/video/academie-xamtu-xamle.mp4" type="video/mp4">
-        <track kind="subtitles" src="assets/video/academie-xamtu-xamle.fr.vtt" srclang="fr" label="Français">
+        <track kind="subtitles" src="assets/video/academie-xamtu-xamle.fr.vtt" srclang="fr" label="Français" default>
         Votre navigateur ne prend pas en charge la lecture vidéo.
       </video>
     </figure>
@@ -1027,7 +1027,7 @@ def build_programmes():
           <video controls preload="metadata" playsinline width="540" height="960"
             poster="assets/video/academie-poster.webp">
             <source src="assets/video/academie-xamtu-xamle.mp4" type="video/mp4">
-            <track kind="subtitles" src="assets/video/academie-xamtu-xamle.fr.vtt" srclang="fr" label="Français">
+            <track kind="subtitles" src="assets/video/academie-xamtu-xamle.fr.vtt" srclang="fr" label="Français" default>
             Votre navigateur ne prend pas en charge la lecture vidéo.
           </video>
           <script type="text/plain" id="vtt-xamle">{vtt_xamle}</script>
