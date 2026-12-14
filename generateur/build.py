@@ -81,7 +81,9 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
     partage = og.replace(".webp", "-partage.webp")
     if (SITE / "assets" / "img" / partage).exists():
         og = partage
-    preload = ('<link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">\n' if preload_hero else "")
+    preload = ('<link rel="preload" as="image" href="assets/img/hero-portrait.webp" media="(min-width: 1080px)" fetchpriority="high">\n'
+               '<link rel="preload" as="image" href="assets/img/hero-mobile.webp" media="(max-width: 1079px)" fetchpriority="high">\n'
+               if preload_hero else "")
     canonical = SITE_URL + "/" if slug == "index.html" else f"{SITE_URL}/{slug}"
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
     jsonld = f"""<script type="application/ld+json">
@@ -126,7 +128,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215h"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215l"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -618,11 +620,11 @@ def newsletter_block(dark=False):
 
 
 HOME_TEMPLATE = """
-<section class="hero">
+<section class="hero hero--split">
   <div class="hero__media">
     <picture>
-      <source media="(max-width: 760px)" srcset="assets/img/hero-mobile.webp">
-      <img src="assets/img/hero.webp" alt="Un adulte et un enfant de l'association, chacun tenant un drapeau : le Sénégal et la France" width="2200" height="1240" fetchpriority="high" decoding="async">
+      <source media="(min-width: 1080px)" srcset="assets/img/hero-portrait.webp">
+      <img src="assets/img/hero-mobile.webp" alt="Un adulte et un enfant de l'association, chacun tenant un drapeau : le Sénégal et la France" width="2200" height="1240" fetchpriority="high" decoding="async">
     </picture>
   </div>
   <div class="hero__grain"></div>

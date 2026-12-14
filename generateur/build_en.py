@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261215h"
+CSS_V = "20261215l"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -329,8 +329,11 @@ def build_index():
                       ])
 
     body = f"""
-<section class="hero">
-  <div class="hero__media"><img src="../assets/img/hero.webp" alt="" width="2200" height="1240" fetchpriority="high" decoding="async"></div>
+<section class="hero hero--split">
+  <div class="hero__media"><picture>
+      <source media="(min-width: 1080px)" srcset="../assets/img/hero-portrait.webp">
+      <img src="../assets/img/hero-mobile.webp" alt="" width="810" height="1440" fetchpriority="high" decoding="async">
+    </picture></div>
   <div class="hero__grain"></div>
   <div class="container hero__inner">
     <p class="eyebrow eyebrow--light">Dakar · Mbour · Saly — Senegal</p>
