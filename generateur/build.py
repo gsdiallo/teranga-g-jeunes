@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261216C"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261216D"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -204,7 +204,7 @@ def header(active="", slug="index.html"):
 <header class="header">
   <div class="container header__inner">
     <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil">
-      <img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="" aria-hidden="true" width="496" height="140">
+      <img class="brand__logo" src="assets/img/logo-3d.webp" alt="" aria-hidden="true" width="640" height="524">
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <ul style="display:contents">{items}
@@ -227,7 +227,7 @@ def header(active="", slug="index.html"):
 
 <div class="drawer" id="menu-mobile" aria-hidden="true">
   <div class="drawer__top">
-    <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
+    <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-3d.webp" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></span></a>
     <button class="drawer__close" aria-label="Fermer le menu">&times;</button>
   </div>
   <nav class="drawer__nav" aria-label="Navigation mobile">
@@ -253,7 +253,7 @@ def footer():
   <div class="container">
     <div class="footer__wrap">
       <div class="footer__brand">
-        <a class="footer__logo-link" href="index.html"><img class="footer__logo" src="assets/img/logo-transparent.webp" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+        <a class="footer__logo-link" href="index.html"><img class="footer__logo" src="assets/img/logo-3d.webp" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
         <p class="footer__tagline">Association sénégalaise d'éducation, de santé et de protection de l'enfance et de la jeunesse. Branche sénégalaise de Téranga-G Jeunes (Lyon, France).</p>
       </div>
       <div class="footer__bloc">

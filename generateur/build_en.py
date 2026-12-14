@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261216C"
+CSS_V = "20261216D"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -168,7 +168,7 @@ def header(active, slug):
 <header class="header">
   <div class="container header__inner">
     <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home">
-      <img class="brand__logo" src="../assets/img/logo-color-compact.webp" alt="" aria-hidden="true" width="496" height="140">
+      <img class="brand__logo" src="../assets/img/logo-3d.webp" alt="" aria-hidden="true" width="640" height="524">
     </a>
     <nav class="nav" aria-label="Main navigation">{items}
     </nav>
@@ -181,7 +181,7 @@ def header(active, slug):
 
 <div class="drawer" aria-hidden="true">
   <div class="drawer__top">
-    <a class="brand" href="index.html"><img class="brand__logo" src="../assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="496" height="140"></a>
+    <a class="brand" href="index.html"><img class="brand__logo" src="../assets/img/logo-3d.webp" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
     <button class="drawer__close" aria-label="Close menu">&times;</button>
   </div>
   <nav class="drawer__nav" aria-label="Mobile navigation">
