@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261216G"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261216H"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -721,7 +721,7 @@ PORTES
 <section class="feature">
   <div class="feature__grid">
     <div class="feature__media">
-      <img src="assets/img/horizon.webp" alt="Cercle de mains lors d'une activité de l'association" width="2200" height="1100" loading="lazy" decoding="async">
+      <img src="assets/img/horizon-hd.webp" alt="Un acacia au coucher du soleil, sur la savane sénégalaise" width="2000" height="1000" loading="lazy" decoding="async">
     </div>
     <div class="feature__body">
       <p class="eyebrow eyebrow--light">Cœur de métier</p>
