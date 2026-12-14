@@ -1707,3 +1707,27 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .recit__etape h3 { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 32px); margin: 8px 0 12px; color: var(--forest); }
 .recit__etape p { font-size: 15.5px; color: var(--stone); }
 @media (max-width: 860px) { .recit { grid-template-columns: 1fr; } .recit__media { position: static; } }
+
+
+/* --- Le film de l'académie ---------------------------------------------- */
+.film { padding-block: var(--section); }
+.film__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px);
+  gap: clamp(30px, 5vw, 84px); align-items: center;
+}
+.film__text h2 { max-width: 15ch; }
+.film__video {
+  margin: 0; border-radius: 20px; overflow: hidden; background: #0a1512;
+  box-shadow: 0 30px 60px -30px rgba(14, 33, 28, .55);
+  justify-self: end; width: 100%;
+}
+.film__video video { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) {
+  .film__grid { grid-template-columns: 1fr; }
+  .film__video { width: min(300px, 74%); margin-inline: auto; justify-self: center; }
+}
+
+/* --- Compteurs ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .stat__num { transition: none !important; }
+}

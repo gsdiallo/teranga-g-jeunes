@@ -374,3 +374,35 @@
   }, { rootMargin: "-25% 0px -35% 0px", threshold: 0.01 });
   etapes.forEach(function (el) { obs.observe(el); });
 })();
+
+
+/* --- Compteurs de la bande de chiffres ----------------------------------- */
+(function () {
+  var compteurs = document.querySelectorAll(".stat__num[data-count]");
+  if (!compteurs.length) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  function compte(el) {
+    var cible = parseInt(el.getAttribute("data-count"), 10);
+    if (isNaN(cible)) return;
+    var debut = null, duree = 620;
+    function pas(ts) {
+      if (!debut) debut = ts;
+      var t = Math.min(1, (ts - debut) / duree);
+      var v = Math.round(cible * (1 - Math.pow(1 - t, 3)));
+      el.textContent = String(v);
+      if (t < 1) requestAnimationFrame(pas);
+      else el.textContent = String(cible);
+    }
+    el.textContent = "0";
+    requestAnimationFrame(pas);
+  }
+
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) { compte(e.target); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.6 });
+  compteurs.forEach(function (c) { obs.observe(c); });
+})();

@@ -126,7 +126,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215a"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215b"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -436,11 +436,13 @@ def stats_band(dark=True):
         ("3", "sites au Sénégal", "Dakar (siège), Mbour (antenne), Saly (maison de rupture)."),
         ("2026", "première année d'action", "Consolider les fondations, lancer les programmes, rendre compte."),
     ]
-    cells = "".join(
-        f"""<div class="stat">
-        <div class="stat__num">{n}</div>
+    def cellule(n, lab, txt):
+        attr = ' data-count="%s"' % n if n.isdigit() and len(n) <= 2 else ""
+        return f"""<div class="stat">
+        <div class="stat__num"{attr}>{n}</div>
         <div class="stat__label"><strong style="color:var(--sand);display:block;margin-bottom:4px">{lab}</strong>{txt}</div>
-      </div>""" for n, lab, txt in items)
+      </div>"""
+    cells = "".join(cellule(n, lab, txt) for n, lab, txt in items)
     return f"""<div class="stats">{cells}</div>"""
 
 
@@ -725,6 +727,8 @@ PORTES
   </div>
 </section>
 
+<section class="film">FILM</section>
+
 <section class="section bg-forest">
   <div class="container map-wrap">
     <div class="map-canvas reveal">MAPSVG</div>
@@ -820,6 +824,7 @@ def home_body():
             .replace("TRANSPARENCE", transparence_block())
             .replace("STATS", stats_band())
             .replace("CARDS", program_cards())
+            .replace("FILM", film_block())
             .replace("MAPSVG", map_svg())
             .replace("SITES", sites_list())
             .replace("POSTS", journal_cards(3))
@@ -827,6 +832,25 @@ def home_body():
             .replace("AXES", sept_axes())
             .replace("CTABAND", cta_band())
             .replace("NEWSLETTER", newsletter_block(dark=True)))
+
+
+def film_block():
+    return f"""<div class="container film__grid">
+    <div class="film__text">
+      <p class="eyebrow">Académie Xamtu-Xamlé</p>
+      <h2>Quarante secondes sur le <em>parquet</em>.</h2>
+      <p class="lede" style="margin-top:16px">Une séance d'entraînement à Mbour, filmée par l'encadrement. Le sport comme outil d'insertion : discipline, appartenance, confiance en soi. Sous-titres français sur la voix de l'encadrant.</p>
+      <p style="margin-top:26px"><a class="link-arrow" href="programmes.html#education">Le sport comme éducation {ARROW}</a></p>
+    </div>
+    <figure class="film__video">
+      <video controls preload="none" playsinline width="540" height="960"
+        poster="assets/video/academie-poster.webp">
+        <source src="assets/video/academie-xamtu-xamle.mp4" type="video/mp4">
+        <track kind="subtitles" src="assets/video/academie-xamtu-xamle.fr.vtt" srclang="fr" label="Français">
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+    </figure>
+  </div>"""
 
 
 def cta_band(title="Votre soutien ouvre des portes.", text="Un don, une compétence, un partenariat : chaque appui se transforme en temps d'accueil, en heures de classe, en soins.",
