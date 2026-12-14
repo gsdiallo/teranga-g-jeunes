@@ -250,3 +250,13 @@ pour les brancher.
 téléchargeables, contacts presse, règles d'usage. Archive complète : `assets/presse/kit-media-teranga-g.zip`.
 À compléter avec la version **vectorielle** du logo (SVG, AI ou EPS) et, si possible, des photos
 en pleine résolution.
+
+
+## Paroles de terrain — accueil (14 décembre 2026)
+
+La section « Trois voix, un même mouvement » contient trois citations **provisoires**, écrites pour la
+mise en page : une éducatrice (Mbour), un jeune de 16 ans (académie Xamtu-Xamlé), une mère (Saly).
+
+À remplacer par des paroles réellement recueillies, avec accord écrit de la personne (et du
+représentant légal pour un mineur). Dans `generateur/build.py`, modifier la liste `PAROLES` puis passer
+`PAROLES_PROVISOIRES = False` : la mention « Textes provisoires… » disparaît automatiquement.

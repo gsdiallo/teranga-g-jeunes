@@ -126,7 +126,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215b"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215c"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -742,6 +742,8 @@ PORTES
   </div>
 </section>
 
+<section class="section bg-sand paroles" id="paroles">PAROLES</section>
+
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -825,6 +827,7 @@ def home_body():
             .replace("STATS", stats_band())
             .replace("CARDS", program_cards())
             .replace("FILM", film_block())
+            .replace("PAROLES", paroles_block())
             .replace("MAPSVG", map_svg())
             .replace("SITES", sites_list())
             .replace("POSTS", journal_cards(3))
@@ -832,6 +835,39 @@ def home_body():
             .replace("AXES", sept_axes())
             .replace("CTABAND", cta_band())
             .replace("NEWSLETTER", newsletter_block(dark=True)))
+
+
+PAROLES_PROVISOIRES = True   # passer à False quand les trois paroles auront été recueillies et autorisées
+
+PAROLES = [
+    ("Une éducatrice", "Mbour",
+     "Ce qu'on leur rend d'abord, ce n'est pas le programme : c'est le droit de recommencer."),
+    ("Un jeune de 16 ans", "Académie Xamtu-Xamlé",
+     "Ici, on ne me demande pas ce que j'ai fait avant. On me demande ce que je veux faire après."),
+    ("Une mère", "Saly",
+     "On m'a dit : venez, on vous écoute. Et pour la première fois, quelqu'un a répondu."),
+]
+
+
+def paroles_block():
+    cartes = "".join(
+        f"""<figure class="parole reveal" style="--d:{i*90}ms">
+        <blockquote><p>« {texte} »</p></blockquote>
+        <figcaption><strong>{qui}</strong><span>{ou}</span></figcaption>
+      </figure>""" for i, (qui, ou, texte) in enumerate(PAROLES))
+    note = ""
+    if PAROLES_PROVISOIRES:
+        note = """
+      <p class="small paroles__note" style="color:var(--stone)">Textes provisoires, en attente des paroles recueillies auprès de l'équipe, des jeunes et des familles.</p>"""
+    return f"""<div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Paroles de terrain</p>
+        <h2>Trois voix, un même <em>mouvement</em>.</h2>
+      </div>
+    </div>
+    <div class="paroles__grid">{cartes}</div>{note}
+  </div>"""
 
 
 def film_block():

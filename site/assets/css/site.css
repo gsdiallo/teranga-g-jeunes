@@ -1731,3 +1731,60 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 @media (prefers-reduced-motion: reduce) {
   .stat__num { transition: none !important; }
 }
+
+
+/* --- Fantaisies du héros ------------------------------------------------- */
+@keyframes heroDrift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.085) translate3d(-1.4%, -1.6%, 0); }
+}
+.hero__media img { animation: heroDrift 26s var(--ease) infinite alternate; will-change: transform; }
+
+.hero__inner::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -8% -12% -10% -10%;
+  background: radial-gradient(58% 62% at 32% 58%, rgba(224, 164, 75, .16), transparent 72%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-mask-image: radial-gradient(62% 70% at 34% 58%, #000 38%, transparent 96%);
+  mask-image: radial-gradient(62% 70% at 34% 58%, #000 38%, transparent 96%);
+}
+.hero h1 em { position: relative; }
+.hero h1 em::after {
+  content: ""; position: absolute; left: .04em; right: .04em; bottom: -.06em; height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(224, 164, 75, .12));
+  transform: scaleX(0); transform-origin: left center;
+  animation: traitOr 1.5s .7s var(--ease) forwards;
+}
+@keyframes traitOr { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media img { animation: none; }
+  .hero h1 em::after { animation: none; transform: none; }
+}
+
+/* --- Paroles de terrain -------------------------------------------------- */
+.paroles__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px);
+  margin-top: 40px;
+}
+.parole {
+  margin: 0; padding: clamp(22px, 2.6vw, 34px); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 26px; display: flex; flex-direction: column;
+}
+.parole::before {
+  content: "“"; font-family: var(--serif); font-size: 54px; line-height: .6;
+  color: var(--terracotta); margin-bottom: 6px;
+}
+.parole blockquote { margin: 0; }
+.parole blockquote p {
+  font-family: var(--serif); font-size: clamp(19px, 1.9vw, 24px); line-height: 1.4;
+  color: var(--forest); margin: 0;
+}
+.parole figcaption { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.parole figcaption strong { display: block; font-size: 14px; color: var(--forest); }
+.parole figcaption span { font-size: 13px; color: var(--stone); }
+.paroles__note { margin-top: 26px; }
+@media (max-width: 900px) {
+  .paroles__grid { grid-template-columns: 1fr; }
+}
