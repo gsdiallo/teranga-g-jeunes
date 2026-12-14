@@ -358,3 +358,19 @@
   var fermer = boite.querySelector(".visionneuse__fermer");
   if (fermer) fermer.addEventListener("click", function () { boite.close(); });
 })();
+
+
+/* Récit au défilement : chaque étape s'éclaire quand elle entre à l'écran */
+(function () {
+  var etapes = document.querySelectorAll(".recit__etape");
+  if (!etapes.length || !("IntersectionObserver" in window)) {
+    for (var i = 0; i < etapes.length; i++) etapes[i].classList.add("is-vu");
+    return;
+  }
+  var obs = new IntersectionObserver(function (entrees) {
+    entrees.forEach(function (e) {
+      if (e.isIntersecting) e.target.classList.add("is-vu");
+    });
+  }, { rootMargin: "-25% 0px -35% 0px", threshold: 0.01 });
+  etapes.forEach(function (el) { obs.observe(el); });
+})();

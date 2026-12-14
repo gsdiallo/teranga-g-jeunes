@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261212b"
+CSS_V = "20261215a"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -168,7 +168,7 @@ def header(active, slug):
 <header class="header">
   <div class="container header__inner">
     <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home">
-      <img class="brand__logo" src="../assets/img/logo-color-compact.png" alt="" aria-hidden="true" width="496" height="140">
+      <img class="brand__logo" src="../assets/img/logo-color-compact.webp" alt="" aria-hidden="true" width="496" height="140">
     </a>
     <nav class="nav" aria-label="Main navigation">{items}
     </nav>
@@ -181,7 +181,7 @@ def header(active, slug):
 
 <div class="drawer" aria-hidden="true">
   <div class="drawer__top">
-    <a class="brand" href="index.html"><img class="brand__logo" src="../assets/img/logo-color-compact.png" alt="Téranga-G Jeunes Sénégal" width="496" height="140"></a>
+    <a class="brand" href="index.html"><img class="brand__logo" src="../assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="496" height="140"></a>
     <button class="drawer__close" aria-label="Close menu">&times;</button>
   </div>
   <nav class="drawer__nav" aria-label="Mobile navigation">
@@ -199,11 +199,11 @@ def header(active, slug):
 def footer():
     return f"""
 <footer class="footer">
-  <img class="footer__mark" src="../assets/img/logo-sand.png" alt="" aria-hidden="true" loading="lazy">
+  <img class="footer__mark" src="../assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="../assets/img/logo-color-compact.png" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
+        <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="../assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
         <p class="footer__tagline">Senegalese association for education, health and the protection of children and young people. The Senegalese branch of Téranga-G Jeunes (Lyon, France).</p>
         <p class="small" style="margin-top:18px;color:rgba(243,236,223,.55)">Résidence Amina, SIPRES II Prolongé<br>Sud Foire — Dakar, Senegal<br>
         <a href="tel:+221338017178">+221 33 801 7178</a> · <a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a></p>
@@ -254,8 +254,27 @@ def footer():
 </footer>"""
 
 
+_MINI = EN.parent / "assets" / "img" / "mini"
+
+
+def _minis(html):
+    import re as _re
+    def remplacer(m):
+        balise = m.group(0)
+        if 'loading="lazy"' not in balise:
+            return balise
+        mm = _re.search(r'src="((?:\.\./)?assets/img/)([A-Za-z0-9_\-]+)\.webp"', balise)
+        if not mm:
+            return balise
+        nom = mm.group(2)
+        if not (_MINI / (nom + ".webp")).exists():
+            return balise
+        return balise.replace(mm.group(0), 'src="%smini/%s.webp"' % (mm.group(1), nom))
+    return _re.sub(r"<img[^>]*>", remplacer, html)
+
+
 def page(title, desc, slug, body, active=""):
-    html = head(title, desc, slug) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
+    html = _minis(head(title, desc, slug) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer() + '\n<a class="don-fixe" href="get-involved.html">Donate</a>')
     EN.mkdir(parents=True, exist_ok=True)
     (EN / slug).write_text(html, encoding="utf-8")
 
@@ -482,7 +501,7 @@ def build_programmes():
           "Languages, cooking, music: culture as a common ground.",
           "A look at migration that starts from those who live it."],
          "contact@teranga-g-jeunes.org"),
-        ("resilience", "07", "Economic resilience", "resilience-metiers.webp",
+        ("resilience", "07", "Economic resilience", "chantier.webp",
          "A trade, an income, a place in the production chain: leaving assistance behind and "
          "standing on one's own.",
          ["Vocational training: sewing, digital trades, agriculture, fishing, commerce.",
@@ -530,12 +549,12 @@ def build_programmes():
           </a>""" for f, t, c in basket)
 
     metiers = [
-        ("resilience-numerique", "Digital trades", "Learning a trade of the future."),
-        ("resilience-agriculture", "Farming", "The land, the country's first employer."),
-        ("resilience-couture", "Sewing workshop", "A skill that makes a living."),
-        ("resilience-marche", "Trade and fishing", "Women at the heart of the local economy."),
-        ("resilience-formation", "Meeting", "Talking to young people where they are."),
-        ("resilience-metiers", "A trade, a future", "Young people at work."),
+        ("etude", "Study room", "The association's collective work."),
+        ("horizon", "The land", "The Petite Côte, from river to fields."),
+        ("mains", "Collective workshop", "A skill that makes a living."),
+        ("peche", "Fishing and trade", "Trades of the shoreline."),
+        ("formation", "Meeting", "Talking to young people where they are."),
+        ("chantier", "A trade, a future", "Young people at work."),
     ]
     cartes2 = "".join(f"""
           <a class="press-photo" href="#" data-plein="../assets/img/{f}.webp">

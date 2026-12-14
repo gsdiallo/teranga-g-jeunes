@@ -225,7 +225,7 @@ public est couverte par leur contrat.
 ## 13. Banque d'images et vidéo (27 novembre 2026)
 
 **Photos** : dix visuels du site ont été remplacés par des photos réelles (accueil, séjours,
-éducation, santé, journal…). Les images `saly.webp`, `dakar.webp` et `culture.webp` restent des
+éducation, santé, journal…). Les images `saly.webp` et `dakar.webp` ont été retirées le 14 décembre 2026 (remplacées par une photo de l'association) ; `culture.webp` est une photo de l'association. Les autres
 illustrations : aucune photo de la banque ne convenait (format ou sujet).
 
 **À vérifier** : plusieurs photos montrent des jeunes identifiables. Il faut l'autorisation

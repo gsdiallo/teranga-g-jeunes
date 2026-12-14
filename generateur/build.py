@@ -126,7 +126,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261212b"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215a"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -203,7 +203,7 @@ def header(active="", slug="index.html"):
 <header class="header">
   <div class="container header__inner">
     <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil">
-      <img class="brand__logo" src="assets/img/logo-color-compact.png" alt="" aria-hidden="true" width="496" height="140">
+      <img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="" aria-hidden="true" width="496" height="140">
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <ul style="display:contents">{items}
@@ -226,7 +226,7 @@ def header(active="", slug="index.html"):
 
 <div class="drawer" id="menu-mobile" aria-hidden="true">
   <div class="drawer__top">
-    <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.png" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
+    <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
     <button class="drawer__close" aria-label="Fermer le menu">&times;</button>
   </div>
   <nav class="drawer__nav" aria-label="Navigation mobile">
@@ -249,11 +249,11 @@ def footer():
     prog_links = "".join(f'<li><a href="programmes.html">{p}</a></li>' for p in prog)
     return f"""
 <footer class="footer">
-  <img class="footer__mark" src="assets/img/logo-sand.png" alt="" aria-hidden="true" loading="lazy">
+  <img class="footer__mark" src="assets/img/logo-sand.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.png" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
+        <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-color-compact.webp" alt="Téranga-G Jeunes Sénégal" width="703" height="548"></span></a>
         <p class="footer__tagline">Association sénégalaise d'éducation, de santé et de protection de l'enfance et de la jeunesse. Branche sénégalaise de Téranga-G Jeunes (Lyon, France).</p>
         <p class="small" style="margin-top:18px;color:rgba(243,236,223,.55)">Résidence Amina, SIPRES II Prolongé<br>Sud Foire — Dakar, Sénégal<br>
         <a href="tel:+221338017178">+221 33 801 7178</a> · <a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a></p>
@@ -318,6 +318,7 @@ def footer():
   <button type="button" class="visionneuse__fermer" aria-label="Fermer">&#10005;</button>
   <img alt="">
 </dialog>
+<a class="don-fixe" href="agir.html#donner">Faire un don</a>
 </body>
 </html>"""
 
@@ -397,9 +398,29 @@ def _versionner_photos(html):
     return re.sub(r'(assets/img/equipe/[A-Za-z0-9\-]+\.jpg)(?!\?)', r'\1?v=' + PHOTOS_V, html)
 
 
+_DOSSIER_MINI = SITE / "assets" / "img" / "mini"
+
+
+def _minis(html):
+    """Servit une miniature 640 px pour toute image différée, si elle existe.
+    La pleine taille reste dans data-plein pour la visionneuse."""
+    def remplacer(m):
+        balise = m.group(0)
+        if 'loading="lazy"' not in balise:
+            return balise
+        mm = re.search(r'src="((?:\.\./)?assets/img/)([A-Za-z0-9_\-]+)\.webp"', balise)
+        if not mm:
+            return balise
+        nom = mm.group(2)
+        if not (_DOSSIER_MINI / (nom + ".webp")).exists():
+            return balise
+        return balise.replace(mm.group(0), 'src="%smini/%s.webp"' % (mm.group(1), nom))
+    return re.sub(r"<img[^>]*>", remplacer, html)
+
+
 def page(title, desc, slug, body, active="", og="hero-og.webp", preload_hero=False, noindex=False):
     html = head(title, desc, slug, og, preload_hero, noindex) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
-    html = _versionner_photos(appliquer_contenu(slug, html))
+    html = _minis(_versionner_photos(appliquer_contenu(slug, html)))
     out = SITE / slug
     out.write_text(html, encoding="utf-8")
     return out
@@ -431,7 +452,7 @@ def program_cards():
         ("04", "Santé communautaire", "Dépister tôt, accompagner mieux : santé mentale et neurodéveloppement.", "marche.webp", "Projet TÀMBALI", "programmes.html#sante"),
         ("05", "Citoyenneté & engagement", "Des clubs de jeunes qui prennent la parole.", "mains.webp", "Clubs Téranga", "programmes.html#citoyennete"),
         ("06", "Altérité & interculturalité", "La rencontre avec l'autre comme pédagogie.", "culture.webp", "France – Sénégal", "programmes.html#alterite"),
-        ("07", "Résilience économique", "Former, financer, insérer : une économie locale qui retient ses jeunes.", "resilience-metiers.webp", "Sénégal 2050", "programmes.html#resilience"),
+        ("07", "Résilience économique", "Former, financer, insérer : une économie locale qui retient ses jeunes.", "chantier.webp", "Sénégal 2050", "programmes.html#resilience"),
     ]
     out = ""
     for num, title, text, img, meta, href in cards:
@@ -614,6 +635,8 @@ HOME_TEMPLATE = """
   <span class="hero__scroll" aria-hidden="true">Faire défiler</span>
 </section>
 
+PORTES
+
 <section class="section manifesto">
   <div class="container">
     <div class="split split--wide-right">
@@ -653,6 +676,10 @@ HOME_TEMPLATE = """
     </div>
     STATS
   </div>
+</section>
+
+<section class="section section--tight bg-sand">
+  <div class="container">TRANSPARENCE</div>
 </section>
 
 <section class="section">
@@ -741,8 +768,56 @@ CTABAND
 NEWSLETTER
 """
 
+def portes_block():
+    return f"""
+<section class="section section--tight">
+  <div class="container">
+    <div class="portes">
+      <a class="porte" href="agir.html">
+        <span class="porte__tag">Je veux aider</span>
+        <h3>Un don, du temps, une compétence.</h3>
+        <p>Chaque appui est affecté à un programme, tracé et raconté. Vous choisissez librement : donner, servir, transmettre.</p>
+        <span class="porte__go">Agir à nos côtés {ARROW}</span>
+      </a>
+      <a class="porte" href="contact.html">
+        <span class="porte__tag">J'ai besoin d'aide</span>
+        <h3>Confier un jeune, poser une question.</h3>
+        <p>Une famille, un service, un établissement : écrivez-nous. Nous répondons sous 48 heures ouvrées et vous orientons.</p>
+        <span class="porte__go">Nous écrire {ARROW}</span>
+      </a>
+    </div>
+  </div>
+</section>"""
+
+
+def transparence_block():
+    return f"""
+<div class="transparence reveal">
+  <div>
+    <p class="eyebrow">Transparence</p>
+    <div class="transparence__fig">78 %<span>vont directement aux programmes</span></div>
+  </div>
+  <div>
+    <p class="lede">Sur 100 € donnés à Téranga-G Jeunes Sénégal, 78 € financent les programmes validés par l'Assemblée générale. Le reste paie la coordination et la structure — sans lesquelles rien ne tient.</p>
+    <div class="transparence__bar" role="img" aria-label="Répartition des dépenses : 78 % programmes, 14 % coordination, 8 % structure">
+      <div class="b1" style="flex:78">78 %</div>
+      <div class="b2" style="flex:14">14 %</div>
+      <div class="b3" style="flex:8"></div>
+    </div>
+    <div class="transparence__legend">
+      <span><b>78 %</b> — programmes éducatifs, sportifs et de santé</span>
+      <span><b>14 %</b> — coordination et suivi des jeunes</span>
+      <span><b>8 %</b> — frais de structure : comptabilité, assurance, banque</span>
+    </div>
+    <p style="margin-top:22px"><a class="link-arrow" href="transparence.html">Voir les comptes et les documents {ARROW}</a></p>
+  </div>
+</div>"""
+
+
 def home_body():
     return (HOME_TEMPLATE.replace("ARROWICON", ARROW)
+            .replace("PORTES", portes_block())
+            .replace("TRANSPARENCE", transparence_block())
             .replace("STATS", stats_band())
             .replace("CARDS", program_cards())
             .replace("MAPSVG", map_svg())
@@ -841,7 +916,7 @@ AXES = [
       "La valorisation artistique des jeunes : expositions, concours, festivals.",
       "Une pédagogie de la rencontre qui développe les compétences de chacun."],
      "", "", (), ""),
-    ("resilience", "07", "Résilience économique des jeunes", "resilience-metiers.webp",
+    ("resilience", "07", "Résilience économique des jeunes", "chantier.webp",
      "Renforcer la sécurité alimentaire, stimuler l'emploi et faire émerger une économie locale prospère. "
      "Téranga-G Jeunes Sénégal travaille à des initiatives inclusives, associant les jeunes, les femmes et les "
      "communautés, pour un impact durable.",
@@ -977,34 +1052,34 @@ def build_programmes():
     <section class="section bg-sand" id="resilience-images">
       <div class="container">
         <p class="eyebrow">En images</p>
-        <h2>Le travail, la terre, le marché.</h2>
+        <h2>Le terrain, les métiers, la formation.</h2>
         <div class="press-gallery press-gallery--strip">
           <a class="press-photo" href="resilience-numerique.html">
-            <img src="assets/img/resilience-numerique.webp" alt="Un jeune homme travaillant sur un ordinateur portable" loading="lazy" decoding="async">
-            <span class="press-photo__cap"><strong>Métiers du numérique</strong><span>Se former à un métier d'avenir.</span></span>
+            <img src="assets/img/etude.webp" alt="Jeunes réunis autour d'une table de travail" loading="lazy" decoding="async">
+            <span class="press-photo__cap"><strong>Salle d'étude</strong><span>Le travail collectif de l'association.</span></span>
           </a>
           <a class="press-photo" href="resilience-agriculture.html">
-            <img src="assets/img/resilience-agriculture.webp" alt="Jeune agricultrice présentant sa récolte de légumes" loading="lazy" decoding="async">
-            <span class="press-photo__cap"><strong>Agriculture</strong><span>La terre, premier employeur du pays.</span></span>
+            <img src="assets/img/horizon.webp" alt="Un acacia au coucher du soleil" loading="lazy" decoding="async">
+            <span class="press-photo__cap"><strong>La terre</strong><span>La Petite Côte, du fleuve aux champs.</span></span>
           </a>
           <a class="press-photo" href="resilience-couture.html">
-            <img src="assets/img/resilience-couture.webp" alt="Des femmes travaillant à la machine à coudre" loading="lazy" decoding="async">
-            <span class="press-photo__cap"><strong>Atelier de couture</strong><span>Un savoir-faire qui fait vivre.</span></span>
+            <img src="assets/img/mains.webp" alt="Un groupe réuni pour un atelier de l'association" loading="lazy" decoding="async">
+            <span class="press-photo__cap"><strong>Atelier collectif</strong><span>Un savoir-faire qui fait vivre.</span></span>
           </a>
           <a class="press-photo" href="resilience-commerce.html">
-            <img src="assets/img/resilience-marche.webp" alt="Vente de poissons au bord du fleuve" loading="lazy" decoding="async">
-            <span class="press-photo__cap"><strong>Commerce et pêche</strong><span>Les femmes au cœur de l'économie locale.</span></span>
+            <img src="assets/img/peche.webp" alt="Pêcheurs au bord de l'eau" loading="lazy" decoding="async">
+            <span class="press-photo__cap"><strong>Pêche et commerce</strong><span>Les métiers du bord de mer.</span></span>
           </a>
           <a class="press-photo" href="resilience-rencontre.html">
-            <img src="assets/img/resilience-formation.webp" alt="Rencontre avec un groupe de jeunes" loading="lazy" decoding="async">
+            <img src="assets/img/formation.webp" alt="Réunion de travail de l'association" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Rencontre</strong><span>Parler aux jeunes là où ils sont.</span></span>
           </a>
           <a class="press-photo" href="resilience-metiers.html">
-            <img src="assets/img/resilience-metiers.webp" alt="Jeune pêcheur sénégalais" loading="lazy" decoding="async">
+            <img src="assets/img/chantier.webp" alt="Jeunes sur un chantier collectif" loading="lazy" decoding="async">
             <span class="press-photo__cap"><strong>Un métier, un avenir</strong><span>La jeunesse qui travaille.</span></span>
           </a>
         </div>
-        <p class="press-note">Photographies d'illustration sous licence Unsplash.</p>
+        <p class="press-note">Photographies de l'association, prises sur ses activités.</p>
       </div>
     </section>"""
 
@@ -1072,6 +1147,28 @@ def build_sejours():
       <figure class="cometes">
         <img src="assets/img/cometes-logo.png" alt="Les Comètes de Sisyphe — séjours éducatifs et thérapeutiques, lieu de vie et d'accueil" width="420" height="782" loading="lazy">
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Six mois, un parcours</p>
+        <h2>Ce que le jeune vit, <em>étape après étape</em>.</h2>
+      </div>
+    </div>
+    <div class="recit">
+      <div class="recit__media">
+        <img src="assets/img/etude.webp" alt="Un groupe de jeunes réunit autour d'une table" width="1200" height="900" loading="lazy" decoding="async">
+      </div>
+      <div class="recit__etapes">
+        <div class="recit__etape"><small>Étape 01 — l'arrivée</small><h3>On pose les affaires, on souffle.</h3><p>Pas de projet, pas de question sur le passé. Un lit, un repas, un adulte qui se présente par son prénom. Le reste vient ensuite.</p></div>
+        <div class="recit__etape"><small>Étape 02 — le cadre</small><h3>Des horaires, une école, un terrain.</h3><p>Les journées se remplissent : classe, atelier, sport, tâches de la maison. Le cadre n'est pas raconté, il se vit — et il rassure.</p></div>
+        <div class="recit__etape"><small>Étape 03 — le séjour</small><h3>Six mois d'activités, de soins et de rencontres.</h3><p>Suivi psychologique, activités culturelles, sorties, engagement collectif. L'équipe observe ce qui tient et ce qui déborde.</p></div>
+        <div class="recit__etape"><small>Étape 04 — le retour</small><h3>Un projet écrit, partagé, suivi.</h3><p>Un bilan, un plan d'insertion scolaire ou professionnelle, un lien avec la structure qui a orienté le jeune. On ne repart pas sur le vide.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1174,7 +1271,7 @@ def build_impact():
         "Impact & transparence",
         "Ce que nous mesurons, <em>ce que nous publions</em>.",
         "Une association crédible ne raconte pas seulement ce qu'elle fait : elle montre ce qui change, et accepte d'être vérifiée. Voici notre cadre de suivi et nos documents.",
-        "dakar.webp",
+        "groupe.webp",
         [("Accueil", "index.html"), ("Impact", None)],
     )
     body += f"""
@@ -1187,6 +1284,24 @@ def build_impact():
       </div>
     </div>
     {stats_band()}
+  </div>
+</section>
+
+<section class="section section--tight bg-sand" id="repartition">
+  <div class="container split split--top">
+    <div class="reveal">
+      <p class="eyebrow">Où va l'argent</p>
+      <h2>100 € donnés, <em>78 €</em> aux programmes.</h2>
+      <p class="lede" style="margin-top:16px">La répartition est votée en Assemblée générale et présentée chaque année avec le rapport d'activité. Elle se lit en trois lignes, sans note de bas de page.</p>
+    </div>
+    <div class="reveal" style="--d:100ms">
+      <div class="repart">
+        <div class="repart__row"><span>Programmes</span><span class="repart__bar"><i style="width:78%"></i></span><span class="repart__pct">78 %</span></div>
+        <div class="repart__row"><span>Coordination et suivi</span><span class="repart__bar"><i style="width:14%"></i></span><span class="repart__pct">14 %</span></div>
+        <div class="repart__row"><span>Frais de structure</span><span class="repart__bar"><i style="width:8%"></i></span><span class="repart__pct">8 %</span></div>
+      </div>
+      <p class="small muted" style="margin-top:20px">Repères donnés par la direction en novembre 2026 ; le détail figure sur la page <a href="transparence.html" style="text-decoration:underline">Transparence</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1258,6 +1373,7 @@ def build_agir():
       <ul class="checklist" style="margin-top:26px">
         <li>Chaque don est affecté à un programme, selon le budget approuvé.</li>
         <li>Un reçu vous est adressé pour tout don, quel qu'en soit le montant.</li>
+        <li>Téranga-G Jeunes Sénégal n'est pas habilitée à délivrer un reçu fiscal : <strong>un don n'ouvre pas droit à réduction d'impôt</strong>. Nous le disons pour que vous donniez en connaissance de cause.</li>
         <li>Les comptes sont certifiés chaque année par un auditeur externe.</li>
           <li>Une comptabilité tenue dans <strong>Qintens</strong> et un ERP dédié : chaque dépense passe par un circuit de validation.</li>
       </ul>
@@ -2887,8 +3003,8 @@ METIERS = [
     dict(
         slug="resilience-agriculture.html",
         titre="Une ferme agricole moderne",
-        photo="assets/img/resilience-agriculture.webp",
-        alt="Jeune agricultrice présentant sa récolte de légumes",
+        photo="assets/img/horizon.webp",
+        alt="Un acacia au coucher du soleil",
         chapeau="Une ferme de démonstration et un centre de formation : faire de la terre un métier d'avenir, "
                 "pas une activité de subsistance.",
         texte=[
@@ -2906,8 +3022,8 @@ METIERS = [
     dict(
         slug="resilience-couture.html",
         titre="Un centre d'incubation des métiers",
-        photo="assets/img/resilience-couture.webp",
-        alt="Des femmes travaillant à la machine à coudre",
+        photo="assets/img/mains.webp",
+        alt="Un groupe réuni pour un atelier de l'association",
         chapeau="Un lieu, des machines, un accompagnement : transformer un savoir-faire en activité qui fait vivre.",
         texte=[
             "Le <strong>centre d'incubation aux métiers et à l'entrepreneuriat</strong> accueille les jeunes porteurs "
@@ -2922,8 +3038,8 @@ METIERS = [
     dict(
         slug="resilience-commerce.html",
         titre="Centrales d'achat et épiceries mobiles",
-        photo="assets/img/resilience-marche.webp",
-        alt="Vente de poissons au bord du fleuve",
+        photo="assets/img/peche.webp",
+        alt="Pêcheurs au bord de l'eau",
         chapeau="Aller au-devant des producteurs comme des acheteurs : la logistique qui crée le débouché.",
         texte=[
             "Produire ne suffit pas. Sans débouché, une récolte pourrit et un atelier ferme. Le programme développe "
@@ -2939,8 +3055,8 @@ METIERS = [
     dict(
         slug="resilience-numerique.html",
         titre="Un centre d'étude et de conseil",
-        photo="assets/img/resilience-numerique.webp",
-        alt="Un jeune homme travaillant sur un ordinateur portable",
+        photo="assets/img/etude.webp",
+        alt="Jeunes réunis autour d'une table de travail",
         chapeau="Documenter, conseiller, outiller : l'économie numérique au service des métiers de la terre et de la mer.",
         texte=[
             "Le programme prévoit un <strong>centre d'étude, de conseil et de documentation</strong> consacré à "
@@ -2955,8 +3071,8 @@ METIERS = [
     dict(
         slug="resilience-rencontre.html",
         titre="Un territoire pour nourrir",
-        photo="assets/img/resilience-formation.webp",
-        alt="Groupe de jeunes réuni sur un terrain",
+        photo="assets/img/formation.webp",
+        alt="Réunion de travail de l'association",
         chapeau="Le TPN — Territoire Pour Nourrir : faire d'un territoire un système alimentaire cohérent.",
         texte=[
             "Le concept de <strong>Territoire Pour Nourrir</strong> part d'une idée simple : la sécurité alimentaire "
@@ -2971,8 +3087,8 @@ METIERS = [
     dict(
         slug="resilience-metiers.html",
         titre="De la formation à l'insertion",
-        photo="assets/img/resilience-metiers.webp",
-        alt="Jeune homme face à la mer",
+        photo="assets/img/chantier.webp",
+        alt="Jeunes sur un chantier collectif",
         chapeau="Accompagner jusqu'à l'activité : le dernier kilomètre de l'insertion, celui où tout se joue.",
         texte=[
             "Former ne suffit pas. Le programme engage un <strong>accompagnement technique et financier</strong> pour "

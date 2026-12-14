@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://teranga-g-jeunes.org/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://teranga-g-jeunes.org/programmes.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://teranga-g-jeunes.org/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/"/><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/programmes.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/programmes.html"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/programmes.html"/><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://teranga-g-jeunes.org/sejours-de-rupture.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://teranga-g-jeunes.org/impact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://teranga-g-jeunes.org/agir.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://teranga-g-jeunes.org/a-propos.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/impact.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/impact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/impact.html"/><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/agir.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/agir.html"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/get-involved.html"/><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/a-propos.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/a-propos.html"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/about.html"/><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teranga-g-jeunes.org/equipe.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://teranga-g-jeunes.org/journal.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://teranga-g-jeunes.org/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/contact.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/contact.html"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/contact.html"/><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://teranga-g-jeunes.org/mentions-legales.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://teranga-g-jeunes.org/confidentialite.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url>
