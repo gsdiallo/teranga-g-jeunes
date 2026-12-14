@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215v"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215A"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -620,11 +620,12 @@ def newsletter_block(dark=False):
 
 HOME_TEMPLATE = """
 <section class="hero hero--plein">
-  <div class="hero__photo">
-    <img src="assets/img/hero-chantier.webp" alt="Trois jeunes du séjour de rupture préparent du mortier pour un chantier collectif à Mbour." width="1800" height="1223" fetchpriority="high" decoding="async">
-  </div>
-  <div class="hero__scrim" aria-hidden="true"></div>
-  <div class="hero__contenu">
+  <div class="hero__scene">
+    <div class="hero__photo">
+      <img src="assets/img/hero-chantier.webp" alt="Trois jeunes du séjour de rupture préparent du mortier pour un chantier collectif à Mbour." width="1800" height="1223" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__contenu">
     <div class="hero__principal">
       <p class="hero__kicker">Chantier collectif · Mbour</p>
       <h1>Grandir, apprendre, repartir.</h1>
@@ -638,8 +639,15 @@ HOME_TEMPLATE = """
       <p>Résidence Amina, SIPRES II Prolongé<br>Sud Foire, Dakar</p>
       <p><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
       <p><a href="contact.html">Écrivez-nous</a></p>
+      </div>
     </div>
   </div>
+  <aside class="hero__strip">
+    <picture>
+      <source media="(max-width: 860px)" srcset="assets/img/hero-grille.webp">
+      <img src="assets/img/hero-filmstrip.webp" alt="Six scènes du séjour de rupture : les drapeaux, la coupe de cheveux, le jet-ski, le chantier, la danse et le temps d'étude." width="467" height="1530" decoding="async">
+    </picture>
+  </aside>
 </section>
 
 PORTES

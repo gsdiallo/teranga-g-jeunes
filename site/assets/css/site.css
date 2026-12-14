@@ -1852,11 +1852,16 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   .hero__scroll { display: none; }
 }
 
-/* --- Heros accueil : photo pleine largeur, texte en surimpression ------- */
+/* --- Heros accueil : photo pleine largeur, texte creme, bande de six photos --- */
 .hero--plein {
-  position: relative; min-height: 88svh; display: flex; align-items: center;
-  padding: 190px var(--gutter) 70px; background: var(--forest); color: var(--sand);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 14.5vw, 270px);
+  min-height: 88svh; padding: 120px 0 0; background: var(--forest); color: var(--sand);
+  align-items: stretch;
   overflow: hidden;
+}
+.hero--plein .hero__scene {
+  position: relative; display: flex; align-items: center;
+  padding: 60px var(--gutter) 56px; overflow: hidden;
 }
 .hero--plein .hero__photo { position: absolute; inset: 0; }
 .hero--plein .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 42%; }
@@ -1868,41 +1873,48 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 }
 .hero--plein .hero__contenu {
   position: relative; width: min(100%, var(--max)); margin-inline: auto;
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
   gap: clamp(28px, 5vw, 90px); align-items: start;
-  padding-left: clamp(0px, 14vw, 220px);
+  padding-left: clamp(0px, 8vw, 130px);
   text-shadow: 0 1px 18px rgba(8, 24, 19, .55);
 }
 .hero--plein .hero__kicker {
   margin: 0 0 18px; font-family: var(--sans); font-size: 12px; font-weight: 700;
-  letter-spacing: .16em; text-transform: uppercase; color: rgba(251, 248, 241, .9);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--sand);
 }
 .hero--plein h1 {
   margin: 0 0 24px; font-family: var(--sans); font-weight: 800;
   font-size: clamp(38px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -.025em;
-  color: #FBF8F1; text-wrap: balance;
+  color: var(--sand); text-wrap: balance;
 }
 .hero--plein .hero__lede {
   margin: 0 0 30px; max-width: 46ch; font-family: var(--sans);
-  font-size: clamp(15px, 1.15vw, 17.5px); line-height: 1.6; color: rgba(251, 248, 241, .92);
+  font-size: clamp(15px, 1.15vw, 17.5px); line-height: 1.6; color: var(--sand);
 }
 .hero--plein .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero--plein .btn--ghost { color: var(--sand); border-color: rgba(243, 236, 223, .55); }
+.hero--plein .btn--light { background: var(--sand); color: var(--forest); }
+.hero--plein .btn--ghost { color: var(--sand); border-color: rgba(243, 236, 223, .6); }
 .hero--plein .hero__coord {
   padding-top: 4px; font-family: var(--sans); font-size: 15.5px; line-height: 1.55;
-  color: rgba(251, 248, 241, .95);
+  color: var(--sand);
 }
 .hero--plein .hero__coord p { margin: 0 0 22px; }
 .hero--plein .hero__coord a {
   color: inherit; text-decoration: none;
-  border-bottom: 1px solid rgba(251, 248, 241, .45); padding-bottom: 2px;
+  border-bottom: 1px solid rgba(243, 236, 223, .5); padding-bottom: 2px;
 }
 .hero--plein .hero__coord a:hover { border-color: var(--gold); color: var(--gold); }
-@media (max-width: 900px) {
-  .hero--plein { padding: 120px var(--gutter) 54px; align-items: flex-end; min-height: 0; }
+.hero--plein .hero__strip { background: #0c0d0d; overflow: hidden; }
+.hero--plein .hero__strip picture { display: block; height: 100%; }
+.hero--plein .hero__strip img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 860px) {
+  .hero--plein { grid-template-columns: 1fr; min-height: 0; padding-top: 74px; }
+  .hero--plein .hero__scene { padding: 34px var(--gutter) 46px; align-items: flex-end; }
   .hero--plein .hero__contenu { grid-template-columns: 1fr; gap: 26px; padding-left: 0; }
   .hero--plein h1 { font-size: clamp(34px, 9vw, 54px); }
   .hero--plein .hero__coord { font-size: 14.5px; }
   .hero--plein .hero__coord p { margin-bottom: 14px; }
+  .hero--plein .hero__strip { aspect-ratio: 1000 / 357; }
+  .hero--plein .hero__strip img { height: 100%; }
 }
-@media (max-width: 860px) { .hero--plein { padding-top: 96px; } }
+

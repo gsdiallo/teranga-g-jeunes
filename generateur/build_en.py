@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261215v"
+CSS_V = "20261215A"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -330,11 +330,12 @@ def build_index():
 
     body = f"""
 <section class="hero hero--plein">
-  <div class="hero__photo">
-    <img src="../assets/img/hero-chantier.webp" alt="" width="1800" height="1223" fetchpriority="high" decoding="async">
-  </div>
-  <div class="hero__scrim" aria-hidden="true"></div>
-  <div class="hero__contenu">
+  <div class="hero__scene">
+    <div class="hero__photo">
+      <img src="../assets/img/hero-chantier.webp" alt="" width="1800" height="1223" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__contenu">
     <div class="hero__principal">
       <p class="hero__kicker">Collective work site · Mbour</p>
       <h1>Grow, learn, move forward.</h1>
@@ -348,8 +349,15 @@ def build_index():
       <p>Résidence Amina, SIPRES II Prolongé<br>Sud Foire, Dakar — Senegal</p>
       <p><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
       <p><a href="contact.html">Write to us</a></p>
+      </div>
     </div>
   </div>
+  <aside class="hero__strip">
+    <picture>
+      <source media="(max-width: 860px)" srcset="../assets/img/hero-grille.webp">
+      <img src="../assets/img/hero-filmstrip.webp" alt="" width="467" height="1530" decoding="async">
+    </picture>
+  </aside>
 </section>
 
 <section class="section section--tight bg-forest">
