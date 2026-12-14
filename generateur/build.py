@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261216E"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261216G"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -454,13 +454,13 @@ def stats_band(dark=True):
 
 def program_cards():
     cards = [
-        ("01", "Séjours de rupture", "Quitter son quotidien pour se reconstruire.", "horizon.webp", "Cœur de métier", "sejours-de-rupture.html"),
+        ("01", "Séjours de rupture", "Quitter son quotidien pour se reconstruire.", "chantier-equipe.webp", "Cœur de métier", "sejours-de-rupture.html"),
         ("02", "Éducation, formation & sport", "L'école, la formation et le sport comme voies d'autonomie.", "classe.webp", "Académie Xamtu-Xamlé", "programmes.html#education"),
         ("03", "Prévention & bienveillance", "Le sport, la musique et le théâtre comme éducation.", "groupe.webp", "Jeunes pour la Paix", "programmes.html#prevention"),
         ("04", "Santé communautaire", "Dépister tôt, accompagner mieux : santé mentale et neurodéveloppement.", "marche.webp", "Projet TÀMBALI", "programmes.html#sante"),
         ("05", "Citoyenneté & engagement", "Des clubs de jeunes qui prennent la parole.", "mains.webp", "Clubs Téranga", "programmes.html#citoyennete"),
         ("06", "Altérité & interculturalité", "La rencontre avec l'autre comme pédagogie.", "culture.webp", "France – Sénégal", "programmes.html#alterite"),
-        ("07", "Résilience économique", "Former, financer, insérer : une économie locale qui retient ses jeunes.", "chantier.webp", "Sénégal 2050", "programmes.html#resilience"),
+        ("07", "Résilience économique", "Former, financer, insérer : une économie locale qui retient ses jeunes.", "peche-horizon.webp", "Sénégal 2050", "programmes.html#resilience"),
     ]
     out = ""
     for num, title, text, img, meta, href in cards:
