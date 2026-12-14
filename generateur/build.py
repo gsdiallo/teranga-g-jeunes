@@ -126,7 +126,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215c"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215h"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -620,7 +620,10 @@ def newsletter_block(dark=False):
 HOME_TEMPLATE = """
 <section class="hero">
   <div class="hero__media">
-    <img src="assets/img/hero.webp" alt="Des jeunes de l'association sur un chantier collectif" width="2200" height="1240" fetchpriority="high" decoding="async">
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/hero-mobile.webp">
+      <img src="assets/img/hero.webp" alt="Un adulte et un enfant de l'association, chacun tenant un drapeau : le Sénégal et la France" width="2200" height="1240" fetchpriority="high" decoding="async">
+    </picture>
   </div>
   <div class="hero__grain"></div>
   <div class="container hero__inner">
@@ -873,9 +876,9 @@ def paroles_block():
 def film_block():
     return f"""<div class="container film__grid">
     <div class="film__text">
-      <p class="eyebrow">Académie Xamtu-Xamlé</p>
-      <h2>Quarante secondes sur le <em>parquet</em>.</h2>
-      <p class="lede" style="margin-top:16px">Une séance d'entraînement à Mbour, filmée par l'encadrement. Le sport comme outil d'insertion : discipline, appartenance, confiance en soi. Sous-titres français sur la voix de l'encadrant.</p>
+      <p class="eyebrow">Talibés · Académie Xamtu-Xamlé</p>
+      <h2>Quarante secondes avec les <em>talibés</em>.</h2>
+      <p class="lede" style="margin-top:16px">Une séance de basket avec des enfants talibés d'un daara de Mbour, filmée par l'encadrement. Pour eux, le parquet est d'abord un repas, un cadre et une heure où l'on ne demande rien. Sous-titres français sur la voix de l'encadrant.</p>
       <p style="margin-top:26px"><a class="link-arrow" href="programmes.html#education">Le sport comme éducation {ARROW}</a></p>
     </div>
     <figure class="film__video">
@@ -1261,6 +1264,39 @@ def build_sejours():
         <div class="step"><span class="step__num">02</span><div><h3>Pendant le séjour</h3><p>Horaires fixes, tâches collectives, ateliers d'alphabétisation, d'informatique et de communication non violente.</p></div></div>
         <div class="step"><span class="step__num">03</span><div><h3>Chaque semaine</h3><p>Entretiens individuels : suivi psychologique et éducatif, ajustement du projet du jeune.</p></div></div>
         <div class="step"><span class="step__num">04</span><div><h3>Le retour</h3><p>Bilan du séjour, plan de réinsertion, lien avec les services et la famille.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">La vie du séjour</p>
+        <h2>Le parcours, <em>en images</em>.</h2>
+      </div>
+    </div>
+    <div class="galerie">
+      <figure class="galerie__item galerie__item--large galerie__item--haut">
+        <img src="assets/img/sejours/danse.webp" alt="Des jeunes dansent ensemble dans une salle commune" width="1080" height="810" loading="lazy" decoding="async">
+      </figure>
+      <figure class="galerie__item galerie__item--small">
+        <img src="assets/img/sejours/jet-ski.webp" alt="Deux jeunes sur un jet-ski au large de la Petite Côte" width="960" height="1280" loading="lazy" decoding="async">
+      </figure>
+      <figure class="galerie__item galerie__item--large">
+        <img src="assets/img/sejours/jeu-collectif.webp" alt="Un groupe de jeunes participe à un jeu collectif en plein air" width="1080" height="608" loading="lazy" decoding="async">
+      </figure>
+      <figure class="galerie__item galerie__item--small">
+        <img src="assets/img/sejours/peche.webp" alt="Un jeune pêche à la ligne sur les rochers de la Petite Côte" width="960" height="1280" loading="lazy" decoding="async">
+      </figure>
+      <figure class="galerie__item galerie__item--small">
+        <img src="assets/img/sejours/monument-dakar.webp" alt="Une jeune devant le Monument de la Renaissance africaine à Dakar" width="720" height="1280" loading="lazy" decoding="async">
+      </figure>
+      <div class="galerie__note">
+        <p class="eyebrow">Ouverture culturelle</p>
+        <h3>Le patrimoine comme terrain éducatif.</h3>
+        <p>Le Monument de la Renaissance africaine, les marchés, le musée : les sorties culturelles ne sont pas une récréation annexe. Elles rappellent l'histoire, ouvrent la conversation et donnent aux jeunes un autre récit que celui de leurs difficultés.</p>
       </div>
     </div>
   </div>

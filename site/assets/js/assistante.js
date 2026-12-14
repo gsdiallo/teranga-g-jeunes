@@ -475,6 +475,7 @@
   /* Elle prend la parole trois secondes apres son arrivee. */
   var greetTimer = setTimeout(function () {
     if (panel.classList.contains("is-open")) return;
+    if (wrap.classList.contains("is-replie")) return;
     wrap.classList.add("is-greet");
   }, 3000);
   if (bubble) {
@@ -779,6 +780,21 @@
     try { saved = JSON.parse(localStorage.getItem(POS_KEY) || "null"); } catch (e) {}
     if (saved && typeof saved.x === "number" && typeof saved.y === "number") place(saved.x, saved.y, false);
   })();
+
+  /* --- Repli : des qu'on quitte le haut de la page, elle devient discrete --- */
+  var replie = null;
+  function ajusterRepli() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var seuil = Math.min(window.innerHeight * 0.35, 320);
+    var doit = y > seuil;
+    if (doit !== replie) {
+      replie = doit;
+      wrap.classList.toggle("is-replie", doit);
+      if (doit) wrap.classList.remove("is-greet");
+    }
+  }
+  window.addEventListener("scroll", ajusterRepli, { passive: true });
+  ajusterRepli();
 
   setFigure("debout");
   scheduleRest();
