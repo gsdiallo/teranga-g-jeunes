@@ -408,6 +408,7 @@
 
   /* --- Le widget -------------------------------------------------------- */
 
+  document.documentElement.classList.add("ta-on");
   var wrap = document.createElement("div");
   wrap.className = "ta";
   wrap.innerHTML =
@@ -472,8 +473,10 @@
       wrap.classList.add("has-figure");
     }
   }
-  /* Elle prend la parole trois secondes apres son arrivee. */
+  /* Sur l'accueil (heros panorama), elle ne parle pas toute seule : le titre doit rester lisible. */
+  var accueil = document.querySelector(".hero--sejours");
   var greetTimer = setTimeout(function () {
+    if (accueil) return;
     if (panel.classList.contains("is-open")) return;
     if (wrap.classList.contains("is-replie")) return;
     wrap.classList.add("is-greet");
