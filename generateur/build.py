@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261215A"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261215D"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -626,19 +626,12 @@ HOME_TEMPLATE = """
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__contenu">
-    <div class="hero__principal">
-      <p class="hero__kicker">Chantier collectif · Mbour</p>
-      <h1>Grandir, apprendre, repartir.</h1>
+      <p class="hero__kicker">Téranga-G Jeunes</p>
+      <h1>Grandir, apprendre, <em>repartir</em>.</h1>
       <p class="hero__lede">Éducation, santé, protection et citoyenneté : nous accompagnons les enfants et les adolescents que la vie a fragilisés, avec une conviction — la jeunesse est la première force de transformation d'un pays.</p>
       <div class="hero__actions">
         <a class="btn btn--light" href="programmes.html">Découvrir nos programmes ARROWICON</a>
         <a class="btn btn--ghost" href="agir.html#donner">Soutenir l'association</a>
-      </div>
-    </div>
-    <div class="hero__coord">
-      <p>Résidence Amina, SIPRES II Prolongé<br>Sud Foire, Dakar</p>
-      <p><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
-      <p><a href="contact.html">Écrivez-nous</a></p>
       </div>
     </div>
   </div>
