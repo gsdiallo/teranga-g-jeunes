@@ -7,8 +7,9 @@
   var SCRIPT = document.currentScript;
   var IMG = SCRIPT ? new URL("../img/assistante/", SCRIPT.src).href : "assets/img/assistante/";
   /* Incrémenter dès qu\'une pose change : contourne le cache du navigateur. */
-  var IMG_V = "20261209b";
+  var IMG_V = "20261217a";
   var LOGO = SCRIPT ? new URL("../img/favicon.png", SCRIPT.src).href : "assets/img/favicon.png";
+  var AVATAR = IMG + "avatar.webp";
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -414,10 +415,16 @@
   wrap.innerHTML =
     '<button class="ta-launcher" type="button" aria-label="Ouvrir la conversation avec Aïda" aria-expanded="false">' +
       '<span class="ta-launcher__fig">' +
-        '<img class="ta-launcher__img" alt="" width="96" height="128" hidden>' +
-        '<span class="ta-launcher__medaille"><img src="' + esc(LOGO) + '" alt="" width="52" height="52"></span>' +
+        '<img class="ta-launcher__img" src="' + esc(AVATAR) + '" alt="" width="132" height="132">' +
+        '<span class="ta-launcher__medaille"><img src="' + esc(LOGO) + '" alt="" width="40" height="40"></span>' +
       '</span>' +
-      '<span class="ta-launcher__label">Une question ?</span>' +
+      '<span class="ta-launcher__text">' +
+        '<span class="ta-launcher__label">Une question ?</span>' +
+        '<span class="ta-launcher__name">Demandez à Aïda</span>' +
+      '</span>' +
+      '<span class="ta-launcher__icon" aria-hidden="true">' +
+        '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.6 7.6 0 0 1-7.6 7.6H8.4L4 22v-5.4A7.6 7.6 0 0 1 11.6 4h.8A7.6 7.6 0 0 1 20 11.6Z"/></svg>' +
+      '</span>' +
     '</button>' +
     '<p class="ta-bubble" aria-hidden="true">' +
       '<span class="ta-bubble__short">Moi c\'est Aïda, une question\u00a0?</span>' +
@@ -462,21 +469,15 @@
   var POSES = null;
 
   function setFigure(name) {
-    if (!imgL || POSES === false) return;
+    if (!imgA || POSES === false) return;
     var src = IMG + name + ".webp?v=" + IMG_V;
-    if (imgL.getAttribute("src") !== src) {
-      imgL.src = src;
+    if (imgA.getAttribute("src") !== src) {
       imgA.src = src;
-      if (imgS) { imgS.src = src; imgS.hidden = false; }
-      imgL.hidden = false;
       imgA.hidden = false;
-      wrap.classList.add("has-figure");
+      if (imgS) { imgS.src = src; imgS.hidden = false; }
     }
   }
-  /* Sur l'accueil (heros panorama), elle ne parle pas toute seule : le titre doit rester lisible. */
-  var accueil = document.querySelector(".hero--sejours, .hero--plein");
   var greetTimer = setTimeout(function () {
-    if (accueil) return;
     if (panel.classList.contains("is-open")) return;
     if (wrap.classList.contains("is-replie")) return;
     wrap.classList.add("is-greet");
@@ -488,7 +489,7 @@
     });
   }
 
-  imgL.addEventListener("load", function () { POSES = true; });
+  imgL.addEventListener("load", function () { POSES = true; wrap.classList.add("has-figure"); });
   imgL.addEventListener("error", function () {
     POSES = false;
     imgL.hidden = true;
@@ -627,6 +628,16 @@
     if (e.key === "Escape" && panel.classList.contains("is-open")) closePanel();
   });
 
+  /* Les boutons et pastilles de la page ouvrent Aïda, et posent la question si besoin. */
+  document.addEventListener("click", function (e) {
+    var cible = e.target && e.target.closest ? e.target.closest("[data-ta-open], [data-ta-ask]") : null;
+    if (!cible) return;
+    e.preventDefault();
+    var q = cible.getAttribute("data-ta-ask");
+    if (!panel.classList.contains("is-open")) openPanel();
+    if (q) setTimeout(function () { send(q); }, 320);
+  });
+
   /* --- Déplacement : souris, doigt, position mémorisée ------------------- */
 
   var POS_KEY = "teranga.assistante.pos.v1";
@@ -634,7 +645,7 @@
 
   function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
   function bounds() {
-    var w = wrap.offsetWidth || 104, h = wrap.offsetHeight || 140;
+    var w = wrap.offsetWidth || 236, h = wrap.offsetHeight || 78;
     return { maxX: Math.max(8, window.innerWidth - w - 12), maxY: Math.max(8, window.innerHeight - h - 12) };
   }
   function layoutPanel() {
@@ -706,7 +717,7 @@
     try { localStorage.removeItem(POS_KEY); } catch (e) {}
     wrap.classList.remove("is-placed");
     wrap.style.left = wrap.style.top = "";
-    panel.style.left = panel.style.top = panel.style.height = "";
+    panel.style.left = panel.style.top = panel.style.height = panel.style.marginLeft = panel.style.marginTop = "";
   }
 
   launcher.addEventListener("pointerdown", function (e) {

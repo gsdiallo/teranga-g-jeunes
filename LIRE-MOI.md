@@ -83,3 +83,36 @@ ou par l'association : ce fichier n'est pas destiné à l'édition quotidienne.
 `.github/workflows/publier.yml` reconstruit et publie à chaque envoi sur
 `main`. Le site de production reste chez OVH tant que la bascule n'est pas
 faite ; cette version sert de site de travail et de secours.
+
+## L'assistante d'accueil
+
+Une capsule flottante, en bas à droite (en bas à gauche sur mobile), ouvre une fenêtre de questions-réponses. Elle se réduit à son avatar dès qu'on descend dans la page, et se laisse déplacer.
+Elle est chargée par `site/assets/js/assistante.js`, sur toutes les pages.
+
+- **Ce qu'elle sait** : les sept programmes et les séjours de rupture. Pour le reste, elle renvoie vers la page concernée (don, bénévolat, partenariat, contact).
+- **Sujets sensibles** : si un message parle de signalement, de danger, d'abus ou d'urgence, elle ne répond pas — elle donne `protection@teranga-g-jeunes.org` et le +221 33 801 7178, et renvoie à la page Protection.
+- **Aucune IA, aucune clé, aucune requête réseau.** Les réponses sont écrites dans `FAQ` (tableau en haut du fichier), avec des mots-clés et des liens.
+- **Déplaçable** à la souris et au doigt ; la position est mémorisée dans le navigateur. Un clic droit la remet en place.
+- **Veille** : après 30 secondes sans interaction, sa silhouette se repose ; un mouvement la réveille.
+- **Bande d'accueil** : sur la page d'accueil, la bande « Une question ? Aïda vous répond. » ouvre la même conversation ; ses pastilles posent directement la question (`data-ta-ask`).
+
+### Modifier une réponse
+
+Ouvrez `site/assets/js/assistante.js`, cherchez l'entrée dans `FAQ` :
+
+```js
+{ id: "sejours", kw: ["sejour", "rupture", "cometes"],
+  a: "Le texte de la réponse, en HTML simple.",
+  links: [["sejours-de-rupture.html", "La page des séjours"]] }
+```
+
+Ajoutez des mots-clés au pluriel et sans accent : la recherche les normalise.
+
+### Les images de pose (facultatives)
+
+Si les six fichiers existent dans `site/assets/img/assistante/`, ils remplacent la médaille du logo :
+
+`debout.webp`, `marche.webp`, `ecrit.webp`, `lit.webp`, `repond.webp`, `assise.webp`
+
+Format : WebP, fond transparent, environ 300 × 400 px, personnage cadré de la tête aux pieds.
+Sans ces fichiers, l'assistante s'affiche sous forme de médaille — le reste fonctionne à l'identique.

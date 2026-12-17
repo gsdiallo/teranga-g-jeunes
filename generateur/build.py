@@ -121,13 +121,13 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
-  <script src="assets/js/assistante.js?v=20261215c" defer></script>
+  <script src="assets/js/assistante.js?v=20261217a" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261216H"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261217B"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -650,6 +650,8 @@ HOME_TEMPLATE = """
 
 PORTES
 
+GUIDE
+
 <section class="section manifesto">
   <div class="container">
     <div class="split split--wide-right">
@@ -807,6 +809,36 @@ def portes_block():
 </section>"""
 
 
+def guide_block():
+    return f"""
+<section class="guide reveal" aria-labelledby="guide-titre">
+  <div class="container guide__inner">
+    <div class="guide__text">
+      <p class="eyebrow">Aïda · Assistante virtuelle</p>
+      <h2 id="guide-titre">Une question ? <em>Aïda vous répond.</em></h2>
+      <p class="guide__lede">Du don au séjour de rupture, en passant par les programmes, l'équipe ou les documents : Aïda répond à partir des pages du site, à toute heure. Pour une question personnelle, elle vous oriente vers la bonne personne.</p>
+      <div class="guide__actions">
+        <a class="btn btn--gold" href="faq.html" data-ta-open>Poser une question {ARROW}</a>
+        <span class="guide__trust"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.4 2.9 7.9 7 9.8 4.1-1.9 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 11.6 2.2 2.2L15.4 9"/></svg>Réponses issues des pages du site, jamais inventées</span>
+      </div>
+      <div class="guide__chips">
+        <a class="guide__chip" href="faq.html" data-ta-ask="Faire un don">Faire un don</a>
+        <a class="guide__chip" href="faq.html" data-ta-ask="Les séjours de rupture">Les séjours de rupture</a>
+        <a class="guide__chip" href="faq.html" data-ta-ask="Où êtes-vous ?">Où êtes-vous ?</a>
+        <a class="guide__chip" href="faq.html" data-ta-ask="Devenir bénévole">Devenir bénévole</a>
+      </div>
+    </div>
+    <div class="guide__scene">
+      <span class="guide__cercle" aria-hidden="true"></span>
+      <span class="guide__bulle guide__bulle--question">Comment aider ?</span>
+      <span class="guide__bulle guide__bulle--reponse"><b>Aïda</b>Je consulte les pages du site pour vous répondre.</span>
+      <img class="guide__figure" src="assets/img/assistante/debout.webp" alt="Aïda, l'assistante virtuelle de Téranga-G Jeunes Sénégal." width="207" height="460" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>"""
+
+
+
 def transparence_block():
     return f"""
 <div class="transparence reveal">
@@ -834,6 +866,7 @@ def transparence_block():
 def home_body():
     return (HOME_TEMPLATE.replace("ARROWICON", ARROW)
             .replace("PORTES", portes_block())
+            .replace("GUIDE", guide_block())
             .replace("TRANSPARENCE", transparence_block())
             .replace("STATS", stats_band())
             .replace("CARDS", program_cards())
