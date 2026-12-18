@@ -1983,3 +1983,97 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   .footer__bloc { padding: 22px 20px; }
   .footer__bloc > .footer__top { grid-template-columns: 1fr; gap: 26px; }
 }
+
+
+/* ========================================================================== */
+/* 14. OUVERTURE DE PAGE ET DEGRADES DE TITRES                               */
+/* ========================================================================== */
+
+/* --- Degrades discrets sur les grands titres ----------------------------- */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .section:not(.bg-forest) h2,
+  .section-head h2 {
+    background-image: linear-gradient(180deg, #0E211C 0%, #16382F 58%, #245442 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .section:not(.bg-forest) h2 em,
+  .section-head h2 em { -webkit-text-fill-color: var(--terracotta); }
+
+  .hero--plein h1,
+  .page-hero h1,
+  .hero--page h1,
+  .bg-forest h2,
+  .cta-band h2,
+  .guide h2,
+  .footer__city,
+  .bandeau-citation blockquote {
+    background-image: linear-gradient(180deg, #FFFDF8 0%, #F4E9D2 52%, #DECBA0 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero--plein h1 em,
+  .page-hero h1 em,
+  .hero--page h1 em,
+  .bg-forest h2 em,
+  .cta-band h2 em,
+  .guide h2 em { -webkit-text-fill-color: var(--gold); }
+
+  .stat__num {
+    background-image: linear-gradient(180deg, #FFFDF8 0%, #F6EAD0 55%, #E3C383 120%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .stat__num sup { -webkit-text-fill-color: var(--gold); }
+}
+
+/* --- Ouverture de page : le logo rebondit, le haut se pose -------------- */
+@keyframes intro-bounce {
+  0%   { opacity: 0; transform: translateY(-44px) scale(.78) rotate(-8deg); }
+  46%  { opacity: 1; transform: translateY(7px) scale(1.05) rotate(3deg); }
+  66%  { transform: translateY(-5px) scale(.98) rotate(-1.4deg); }
+  82%  { transform: translateY(2.5px) scale(1.015) rotate(.6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes intro-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes intro-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes intro-side { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+@keyframes intro-zoom { from { opacity: .35; transform: scale(1.055); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar { animation: intro-down .5s var(--ease) .05s both; }
+  .header .brand__logo { animation: intro-bounce .95s cubic-bezier(.24, .88, .32, 1) .08s both; transform-origin: 50% 88%; }
+  .header .nav__item { animation: intro-down .5s var(--ease) both; }
+  .header .nav__item:nth-child(1) { animation-delay: .18s; }
+  .header .nav__item:nth-child(2) { animation-delay: .24s; }
+  .header .nav__item:nth-child(3) { animation-delay: .3s; }
+  .header .nav__item:nth-child(4) { animation-delay: .36s; }
+  .header .nav__item:nth-child(5) { animation-delay: .42s; }
+  .header .nav__item:nth-child(6) { animation-delay: .48s; }
+  .header .header__actions > * { animation: intro-down .5s var(--ease) both; }
+  .header .header__actions > *:nth-child(1) { animation-delay: .4s; }
+  .header .header__actions > *:nth-child(2) { animation-delay: .48s; }
+  .header .header__actions > *:nth-child(3) { animation-delay: .56s; }
+
+  .hero .hero__kicker { animation: intro-up .6s var(--ease) .22s both; }
+  .hero h1 { animation: intro-up .7s var(--ease) .3s both; }
+  .hero .hero__lede { animation: intro-up .7s var(--ease) .42s both; }
+  .hero .hero__actions { animation: intro-up .7s var(--ease) .54s both; }
+  .hero--plein .hero__photo img { animation: intro-zoom 1.25s var(--ease) .05s both; }
+  .hero--plein .hero__strip { animation: intro-side .85s var(--ease) .22s both; }
+
+  .page-hero .breadcrumb { animation: intro-up .55s var(--ease) .12s both; }
+  .page-hero .eyebrow { animation: intro-up .55s var(--ease) .2s both; }
+  .page-hero h1 { animation: intro-up .7s var(--ease) .28s both; }
+  .page-hero .lede { animation: intro-up .7s var(--ease) .4s both; }
+  .page-hero .page-hero__media img { animation: intro-zoom 1.25s var(--ease) .05s both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar, .header .brand__logo, .header .nav__item,
+  .header .header__actions > *, .hero .hero__kicker, .hero h1,
+  .hero .hero__lede, .hero .hero__actions,
+  .hero--plein .hero__photo img, .hero--plein .hero__strip,
+  .page-hero .breadcrumb, .page-hero .eyebrow, .page-hero h1,
+  .page-hero .lede, .page-hero .page-hero__media img { animation: none !important; }
+}
