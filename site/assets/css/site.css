@@ -2079,3 +2079,56 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   .page-hero .breadcrumb, .page-hero .eyebrow, .page-hero h1,
   .page-hero .lede, .page-hero .page-hero__media img { animation: none !important; }
 }
+
+
+/* ========================================================================== */
+/* 15. PIED DE PAGE EN VERRE (LIQUID GLASS)                                  */
+/* ========================================================================== */
+.footer { position: relative; overflow: hidden; }
+.footer::before,
+.footer::after {
+  content: ""; position: absolute; border-radius: 50%;
+  pointer-events: none; filter: blur(64px); z-index: 0;
+}
+.footer::before {
+  width: 560px; height: 460px; right: 2%; top: 6%;
+  background:
+    radial-gradient(circle at 32% 32%, rgba(224, 164, 75, .30), rgba(224, 164, 75, 0) 66%),
+    radial-gradient(circle at 70% 68%, rgba(195, 86, 47, .16), rgba(195, 86, 47, 0) 70%);
+}
+.footer::after {
+  width: 440px; height: 380px; left: -8%; bottom: -12%;
+  background: radial-gradient(circle at 50% 50%, rgba(18, 52, 44, .26), rgba(18, 52, 44, 0) 70%);
+}
+.footer > .container { position: relative; z-index: 1; }
+
+.footer__bloc {
+  border-radius: 28px;
+  background:
+    linear-gradient(135deg, rgba(18, 52, 44, .88) 0%, rgba(13, 40, 34, .76) 46%, rgba(18, 52, 44, .86) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .26);
+  box-shadow:
+    0 28px 64px -24px rgba(14, 33, 28, .58),
+    0 2px 10px rgba(14, 33, 28, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .44),
+    inset 0 -1px 0 rgba(255, 255, 255, .07),
+    inset 1px 0 0 rgba(255, 255, 255, .10);
+}
+.footer__bloc::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(120% 80% at 14% -14%, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 48%),
+    linear-gradient(160deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, 0) 34%);
+}
+.footer__bloc::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; z-index: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .07),
+    inset 0 -16px 28px -20px rgba(255, 255, 255, .22);
+}
+.footer__bloc > .footer__top { position: relative; z-index: 2; }
+.footer__mark { z-index: 1; }
