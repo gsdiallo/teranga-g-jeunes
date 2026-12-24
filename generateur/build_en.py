@@ -43,7 +43,7 @@ NAV_EN = [
     ], ("More about us", "about.html")),
     ("programmes", "Programmes", "programmes.html", [
         ("THE DISPOSITIVE", [
-            ("Residential break programmes", "programmes.html#sejours", "Two homes, fourteen young people, six renewable months."),
+            ("Remobilisation stays", "programmes.html#sejours", "Two homes, fourteen young people, six renewable months."),
         ]),
         ("THE SEVEN AREAS", [
             ("Education, training and sport", "programmes.html#education", "Schooling, guidance, the Xamtu-Xamlé academy."),
@@ -221,7 +221,7 @@ def footer():
       </div>
       <div>
         <h3>Programmes</h3>
-        <ul><li><a href="programmes.html#sejours">Residential break programmes</a></li>
+        <ul><li><a href="programmes.html#sejours">Remobilisation stays</a></li>
           <li><a href="programmes.html#education">Education, training and sport</a></li>
           <li><a href="programmes.html#prevention">Prevention and safeguarding</a></li>
           <li><a href="programmes.html#health">Community health</a></li>
@@ -310,7 +310,7 @@ def build_index():
                     ])
 
     axes = [
-        ("01", "Residential break programmes", "Leaving daily life behind to rebuild."),
+        ("01", "Remobilisation stays", "Leaving daily life behind to rebuild."),
         ("02", "Education, training and sport", "School, training and sport as routes to independence."),
         ("03", "Prevention and safeguarding", "Sport, music and theatre as education."),
         ("04", "Community health", "Screen earlier, support better: mental health and neurodevelopment."),
@@ -464,7 +464,7 @@ def build_about():
 
 def build_programmes():
     axes = [
-        ("sejours", "01", "Residential break programmes", "horizon.webp",
+        ("sejours", "01", "Remobilisation stays", "horizon.webp",
          "An educational placement for young people in serious difficulty: violence, school dropout, "
          "risky behaviour. The aim is to take them away from their usual environment, trigger a positive "
          "shift, restore trust and build a life plan.",
@@ -577,7 +577,7 @@ def build_programmes():
 
     return page(
         "Programmes",
-        "Seven areas of work in Mbour and Saly: residential breaks, education and sport, prevention, "
+        "Seven areas of work in Mbour and Saly: remobilisation stays, education and sport, prevention, "
         "community health, citizenship, otherness and economic resilience.",
         "programmes.html",
         body=f"""

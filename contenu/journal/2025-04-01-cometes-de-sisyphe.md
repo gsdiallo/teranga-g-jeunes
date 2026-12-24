@@ -1,5 +1,5 @@
 ---
-titre: "Séjours de rupture : le protocole est écrit"
+titre: "Séjours de remobilisation : le protocole est écrit"
 date: "Avril 2025"
 rubrique: "Programmes"
 image: "horizon-marque.webp"
@@ -8,7 +8,7 @@ slug: "journal-cometes-de-sisyphe.html"
 ordre: "2025-04-01"
 ---
 
-Un séjour de rupture ne s'improvise pas. Le projet « Les Comètes de Sisyphe », rédigé en avril 2025, décrit précisément ce que nous faisons, pour qui, et dans quelles conditions. C'est le document de référence de notre cœur de métier.
+Un séjour de remobilisation ne s'improvise pas. Le projet « Les Comètes de Sisyphe », rédigé en avril 2025, décrit précisément ce que nous faisons, pour qui, et dans quelles conditions. C'est le document de référence de notre cœur de métier.
 
 **Le cadre.** Deux lieux de vie et d'accueil de sept places chacun, dont deux réservées au répit ponctuel. Quatorze jeunes au total, garçons et filles, de 10 à 21 ans, relevant d'une mesure de protection de l'enfance et présentant des difficultés multiples.
 

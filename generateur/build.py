@@ -54,7 +54,7 @@ NAV = [
     ], "Toute l'association"),
     ("programmes", "Programmes", "programmes.html", [
         ("Le dispositif", [
-            ("Séjours de rupture", "sejours-de-rupture.html",
+            ("Séjours de remobilisation", "sejours-de-rupture.html",
              "Deux lieux de vie, quatorze jeunes, six mois renouvelables."),
         ]),
         ("Les sept axes", [
@@ -245,7 +245,7 @@ def header(active="", slug="index.html"):
 
 
 def footer():
-    prog = ["Séjours de rupture", "Éducation, formation & sport", "Prévention & bienveillance",
+    prog = ["Séjours de remobilisation", "Éducation, formation & sport", "Prévention & bienveillance",
             "Santé communautaire", "Citoyenneté & engagement", "Altérité & interculturalité"]
     prog_links = "".join(f'<li><a href="programmes.html">{p}</a></li>' for p in prog)
     return f"""
@@ -454,7 +454,7 @@ def stats_band(dark=True):
 
 def program_cards():
     cards = [
-        ("01", "Séjours de rupture", "Quitter son quotidien pour se reconstruire.", "chantier-equipe.webp", "Cœur de métier", "sejours-de-rupture.html"),
+        ("01", "Séjours de remobilisation", "Quitter son quotidien pour se reconstruire.", "chantier-equipe.webp", "Cœur de métier", "sejours-de-rupture.html"),
         ("02", "Éducation, formation & sport", "L'école, la formation et le sport comme voies d'autonomie.", "classe.webp", "Académie Xamtu-Xamlé", "programmes.html#education"),
         ("03", "Prévention & bienveillance", "Le sport, la musique et le théâtre comme éducation.", "groupe.webp", "Jeunes pour la Paix", "programmes.html#prevention"),
         ("04", "Santé communautaire", "Dépister tôt, accompagner mieux : santé mentale et neurodéveloppement.", "marche.webp", "Projet TÀMBALI", "programmes.html#sante"),
@@ -627,7 +627,7 @@ HOME_TEMPLATE = """
 <section class="hero hero--plein">
   <div class="hero__scene">
     <div class="hero__photo">
-      <img src="assets/img/hero-chantier.webp" alt="Trois jeunes du séjour de rupture préparent du mortier pour un chantier collectif à Mbour." width="1800" height="1223" fetchpriority="high" decoding="async">
+      <img src="assets/img/hero-chantier.webp" alt="Trois jeunes du séjour de remobilisation préparent du mortier pour un chantier collectif à Mbour." width="1800" height="1223" fetchpriority="high" decoding="async">
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__contenu">
@@ -643,7 +643,7 @@ HOME_TEMPLATE = """
   <aside class="hero__strip">
     <picture>
       <source media="(max-width: 860px)" srcset="assets/img/hero-grille.webp">
-      <img src="assets/img/hero-filmstrip.webp" alt="Six scènes du séjour de rupture : les drapeaux, la coupe de cheveux, le jet-ski, le chantier, la danse et le temps d'étude." width="467" height="1530" decoding="async">
+      <img src="assets/img/hero-filmstrip.webp" alt="Six scènes du séjour de remobilisation : les drapeaux, la coupe de cheveux, le jet-ski, le chantier, la danse et le temps d'étude." width="467" height="1530" decoding="async">
     </picture>
   </aside>
 </section>
@@ -703,7 +703,7 @@ GUIDE
       <div class="section-head__text">
         <p class="eyebrow">Nos programmes</p>
         <h2>Sept manières d'accompagner un <em>jeune</em>.</h2>
-        <p class="lede" style="margin-top:16px">Du séjour de rupture à la santé communautaire, chaque axe répond à un besoin identifié sur le terrain, à Mbour et à Saly.</p>
+        <p class="lede" style="margin-top:16px">Du séjour de remobilisation à la santé communautaire, chaque axe répond à un besoin identifié sur le terrain, à Mbour et à Saly.</p>
       </div>
       <a class="link-arrow" href="programmes.html">Tous les programmes ARROWICON</a>
     </div>
@@ -714,7 +714,7 @@ GUIDE
 <section class="pause">
   <img class="pause__bg" src="assets/img/plage.webp" alt="" width="2000" height="1150" loading="lazy" decoding="async">
   <div class="container pause__inner">
-    <p class="eyebrow eyebrow--light">Séjours de rupture</p>
+    <p class="eyebrow eyebrow--light">Séjours de remobilisation</p>
     <p class="pause__quote">Parfois, il suffit d'un horizon pour recommencer.</p>
     <a class="link-arrow" href="sejours-de-rupture.html" style="color:var(--sand)">Découvrir le dispositif ARROWICON</a>
   </div>
@@ -728,7 +728,7 @@ GUIDE
     <div class="feature__body">
       <p class="eyebrow eyebrow--light">Cœur de métier</p>
       <h2 style="max-width:14ch">Sortir du cadre, pour <em>se reconstruire</em>.</h2>
-      <p class="lede lede--light" style="margin-top:18px">Les séjours de rupture sont des mesures éducatives destinées à des jeunes en grande difficulté : violences, décrochage scolaire, comportements à risque. Loin de leur environnement, encadrés par des professionnels, ils retrouvent des repères et un projet.</p>
+      <p class="lede lede--light" style="margin-top:18px">Les séjours de remobilisation sont des mesures éducatives destinées à des jeunes en grande difficulté : violences, décrochage scolaire, comportements à risque. Loin de leur environnement, encadrés par des professionnels, ils retrouvent des repères et un projet.</p>
       <div class="steps">
         <div class="step"><span class="step__num">01</span><div><h3>Accueillir</h3><p>Un cadre sécurisé, des horaires, des tâches collectives, une équipe pluridisciplinaire.</p></div></div>
         <div class="step"><span class="step__num">02</span><div><h3>Éloigner</h3><p>Quitter l'environnement de rupture, sans rompre les liens avec les familles et les services.</p></div></div>
@@ -816,14 +816,14 @@ def guide_block():
     <div class="guide__text">
       <p class="eyebrow">Aïda · Assistante virtuelle</p>
       <h2 id="guide-titre">Une question ? <em>Aïda vous répond.</em></h2>
-      <p class="guide__lede">Du don au séjour de rupture, en passant par les programmes, l'équipe ou les documents : Aïda répond à partir des pages du site, à toute heure. Pour une question personnelle, elle vous oriente vers la bonne personne.</p>
+      <p class="guide__lede">Du don au séjour de remobilisation, en passant par les programmes, l'équipe ou les documents : Aïda répond à partir des pages du site, à toute heure. Pour une question personnelle, elle vous oriente vers la bonne personne.</p>
       <div class="guide__actions">
         <a class="btn btn--gold" href="faq.html" data-ta-open>Poser une question {ARROW}</a>
         <span class="guide__trust"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.2c0 4.4 2.9 7.9 7 9.8 4.1-1.9 7-5.4 7-9.8V6l-7-3Z"/><path d="m9 11.6 2.2 2.2L15.4 9"/></svg>Réponses issues des pages du site, jamais inventées</span>
       </div>
       <div class="guide__chips">
         <a class="guide__chip" href="faq.html" data-ta-ask="Faire un don">Faire un don</a>
-        <a class="guide__chip" href="faq.html" data-ta-ask="Les séjours de rupture">Les séjours de rupture</a>
+        <a class="guide__chip" href="faq.html" data-ta-ask="Les séjours de remobilisation">Les séjours de remobilisation</a>
         <a class="guide__chip" href="faq.html" data-ta-ask="Où êtes-vous ?">Où êtes-vous ?</a>
         <a class="guide__chip" href="faq.html" data-ta-ask="Devenir bénévole">Devenir bénévole</a>
       </div>
@@ -974,7 +974,7 @@ def page_hero(kicker, title, lede, img="", crumbs=()):
 # PROGRAMMES
 # --------------------------------------------------------------------------
 AXES = [
-    ("sejours", "01", "Séjours de rupture", "horizon.webp",
+    ("sejours", "01", "Séjours de remobilisation", "horizon.webp",
      "Une mesure éducative pour des jeunes en grande difficulté : violences, décrochage scolaire, comportements à risque. L'objectif est de les éloigner de leur environnement habituel pour provoquer un déclic positif, restaurer la confiance et construire un projet de vie.",
      ["Immersion culturelle forte : changement radical de repères, découverte de la solidarité et du respect.",
       "Cadre éducatif structuré : activités pédagogiques, sportives et humanitaires.",
@@ -1204,21 +1204,21 @@ def build_programmes():
   </div>
 </section>
 <div class="container">{blocks}</div>
-{cta_band("Un programme peut changer une trajectoire.", "Les séjours de rupture sont notre cœur de métier. Les autres axes en prolongent l'effet, dans la durée.")}
+{cta_band("Un programme peut changer une trajectoire.", "Les séjours de remobilisation sont notre cœur de métier. Les autres axes en prolongent l'effet, dans la durée.")}
 """
     return page("Programmes", "Sept axes d'intervention pour l'éducation, la santé, la protection et la citoyenneté des jeunes au Sénégal.", "programmes.html", body, active="programmes", og="classe.webp")
 
 
 # --------------------------------------------------------------------------
-# SÉJOURS DE RUPTURE
+# SÉJOURS DE REMOBILISATION
 # --------------------------------------------------------------------------
 def build_sejours():
     body = page_hero(
         "Cœur de métier",
         "Sortir du cadre, pour <em>se reconstruire</em>.",
-        "Les séjours de rupture sont des mesures éducatives proposées à des jeunes en grande difficulté. Loin de leur environnement habituel, encadrés par des professionnels, ils retrouvent des repères et un projet de vie.",
+        "Les séjours de remobilisation sont des mesures éducatives proposées à des jeunes en grande difficulté. Loin de leur environnement habituel, encadrés par des professionnels, ils retrouvent des repères et un projet de vie.",
         "horizon.webp",
-        [("Accueil", "index.html"), ("Programmes", "programmes.html"), ("Séjours de rupture", None)],
+        [("Accueil", "index.html"), ("Programmes", "programmes.html"), ("Séjours de remobilisation", None)],
     )
     body += """
 <section class="section">
@@ -1228,7 +1228,7 @@ def build_sejours():
       <h2>Éloigner pour mieux revenir.</h2>
     </div>
     <div class="reveal" style="--d:100ms">
-      <p class="lede">Un séjour de rupture n'est pas une mise à l'écart : c'est un temps construit, avec un début, un cadre et une fin. Le départ crée une distance utile ; le retour, préparé, fait partie du soin.</p>
+      <p class="lede">Un séjour de remobilisation n'est pas une mise à l'écart : c'est un temps construit, avec un début, un cadre et une fin. Le départ crée une distance utile ; le retour, préparé, fait partie du soin.</p>
       <p style="margin-top:20px">Le choix du Sénégal s'appuie sur trois réalités : une immersion culturelle forte qui déplace les repères, un cadre éducatif structuré — ateliers, sport, culture, actions solidaires — et un encadrement professionnel assuré par des éducateurs spécialisés, avec un suivi psychologique et une coordination avec les autorités françaises.</p>
       <blockquote class="pull">« Restaurer la confiance et construire un projet de vie : c'est tout l'objet du séjour. »</blockquote>
     </div>
@@ -1352,7 +1352,7 @@ def build_sejours():
     </div>
     <div class="accordion reveal" style="--d:100ms">
       <details open>
-        <summary>À qui s'adresse un séjour de rupture ?</summary>
+        <summary>À qui s'adresse un séjour de remobilisation ?</summary>
         <div class="accordion__body">À des jeunes en grande difficulté — violences, décrochage scolaire, comportements à risque — pour lesquels le maintien dans l'environnement habituel ne permet plus d'avancer. Chaque situation est étudiée individuellement.</div>
       </details>
       <details>
@@ -1371,7 +1371,7 @@ def build_sejours():
   </div>
 </section>
 """ + cta_band("Vous accompagnez un jeune concerné ?", "Écrivez-nous : nous étudions chaque situation avec les professionnels et les services compétents.", primary=("Nous écrire", "contact.html"), secondary=("Comprendre nos programmes", "programmes.html")) + newsletter_block()
-    return page("Séjours de rupture", "Un dispositif éducatif structuré pour les jeunes en grande difficulté, à Saly, au Sénégal.", "sejours-de-rupture.html", body, active="programmes", og="horizon.webp")
+    return page("Séjours de remobilisation", "Un dispositif éducatif structuré pour les jeunes en grande difficulté, à Saly, au Sénégal.", "sejours-de-rupture.html", body, active="programmes", og="horizon.webp")
 
 
 # --------------------------------------------------------------------------
@@ -1506,7 +1506,7 @@ def build_agir():
     <div class="reveal">
       <p class="eyebrow">Faire un don</p>
       <h2>Un don, un usage clair.</h2>
-      <p class="lede" style="margin-top:16px">Les dons financent les programmes validés par l'Assemblée générale : séjours de rupture, centre de ressources, actions de santé communautaire.</p>
+      <p class="lede" style="margin-top:16px">Les dons financent les programmes validés par l'Assemblée générale : séjours de remobilisation, centre de ressources, actions de santé communautaire.</p>
       <ul class="checklist" style="margin-top:26px">
         <li>Chaque don est affecté à un programme, selon le budget approuvé.</li>
         <li>Un reçu vous est adressé pour tout don, quel qu'en soit le montant.</li>
@@ -1535,7 +1535,7 @@ def build_agir():
         <div class="field">
           <label for="don-affectation">Affecter mon don à</label>
           <select id="don-affectation" name="affectation">
-            <option>Séjours de rupture</option>
+            <option>Séjours de remobilisation</option>
             <option>Éducation &amp; formation</option>
             <option>Santé communautaire</option>
             <option>Résilience économique des jeunes</option>
@@ -1639,7 +1639,7 @@ def build_apropos():
     <div class="org">
       <div class="org__item"><span class="org__tag">12 juin 2025</span><h3>Création à Dakar</h3><p>Les statuts sont adoptés en Assemblée générale constitutive, conformément au code des Obligations civiles et commerciales du Sénégal.</p></div>
       <div class="org__item"><span class="org__tag">2025 – 2026</span><h3>Reconnaissance &amp; installation</h3><p>Formalités légales, ouverture des comptes, installation du siège à Sud Foire et de l'antenne opérationnelle à Mbour.</p></div>
-      <div class="org__item"><span class="org__tag">2026</span><h3>Première année d'action</h3><p>Lancement des programmes, recrutement de l'équipe, premiers séjours de rupture à Saly.</p></div>
+      <div class="org__item"><span class="org__tag">2026</span><h3>Première année d'action</h3><p>Lancement des programmes, recrutement de l'équipe, premiers séjours de remobilisation à Saly.</p></div>
       <div class="org__item"><span class="org__tag">Ensuite</span><h3>Montée en puissance</h3><p>Élargissement des programmes, professionnalisation et nouveaux sites à l'étude.</p></div>
     </div>
   </div>
@@ -1878,7 +1878,7 @@ def build_contact():
     </div>
     <div class="contacts">
         <a href="mailto:sejours@teranga-g-jeunes.org">
-          <strong>Séjours de rupture</strong>
+          <strong>Séjours de remobilisation</strong>
           <span>sejours@teranga-g-jeunes.org</span>
           <span>+221 33 801 7175</span>
         </a>
@@ -1948,7 +1948,7 @@ def build_404():
   <div class="container">
     <div class="org">
       <a class="org__item" href="index.html"><span class="org__tag">01</span><h3>Accueil</h3><p>La mission, les programmes et les trois sites de l'association.</p></a>
-      <a class="org__item" href="programmes.html"><span class="org__tag">02</span><h3>Programmes</h3><p>Les sept axes d'intervention, dont les séjours de rupture.</p></a>
+      <a class="org__item" href="programmes.html"><span class="org__tag">02</span><h3>Programmes</h3><p>Les sept axes d'intervention, dont les séjours de remobilisation.</p></a>
       <a class="org__item" href="agir.html"><span class="org__tag">03</span><h3>Agir</h3><p>Donner, devenir bénévole ou partenaire.</p></a>
       <a class="org__item" href="contact.html"><span class="org__tag">04</span><h3>Contact</h3><p>Écrire à l'équipe, à Dakar ou à Mbour.</p></a>
     </div>
@@ -2569,7 +2569,7 @@ def build_presse():
 
     PHOTOS = [
         ("hero.webp", "Chantier collectif", "Des jeunes de l'association sur un chantier, à Mbour."),
-        ("horizon.webp", "L'acacia au coucher du soleil", "Image d'illustration utilisée pour les séjours de rupture."),
+        ("horizon.webp", "L'acacia au coucher du soleil", "Image d'illustration utilisée pour les séjours de remobilisation."),
         ("classe.webp", "Académie de basket", "Séance d'entraînement de l'académie Xamtu-Xamlé, à Mbour."),
         ("plage.webp", "Face à l'horizon", "Un jeune assis face à la mer, en fin de journée."),
         ("culture.webp", "Repas partagé", "Le repas de midi, sous l'abri du site."),
@@ -2595,7 +2595,7 @@ def build_presse():
     <p class="lede">Née le 12 juin 2025 à Dakar, l'association Téranga-G Jeunes Sénégal est la branche
     sénégalaise de Téranga-G Jeunes, installée à Lyon. Elle accompagne les enfants et les jeunes que la
     maladie, la rupture familiale ou la violence ont éloignés de l'école et des soins, à Mbour, Saly et Mbour-Saly.</p>
-    <p class="lede">Son action repose sur cinq axes : séjours de rupture, éducation-formation-sport,
+    <p class="lede">Son action repose sur cinq axes : séjours de remobilisation, éducation-formation-sport,
     prévention des déviances, santé communautaire et participation citoyenne. L'académie de basketball
     Xamtu-Xamlé, le repérage TÀMBALI et la maison de rupture de Saly en sont les programmes phares.</p>
   </div>
@@ -2723,7 +2723,7 @@ def build_transparence():
         <span>15 mois · 12 villages · 2 000 enfants repérés, 80 professionnels formés</span>
       </div>
       <div class="press-card">
-        <span class="press-card__type">Séjours de rupture</span>
+        <span class="press-card__type">Séjours de remobilisation</span>
         <strong>Sur dons affectés</strong>
         <span>Maison de Saly : accueil, scolarité, santé, vie de la maison</span>
       </div>
@@ -2960,7 +2960,7 @@ FAQ = [
      "Écrivez-nous depuis la page Contact, avec un mot sur ce que vous savez faire et le temps que vous pouvez donner. "
      "Les besoins sont variés : accompagnement scolaire, comptabilité, communication, traduction, soutien aux activités de terrain. "
      "Toute personne rejoignant l'association signe la charte de protection des jeunes et fournit les pièces demandées."),
-    ("Qu'est-ce qu'un séjour de rupture ?",
+    ("Qu'est-ce qu'un séjour de remobilisation ?",
      "C'est une mesure éducative destinée à des jeunes en grande difficulté : violences, décrochage scolaire, comportements à risque. "
      "Le jeune est éloigné temporairement de son environnement habituel, encadré par des professionnels, pour retrouver des repères et construire un projet. "
      "Il ne s'agit ni d'une sanction, ni d'un placement : le séjour prépare un retour, avec un bilan et un plan de réinsertion."),
@@ -2993,7 +2993,7 @@ def build_faq():
 {"@type":"Question","name":"Comment faire un don ?","acceptedAnswer":{"@type":"Answer","text":"Le paiement en ligne n'est pas encore ouvert. Écrivez-nous depuis la page Agir : nous envoyons les coordonnées bancaires et un reçu."},
 {"@type":"Question","name":"Puis-je parrainer un jeune en particulier ?","acceptedAnswer":{"@type":"Answer","text":"Pas encore : le parrainage individuel est à l'étude pour 2027. Un don affecté à un programme produit le même effet."},
 {"@type":"Question","name":"Comment devenir bénévole ?","acceptedAnswer":{"@type":"Answer","text":"Écrivez-nous depuis la page Contact. Toute personne rejoignant l'association signe la charte de protection des jeunes."},
-{"@type":"Question","name":"Qu'est-ce qu'un séjour de rupture ?","acceptedAnswer":{"@type":"Answer","text":"Une mesure éducative qui éloigne temporairement un jeune en difficulté de son environnement, avec un encadrement professionnel et un projet de retour."},
+{"@type":"Question","name":"Qu'est-ce qu'un séjour de remobilisation ?","acceptedAnswer":{"@type":"Answer","text":"Une mesure éducative qui éloigne temporairement un jeune en difficulté de son environnement, avec un encadrement professionnel et un projet de retour."},
 {"@type":"Question","name":"Comment signaler une préoccupation ?","acceptedAnswer":{"@type":"Answer","text":"Par courriel à protection@teranga-g-jeunes.org ou par téléphone au +221 33 801 7175. Le signalement peut être anonyme."},
 {"@type":"Question","name":"L'association est-elle officiellement reconnue ?","acceptedAnswer":{"@type":"Answer","text":"Oui : créée le 12 juin 2025 à Dakar, récépissé n° 022593 du 24 juillet 2025, NINEA 12664224."},
 {"@type":"Question","name":"Comment recevoir la lettre d'information ?","acceptedAnswer":{"@type":"Answer","text":"En inscrivant votre adresse dans le formulaire en bas de page. Deux lettres par an, désinscription en un clic."}
@@ -3036,7 +3036,7 @@ def build_faq():
 """
     return page(
         "Questions fréquentes",
-        "Les réponses courtes aux questions les plus posées à Téranga-G Jeunes Sénégal : dons, bénévolat, séjours de rupture, partenariats, signalements.",
+        "Les réponses courtes aux questions les plus posées à Téranga-G Jeunes Sénégal : dons, bénévolat, séjours de remobilisation, partenariats, signalements.",
         "faq.html",
         page_hero(
             "Questions fréquentes",

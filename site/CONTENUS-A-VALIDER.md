@@ -15,7 +15,7 @@ décision à prendre.
 | Association sénégalaise, filiale de Téranga-G Jeunes (Lyon, France) | Statuts, préambule |
 | Vision, mission, but | Statuts, art. 6 (citations reprises mot pour mot) |
 | Cinq objectifs (éducation ; prévention des déviances ; santé communautaire ; participation citoyenne ; altérité) | Statuts, art. 7 |
-| Six axes opérationnels (dont séjours de rupture) | Feuille de route, § 5.1 à 5.6 |
+| Six axes opérationnels (dont séjours de remobilisation) | Feuille de route, § 5.1 à 5.6 |
 | Organes : AG, CA (6 à 16 membres, 3 ans), Bureau exécutif (8 fonctions), Commission de contrôle, CCR (7 max), comités techniques | Statuts, art. 15 à 27 |
 | Sites : Dakar (siège), Mbour (antenne), Saly (maison de rupture) | Feuille de route, § 5 et 7 |
 | Partenaires visés : mairies de Mbour et Saly, services de jeunesse, écoles, centres de santé | Feuille de route, § 8.2 |
@@ -105,7 +105,7 @@ Une boîte principale et six boîtes par programme, sur le domaine `teranga-g-je
 |---|---|
 | `gorgui.diallo@teranga-g-jeunes.org` | Président — contact général, formulaires du site |
 | `o.ndiaye@teranga-g-jeunes.org` | Directeur de l'association — direction du site de Mbour-Saly |
-| `sejours@teranga-g-jeunes.org` | Séjours de rupture |
+| `sejours@teranga-g-jeunes.org` | Séjours de remobilisation |
 | `education@teranga-g-jeunes.org` | Éducation, formation & sport (académie Xamtu-Xamlé) |
 | `prevention@teranga-g-jeunes.org` | Prévention & bienveillance |
 | `sante@teranga-g-jeunes.org` | Santé communautaire (projet TÀMBALI) |
@@ -121,7 +121,7 @@ l'envoi depuis l'extérieur. Le numéro `+221 33 801 7175` est commun à tous le
 ## 8. Charte de protection des jeunes
 
 Publiée le 26 novembre 2026 : `assets/docs/charte-protection-jeunes.pdf`, accessible depuis la page
-Impact (rubrique Documents) et depuis la FAQ des séjours de rupture.
+Impact (rubrique Documents) et depuis la FAQ des séjours de remobilisation.
 
 Avant chaque révision annuelle :
 

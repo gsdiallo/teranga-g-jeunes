@@ -28,7 +28,7 @@
     {
       id: "politesse",
       kw: ["bonjour", "salut", "bonsoir", "coucou", "hello", "salam", "bonne journee", "bonne soiree"],
-      a: "Bonjour et bienvenue ! Je suis Aïda, l'assistante de Téranga-G Jeunes Sénégal. Je peux vous renseigner sur les sept programmes, les séjours de rupture, les dons, le bénévolat, la gouvernance et les documents de l'association.",
+      a: "Bonjour et bienvenue ! Je suis Aïda, l'assistante de Téranga-G Jeunes Sénégal. Je peux vous renseigner sur les sept programmes, les séjours de remobilisation, les dons, le bénévolat, la gouvernance et les documents de l'association.",
       links: [["programmes.html", "Les sept programmes"]]
     },
     {
@@ -87,13 +87,13 @@
     {
       id: "programmes",
       kw: ["programme", "programmes", "axes", "sept", "7 axes", "que faites", "actions", "activites"],
-      a: "Sept programmes : <strong>séjours de rupture</strong>, <strong>éducation et sport</strong>, <strong>prévention des déviances</strong>, <strong>santé communautaire</strong>, <strong>participation citoyenne</strong>, <strong>altérité et interculturalité</strong>, <strong>résilience économique</strong>. Ce ne sont pas sept silos : un même jeune est souvent accompagné sur plusieurs axes.",
+      a: "Sept programmes : <strong>séjours de remobilisation</strong>, <strong>éducation et sport</strong>, <strong>prévention des déviances</strong>, <strong>santé communautaire</strong>, <strong>participation citoyenne</strong>, <strong>altérité et interculturalité</strong>, <strong>résilience économique</strong>. Ce ne sont pas sept silos : un même jeune est souvent accompagné sur plusieurs axes.",
       links: [["programmes.html", "Les sept programmes"]]
     },
     {
       id: "sejours",
       kw: ["sejour", "sejours", "rupture", "cometes", "sisyphe", "placement", "eloigner", "lieu de vie"],
-      a: "Les séjours de rupture s'appellent <strong>Les Comètes de Sisyphe</strong> : deux lieux de vie et d'accueil de <strong>sept places</strong> chacun — dont deux réservées au répit ponctuel —, <strong>quatorze jeunes de 10 à 21 ans</strong> relevant d'une mesure de protection, et un parcours de <strong>six mois renouvelable</strong>, entre la Savoie et la Petite Côte.",
+      a: "Les séjours de remobilisation s'appellent <strong>Les Comètes de Sisyphe</strong> : deux lieux de vie et d'accueil de <strong>sept places</strong> chacun — dont deux réservées au répit ponctuel —, <strong>quatorze jeunes de 10 à 21 ans</strong> relevant d'une mesure de protection, et un parcours de <strong>six mois renouvelable</strong>, entre la Savoie et la Petite Côte.",
       links: [["sejours-de-rupture.html", "La page des séjours"], ["journal-cometes-de-sisyphe.html", "L'article de fond"]]
     },
     {
@@ -203,7 +203,7 @@
     {
       id: "budget",
       kw: ["budget", "budgets", "financement", "enveloppe", "fcfa", "cout du programme"],
-      a: "Budgets prévisionnels : <strong>académie Xamtu-Xamlé 265 360 000 FCFA</strong> sur 36 mois (pilote de 12 mois) et <strong>TÀMBALI 56 710 000 FCFA</strong> sur 15 mois. Les séjours de rupture sont financés sur dons affectés.",
+      a: "Budgets prévisionnels : <strong>académie Xamtu-Xamlé 265 360 000 FCFA</strong> sur 36 mois (pilote de 12 mois) et <strong>TÀMBALI 56 710 000 FCFA</strong> sur 15 mois. Les séjours de remobilisation sont financés sur dons affectés.",
       links: [["transparence.html", "Budget des programmes"]]
     },
     {
@@ -350,7 +350,7 @@
   var LIENS_COURTS = { "a-propos": "Qui nous sommes", "programmes": "Les programmes", "agir": "Agir",
     "impact": "Impact", "transparence": "Transparence", "equipe": "L'équipe", "contact": "Contact",
     "presse": "Kit média", "journal": "Le journal", "faq": "Questions fréquentes",
-    "protection-enfance": "Protection de l'enfance", "sejours-de-rupture": "Séjours de rupture" };
+    "protection-enfance": "Protection de l'enfance", "sejours-de-rupture": "Séjours de remobilisation" };
 
   function linksHTML(entry) {
     var links = entry.links || [];
@@ -548,7 +548,7 @@
     var entry = findEntry(question);
     if (entry && entry.sensible) {
       addBot(REPONSE_SENSIBLE);
-      renderChips(["Les séjours de rupture", "Comment aider ?"]);
+      renderChips(["Les séjours de remobilisation", "Comment aider ?"]);
       return;
     }
     if (entry) {
@@ -562,7 +562,7 @@
       renderChips(["Les sept programmes", "Faire un don", "Qui dirige l'association ?", "Nous contacter"]);
       return;
     }
-    renderChips(["Les séjours de rupture", "Faire un don", "Où êtes-vous ?"]);
+    renderChips(["Les séjours de remobilisation", "Faire un don", "Où êtes-vous ?"]);
   }
 
   function send(text) {
@@ -594,8 +594,8 @@
     if (!messages.childElementCount) {
       addBot("<p>Bonjour et bienvenue. Je suis <strong>Aïda</strong>, l'assistante virtuelle de " +
         "Téranga-G Jeunes Sénégal. Je réponds à vos questions sur nos <strong>sept programmes</strong> " +
-        "et sur les <strong>séjours de rupture</strong>.</p>");
-      renderChips(["Les séjours de rupture", "Les sept programmes", "Comment aider ?"]);
+        "et sur les <strong>séjours de remobilisation</strong>.</p>");
+      renderChips(["Les séjours de remobilisation", "Les sept programmes", "Comment aider ?"]);
     }
     input.focus();
     layoutPanel();

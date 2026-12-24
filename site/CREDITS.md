@@ -18,12 +18,12 @@ dernière section).
 | `classe.webp` | Académie Xamtu-Xamlé, séance d'entraînement |
 | `etude.webp` | Atelier de travail / formation (numérique) |
 | `formation.webp` | Groupe de travail — formation |
-| `groupe.webp` | Trois jeunes en tenue de sport (Séjours de rupture) |
+| `groupe.webp` | Trois jeunes en tenue de sport (Séjours de remobilisation) |
 | `mains.webp` | Atelier couture — résilience économique |
 | `marche.webp` | Le coiffeur sur le site, Mbour |
 | `culture.webp` | Repas partagé |
 | `peche.webp` | Pêche à la pirogue, Mbour-Saly |
-| `plage.webp` | Face à l'horizon, Mbour — Séjours de rupture |
+| `plage.webp` | Face à l'horizon, Mbour — Séjours de remobilisation |
 | `bibliotheque.webp` | Groupe réuni au centre social |
 | `basket-*.webp` (8) | Section sport-études et tournois (Lans Elite, Navétanes 2026) |
 | `equipe/*.jpg` (29) | Portraits de l'équipe |
@@ -36,7 +36,7 @@ dernière section).
 | `horizon.webp`, `horizon-marque.webp` | Acacia au coucher du soleil | Unsplash (`photo-1516026672322-bc52d61a55d5`) | Licence Unsplash — usage libre, attribution non obligatoire |
 
 Cette image n'est **pas** une photo de l'association : elle est déclarée comme telle dans la
-galerie presse (« image d'illustration utilisée pour les séjours de rupture »). Elle n'est pas
+galerie presse (« image d'illustration utilisée pour les séjours de remobilisation »). Elle n'est pas
 dans le kit média.
 
 ### Images retirées du site — 14 décembre 2026

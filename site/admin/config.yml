@@ -61,7 +61,7 @@ collections:
           - { name: description, label: Description (référencement), widget: text, required: false }
           - { name: body, label: Texte libre en bas de page, widget: markdown, required: false }
       - name: sejours
-        label: Séjours de rupture
+        label: Séjours de remobilisation
         file: contenu/pages/sejours-de-rupture.md
         fields: *champs_page
       - name: equipe
