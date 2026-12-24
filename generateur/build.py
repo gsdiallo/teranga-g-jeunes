@@ -1722,7 +1722,7 @@ def build_apropos():
         <p>Tient les comptes, prépare le budget et le rapport financier présentés à l'Assemblée générale, avec la Commission de contrôle.</p>
       </article>
       <article class="team__card">
-        <span class="team__mono">ON</span>
+        <span class="team__mono"><img src="assets/img/equipe/ousseynou-ndiaye.jpg" alt="Ousseynou Ndiaye" loading="lazy"></span>
         <h3>Ousseynou Ndiaye</h3>
         <p class="team__role">Directeur de l'association</p>
         <p>Dirige l'équipe opérationnelle à Mbour, conduit les programmes au quotidien et en rend compte au Bureau exécutif.</p>
@@ -2238,7 +2238,7 @@ BUREAU = [
     ("LN", "Latgrang Ndiaye", "Trésorier",
      "Gestionnaire chevronné, plus de trente années d'expérience en administration, finances, logistique, sûreté et sécurité. Il a occupé de hautes fonctions : administrateur pays dans des ONG internationales, chef de département administration et logistique, directeur de filiales, responsable QHSE, expert et instructeur en sûreté de l'aviation civile et en sûreté portuaire au sein d'un groupe international de sûreté, et responsable administratif et financier d'entreprises du BTP, de distribution d'hydrocarbures et de l'événementiel.", "assets/img/equipe/latgrang-ndiaye.jpg"),
     ("ON", "Ousseynou Ndiaye", "Directeur de l'association",
-     "Dirige l'équipe opérationnelle du site de Mbour-Saly. Il coordonne les pôles éducatif, logistique et administratif, suit les programmes au quotidien et en rend compte au Bureau exécutif.", ""),
+     "Dirige l'équipe opérationnelle du site de Mbour-Saly. Il coordonne les pôles éducatif, logistique et administratif, suit les programmes au quotidien et en rend compte au Bureau exécutif.", "assets/img/equipe/ousseynou-ndiaye.jpg"),
 ]
 
 BLOCS = [
@@ -2469,7 +2469,7 @@ def build_equipe():
         <div class="board__dir">
           <h3>Directeur de l'association</h3>
           <button type="button" class="org-chart__nom" data-fiche-nom="Ousseynou Ndiaye"
-            data-fiche-role="Directeur de l'association" data-fiche-pole="Direction"
+            data-fiche-role="Directeur de l'association" data-fiche-pole="Direction" data-fiche-photos="assets/img/equipe/ousseynou-ndiaye.jpg"
             data-fiche-bio="Dirige l'équipe opérationnelle du site de Mbour-Saly. Il coordonne les pôles éducatif, logistique et administratif, suit les programmes au quotidien et en rend compte au Bureau exécutif.">Ousseynou Ndiaye</button>
         </div>
         {"".join(principale)}
