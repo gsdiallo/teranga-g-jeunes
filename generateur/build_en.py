@@ -108,9 +108,9 @@ def topbar(slug):
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6" stroke-linecap="round"/></svg>
         o.ndiaye@teranga-g-jeunes.org
       </a>
-      <a href="tel:+221338017178">
+      <a href="tel:+221338017175">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 006.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 014.2 5.5c0-1.1.9-2 2-2z" stroke-linejoin="round"/></svg>
-        +221 33 801 7178
+        +221 33 801 7175
       </a>
     </div>
     <div class="topbar__right">
@@ -243,7 +243,7 @@ def footer():
           <a href="#" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>
         </div>
         <h3 class="footer__h-contact">Contact</h3>
-        <p class="footer__contact"><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
+        <p class="footer__contact"><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a><br><a href="tel:+221338017175">+221 33 801 7175</a></p>
         <p class="footer__city">Dakar, Senegal</p>
       </div>
       </div>
