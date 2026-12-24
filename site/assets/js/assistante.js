@@ -117,7 +117,7 @@
     {
       id: "sejours-contact",
       kw: ["inscrire", "orienter", "adresser un jeune", "dossier", "admission", "place disponible", "integrer"],
-      a: "L'accueil relève d'une mesure de protection et d'une orientation institutionnelle : écrivez à <a href=\"mailto:sejours@teranga-g-jeunes.org\">sejours@teranga-g-jeunes.org</a> ou appelez le +221 33 801 7178. Nous étudions chaque situation avec les services concernés.",
+      a: "L'accueil relève d'une mesure de protection et d'une orientation institutionnelle : écrivez à <a href=\"mailto:sejours@teranga-g-jeunes.org\">sejours@teranga-g-jeunes.org</a> ou appelez le +221 33 801 7175. Nous étudions chaque situation avec les services concernés.",
       links: [["sejours-de-rupture.html", "Le dispositif"], ["contact.html", "Nous écrire"]]
     },
     {
@@ -294,7 +294,7 @@
     {
       id: "protection-signaler",
       kw: ["signaler", "signalement", "alerter", "soupcon", "point focal protection"],
-      a: "Toute personne peut signaler : un membre de l'équipe, un bénévole, un partenaire, un parent, un jeune, un voisin — le signalement peut être <strong>anonyme</strong>, aucune représaille n'est tolérée. Écrivez à <a href=\"mailto:protection@teranga-g-jeunes.org\">protection@teranga-g-jeunes.org</a> ou appelez le +221 33 801 7178 en demandant le point focal protection.",
+      a: "Toute personne peut signaler : un membre de l'équipe, un bénévole, un partenaire, un parent, un jeune, un voisin — le signalement peut être <strong>anonyme</strong>, aucune représaille n'est tolérée. Écrivez à <a href=\"mailto:protection@teranga-g-jeunes.org\">protection@teranga-g-jeunes.org</a> ou appelez le +221 33 801 7175 en demandant le point focal protection.",
       links: [["protection-enfance.html", "Comment signaler"]]
     },
 
@@ -302,7 +302,7 @@
     {
       id: "contact",
       kw: ["contact", "contacter", "telephone", "appeler", "email", "mail", "numero", "joindre", "parler"],
-      a: "Téléphone : <a href=\"tel:+221338017178\">+221 33 801 7178</a>. Écrire : <strong>gorgui.diallo@</strong> (président), <strong>o.ndiaye@</strong> (directeur), ou la boîte du programme qui vous concerne (sejours@, education@, prevention@, sante@, citoyennete@, alterite@) — toutes en <strong>@teranga-g-jeunes.org</strong>. Réponse sous 48 à 72 heures ouvrées.",
+      a: "Téléphone : <a href=\"tel:+221338017175\">+221 33 801 7175</a>. Écrire : <strong>gorgui.diallo@</strong> (président), <strong>o.ndiaye@</strong> (directeur), ou la boîte du programme qui vous concerne (sejours@, education@, prevention@, sante@, citoyennete@, alterite@) — toutes en <strong>@teranga-g-jeunes.org</strong>. Réponse sous 48 à 72 heures ouvrées.",
       links: [["contact.html", "Tous les contacts"]]
     },
     {
@@ -343,7 +343,7 @@
   var REPONSE_SENSIBLE =
     "Je ne traite pas ce sujet dans la conversation : il doit aller à une personne.<br><br>" +
     "Écrivez à <a href=\"mailto:protection@teranga-g-jeunes.org\">protection@teranga-g-jeunes.org</a> " +
-    "ou appelez le <a href=\"tel:+221338017178\">+221 33 801 7178</a> en demandant le point focal protection. " +
+    "ou appelez le <a href=\"tel:+221338017175\">+221 33 801 7175</a> en demandant le point focal protection. " +
     "Le signalement peut être anonyme et aucune représaille n'est tolérée.<br><br>" +
     "En cas de danger immédiat pour un enfant, alertez d'abord les services d'urgence, puis informez-nous.";
 

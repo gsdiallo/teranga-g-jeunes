@@ -28,7 +28,7 @@ décision à prendre.
 |---|---|---|
 | **Reconnaissance légale en novembre 2026** | Mentionnée indirectement (« Reconnue à Dakar ») | Confirmer la date et le numéro de récépissé ; l'afficher dans la page Impact |
 | **Adresse e-mail principale** | `gorgui.diallo@teranga-g-jeunes.org` — confirmée (Président) | Créer la boîte chez l'hébergeur |
-| **Téléphone** | `+221 33 801 7178` — confirmé | — |
+| **Téléphone** | `+221 33 801 7175` — confirmé | — |
 | **Horaires** « lundi–vendredi, 9 h – 17 h GMT » | Proposés | Valider |
 | **Délai de réponse** « sous 72 heures ouvrées » | Proposé | Valider ou retirer |
 | **« Prochains déploiements : Thiès et Kaolack »** | Proposé | Confirmer ou supprimer |
@@ -114,7 +114,7 @@ Une boîte principale et six boîtes par programme, sur le domaine `teranga-g-je
 
 **Tant que ces boîtes n'existent pas, les liens du site renvoient vers une adresse inexistante.**
 Les créer dans le panneau de l'hébergeur (ou chez le fournisseur de messagerie), puis tester
-l'envoi depuis l'extérieur. Le numéro `+221 33 801 7178` est commun à tous les programmes.
+l'envoi depuis l'extérieur. Le numéro `+221 33 801 7175` est commun à tous les programmes.
 
 ---
 

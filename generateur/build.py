@@ -1050,7 +1050,7 @@ def build_programmes():
                 "resilience": "resilience"}[key]
         contact = (f'<p class="axis__contact">Contact : '
                    f'<a href="mailto:{mail}@teranga-g-jeunes.org">{mail}@teranga-g-jeunes.org</a>'
-                   f' · <a href="tel:+221338017178">+221 33 801 7178</a></p>')
+                   f' · <a href="tel:+221338017175">+221 33 801 7175</a></p>')
         vtt_xamle = ""
         if key == "education":
             vtt_xamle = (SITE / "assets" / "video" / "academie-xamtu-xamle.fr.vtt").read_text(encoding="utf-8")
@@ -1831,7 +1831,7 @@ def build_contact():
       </div>
       <div class="contact-block">
         <h3>Téléphone</h3>
-        <p><a href="tel:+221338017178">+221 33 801 7178</a> <span class="small muted">(ligne principale)</span></p>
+        <p><a href="tel:+221338017175">+221 33 801 7175</a> <span class="small muted">(ligne principale)</span></p>
       </div>
     </div>
     <div>
@@ -1880,32 +1880,32 @@ def build_contact():
         <a href="mailto:sejours@teranga-g-jeunes.org">
           <strong>Séjours de rupture</strong>
           <span>sejours@teranga-g-jeunes.org</span>
-          <span>+221 33 801 7178</span>
+          <span>+221 33 801 7175</span>
         </a>
         <a href="mailto:education@teranga-g-jeunes.org">
           <strong>Éducation, formation & sport</strong>
           <span>education@teranga-g-jeunes.org</span>
-          <span>+221 33 801 7178</span>
+          <span>+221 33 801 7175</span>
         </a>
         <a href="mailto:prevention@teranga-g-jeunes.org">
           <strong>Prévention & bienveillance</strong>
           <span>prevention@teranga-g-jeunes.org</span>
-          <span>+221 33 801 7178</span>
+          <span>+221 33 801 7175</span>
         </a>
         <a href="mailto:sante@teranga-g-jeunes.org">
           <strong>Santé communautaire</strong>
           <span>sante@teranga-g-jeunes.org</span>
-          <span>+221 33 801 7178</span>
+          <span>+221 33 801 7175</span>
         </a>
         <a href="mailto:citoyennete@teranga-g-jeunes.org">
           <strong>Citoyenneté & engagement</strong>
           <span>citoyennete@teranga-g-jeunes.org</span>
-          <span>+221 33 801 7178</span>
+          <span>+221 33 801 7175</span>
         </a>
         <a href="mailto:alterite@teranga-g-jeunes.org">
           <strong>Altérité & interculturalité</strong>
           <span>alterite@teranga-g-jeunes.org</span>
-          <span>+221 33 801 7178</span>
+          <span>+221 33 801 7175</span>
         </a>
     </div>
   </div>
@@ -1988,7 +1988,7 @@ def build_mentions():
         <li>Récépissé de déclaration : n° <strong>022593</strong>, délivré le 24 juillet 2025</li>
         <li>NINEA : <strong>12664224</strong></li>
         <li>Courriel : <a class="link-quiet" href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a></li>
-        <li>Téléphone : <a class="link-quiet" href="tel:+221338017178">+221 33 801 7178</a></li>
+        <li>Téléphone : <a class="link-quiet" href="tel:+221338017175">+221 33 801 7175</a></li>
       </ul>
       <p><strong>Directeur de la publication :</strong> M. Gorgui S. Diallo, Président du Bureau exécutif.</p>
       <p>L'association est la branche sénégalaise de Téranga-G Jeunes, installée à Lyon (France).
@@ -2657,7 +2657,7 @@ def build_presse():
     <p class="lede lede--light">Pour toute interview, reportage ou demande d'images :</p>
     <p class="press-contact"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><span>Gorgui S. Diallo, Président</span></p>
     <p class="press-contact"><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a><br><span>Ousseynou Ndiaye, Directeur de l'association</span></p>
-    <p class="press-contact"><a href="tel:+221338017178">+221 33 801 7178</a><br><span>Du lundi au vendredi</span></p>
+    <p class="press-contact"><a href="tel:+221338017175">+221 33 801 7175</a><br><span>Du lundi au vendredi</span></p>
   </div>
 </section>
 
@@ -2845,7 +2845,7 @@ def build_protection():
           <p class="alerte__p">Toute personne peut signaler : un membre de l'équipe, un bénévole, un partenaire, un parent,
             un jeune, un voisin. Le signalement peut être <strong>anonyme</strong>. Aucune représaille n'est tolérée.</p>
           <p class="alerte__mail"><a href="mailto:protection@teranga-g-jeunes.org">protection@teranga-g-jeunes.org</a></p>
-          <p class="alerte__tel">Par téléphone : <a href="tel:+221338017178">+221 33 801 7178</a> — ou en direct et sur WhatsApp :
+          <p class="alerte__tel">Par téléphone : <a href="tel:+221338017175">+221 33 801 7175</a> — ou en direct et sur WhatsApp :
             <a href="tel:+221785391220">+221 78 539 1220</a>.</p>
           <p class="alerte__p" style="margin-top:14px">En cas de <strong>danger immédiat</strong>, prévenez-nous sans attendre
             sur l'un de ces deux numéros.</p>
@@ -2969,7 +2969,7 @@ FAQ = [
      "ou leur famille. Chaque situation est examinée avant l'accueil : nous ne prenons pas en charge un jeune sans un cadre clair, "
      "un référent identifié et l'accord de son représentant légal."),
     ("Comment signaler une préoccupation ?",
-     "Écrivez à protection@teranga-g-jeunes.org, ou appelez le +221 33 801 7178. Le signalement peut être anonyme et aucune représaille "
+     "Écrivez à protection@teranga-g-jeunes.org, ou appelez le +221 33 801 7175. Le signalement peut être anonyme et aucune représaille "
      "n'est tolérée. En cas de danger immédiat pour un enfant, alertez d'abord les services d'urgence, puis informez-nous. "
      "La procédure complète est décrite sur la page Protection de l'enfance."),
     ("Comment devenir partenaire ?",
@@ -2994,7 +2994,7 @@ def build_faq():
 {"@type":"Question","name":"Puis-je parrainer un jeune en particulier ?","acceptedAnswer":{"@type":"Answer","text":"Pas encore : le parrainage individuel est à l'étude pour 2027. Un don affecté à un programme produit le même effet."},
 {"@type":"Question","name":"Comment devenir bénévole ?","acceptedAnswer":{"@type":"Answer","text":"Écrivez-nous depuis la page Contact. Toute personne rejoignant l'association signe la charte de protection des jeunes."},
 {"@type":"Question","name":"Qu'est-ce qu'un séjour de rupture ?","acceptedAnswer":{"@type":"Answer","text":"Une mesure éducative qui éloigne temporairement un jeune en difficulté de son environnement, avec un encadrement professionnel et un projet de retour."},
-{"@type":"Question","name":"Comment signaler une préoccupation ?","acceptedAnswer":{"@type":"Answer","text":"Par courriel à protection@teranga-g-jeunes.org ou par téléphone au +221 33 801 7178. Le signalement peut être anonyme."},
+{"@type":"Question","name":"Comment signaler une préoccupation ?","acceptedAnswer":{"@type":"Answer","text":"Par courriel à protection@teranga-g-jeunes.org ou par téléphone au +221 33 801 7175. Le signalement peut être anonyme."},
 {"@type":"Question","name":"L'association est-elle officiellement reconnue ?","acceptedAnswer":{"@type":"Answer","text":"Oui : créée le 12 juin 2025 à Dakar, récépissé n° 022593 du 24 juillet 2025, NINEA 12664224."},
 {"@type":"Question","name":"Comment recevoir la lettre d'information ?","acceptedAnswer":{"@type":"Answer","text":"En inscrivant votre adresse dans le formulaire en bas de page. Deux lettres par an, désinscription en un clic."}
 ]}

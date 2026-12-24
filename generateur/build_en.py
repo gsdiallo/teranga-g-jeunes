@@ -447,7 +447,7 @@ def build_about():
       <div class="section-head__text"><p class="eyebrow">Child protection</p><h2 class="h2">A written policy, a focal point, a reporting channel.</h2></div>
       <p class="lede">The confidence young people place in us is the first condition of any educational action. Our protection policy is binding on everyone acting in the association's name.</p>
     </div>
-    <p class="lede" style="margin-top:24px">To report a concern: <a href="mailto:protection@teranga-g-jeunes.org">protection@teranga-g-jeunes.org</a> — or by telephone on +221 33 801 7178, asking for the protection focal point.</p>
+    <p class="lede" style="margin-top:24px">To report a concern: <a href="mailto:protection@teranga-g-jeunes.org">protection@teranga-g-jeunes.org</a> — or by telephone on +221 33 801 7175, asking for the protection focal point.</p>
   </div>
 </section>
 
@@ -540,7 +540,7 @@ def build_programmes():
         <h2>{titre}</h2>
         <p class="lede">{lede}</p>
         <ul class="checklist">{li}</ul>
-        <p class="axis__contact">Contact: <a href="mailto:{mail}">{mail}</a> &middot; <a href="tel:+221338017178">+221 33 801 1781</a></p>
+        <p class="axis__contact">Contact: <a href="mailto:{mail}">{mail}</a> &middot; <a href="tel:+221338017175">+221 33 801 7175</a></p>
         <p style="margin-top:28px"><a class="link-arrow" href="get-involved.html">Support this programme {fleche}</a></p>
       </div>
     </section>"""
@@ -763,7 +763,7 @@ def build_contact():
       </div></div>
       <div class="card"><div class="card__body">
         <h3 class="card__title">Call</h3>
-        <p class="card__text"><a href="tel:+221338017178">+221 33 801 7178</a><br>Monday to Friday, 9 am – 6 pm (GMT)</p>
+        <p class="card__text"><a href="tel:+221338017175">+221 33 801 7175</a><br>Monday to Friday, 9 am – 6 pm (GMT)</p>
       </div></div>
     </div>
     <p style="margin-top:34px"><a class="btn" href="mailto:gorgui.diallo@teranga-g-jeunes.org">Write to us {ARROW}</a></p>

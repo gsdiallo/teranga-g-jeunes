@@ -90,7 +90,7 @@ Une capsule flottante, en bas à droite (en bas à gauche sur mobile), ouvre une
 Elle est chargée par `site/assets/js/assistante.js`, sur toutes les pages.
 
 - **Ce qu'elle sait** : les sept programmes et les séjours de rupture. Pour le reste, elle renvoie vers la page concernée (don, bénévolat, partenariat, contact).
-- **Sujets sensibles** : si un message parle de signalement, de danger, d'abus ou d'urgence, elle ne répond pas — elle donne `protection@teranga-g-jeunes.org` et le +221 33 801 7178, et renvoie à la page Protection.
+- **Sujets sensibles** : si un message parle de signalement, de danger, d'abus ou d'urgence, elle ne répond pas — elle donne `protection@teranga-g-jeunes.org` et le +221 33 801 7175, et renvoie à la page Protection.
 - **Aucune IA, aucune clé, aucune requête réseau.** Les réponses sont écrites dans `FAQ` (tableau en haut du fichier), avec des mots-clés et des liens.
 - **Déplaçable** à la souris et au doigt ; la position est mémorisée dans le navigateur. Un clic droit la remet en place.
 - **Veille** : après 30 secondes sans interaction, sa silhouette se repose ; un mouvement la réveille.
