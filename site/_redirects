@@ -1,4 +1,4 @@
-﻿# Ancienne adresse du programme « Séjours de rupture » → nouvelle adresse
+# Ancienne adresse du programme « Séjours de rupture » → nouvelle adresse
 # (Cloudflare Pages / Workers Assets ; le .htaccess Apache garde la même règle)
 /sejours-de-rupture.html /sejours-de-remobilisation 301
 /sejours-de-rupture /sejours-de-remobilisation 301
