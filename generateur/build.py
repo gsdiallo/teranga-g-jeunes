@@ -127,7 +127,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261217F"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261224A"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -179,9 +179,9 @@ def header(active="", slug="index.html"):
 <div class="topbar">
   <div class="container topbar__inner">
     <div class="topbar__contact">
-      <a href="mailto:gorgui.diallo@teranga-g-jeunes.org">
+      <a href="mailto:o.ndiaye@teranga-g-jeunes.org">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6" stroke-linecap="round"/></svg>
-        gorgui.diallo@teranga-g-jeunes.org
+        o.ndiaye@teranga-g-jeunes.org
       </a>
       <a href="tel:+221338017178">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 006.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 014.2 5.5c0-1.1.9-2 2-2z" stroke-linejoin="round"/></svg>
@@ -240,7 +240,7 @@ def header(active="", slug="index.html"):
     <a href="contact.html">Contact <span>07</span></a>
   </nav>
   <div class="drawer__cta"><a class="btn btn--light btn--block" href="agir.html#donner">Faire un don {ARROW}</a></div>
-  <p class="drawer__foot">Dakar · Mbour · Saly — Sénégal<br>gorgui.diallo@teranga-g-jeunes.org</p>
+  <p class="drawer__foot">Dakar · Mbour · Saly — Sénégal<br>o.ndiaye@teranga-g-jeunes.org</p>
 </div>"""
 
 
@@ -296,7 +296,7 @@ def footer():
           <a href="#" aria-label="YouTube" data-reseau="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
         </div>
         <h3 class="footer__h-contact">Contact</h3>
-        <p class="footer__contact"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org">gorgui.diallo@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
+        <p class="footer__contact"><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a><br><a href="tel:+221338017178">+221 33 801 7178</a></p>
         <p class="footer__city">Dakar, Sénégal</p>
       </div>
       </div>

@@ -534,9 +534,9 @@ strong { font-weight: 600; }
 .bg-forest .pull { color: var(--sand); border-color: var(--gold); }
 
 .checklist { display: grid; gap: 14px; }
-.checklist li { display: flex; gap: 14px; align-items: flex-start; font-size: 15.5px; line-height: 1.55; }
+.checklist li { position: relative; padding-left: 32px; font-size: 15.5px; line-height: 1.55; }
 .checklist li::before {
-  content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px;
+  content: ""; position: absolute; left: 0; top: 6px; width: 18px; height: 18px;
   border-radius: 50%; border: 1px solid var(--terracotta);
   background:
     radial-gradient(circle at 50% 50%, var(--terracotta) 0 3px, transparent 3.5px);
