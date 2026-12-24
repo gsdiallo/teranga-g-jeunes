@@ -47,7 +47,7 @@ NAV = [
             ("France – Sénégal", "a-propos.html#deux-rives",
              "Lyon et Dakar, une seule chaîne de décision."),
             ("Département de la Savoie", "partenariat-savoie.html",
-             "Notre principal soutien financier et le projet Les Comètes de Sisyphe."),
+             "Le financier du projet Les Comètes de Sisyphe."),
             ("Questions fréquentes", "faq.html",
              "Dix questions, dix réponses courtes."),
             ("Documents & transparence", "impact.html#documents",
@@ -123,7 +123,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
-  <script src="assets/js/assistante.js?v=20261217a" defer></script>
+  <script src="assets/js/assistante.js?v=20261224b" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
@@ -1391,8 +1391,8 @@ def build_sejours():
 def build_savoie():
     body = page_hero(
         "Partenariat",
-        "Le Département de la Savoie, <em>premier soutien</em> du projet.",
-        "Le Département de la Savoie est le principal partenaire financier du projet Les Comètes de Sisyphe, porté par Téranga-G Jeunes. À ce jour, ce partenariat constitue la principale source de financement de l'association et de son action au Sénégal.",
+        "Le Département de la Savoie, <em>financier des séjours de remobilisation</em>.",
+        "Le Département de la Savoie est le financier du projet Les Comètes de Sisyphe, porté par Téranga-G Jeunes. À ce jour, ce partenariat constitue la principale source de financement de l'association et de son action au Sénégal.",
         "peche-horizon.webp",
         [("Accueil", "index.html"), ("L'association", "a-propos.html"), ("Département de la Savoie", None)],
     )
@@ -1403,7 +1403,7 @@ def build_savoie():
       <p class="eyebrow">Notre partenaire</p>
       <h2>Un engagement qui tient dans la durée.</h2>
       <p class="lede" style="margin-top:16px">Le Département de la Savoie soutient le projet Les Comètes de Sisyphe : deux lieux de vie et d'accueil de sept places chacun, quatorze jeunes de 10 à 21 ans confiés à la protection de l'enfance, et un parcours de six mois renouvelable, entre la Savoie et la Petite Côte.</p>
-      <p style="margin-top:18px">Pour Téranga-G Jeunes, ce soutien est le principal financement du projet. Il donne à nos deux équipes — celle de l'agglomération chambérienne et celle de Mbour-Saly — les moyens de conduire ces séjours au quotidien : cadre éducatif, soins, scolarité, activités.</p>
+      <p style="margin-top:18px">Pour Téranga-G Jeunes, ce soutien finance le projet. Il donne à nos deux équipes — celle de l'agglomération chambérienne et celle de Mbour-Saly — les moyens de conduire ces séjours au quotidien : cadre éducatif, soins, scolarité, activités.</p>
       <p style="margin-top:18px">Les jeunes accueillis dans ce cadre sont confiés par le Département de la Savoie et ses structures partenaires. Leur séjour de remobilisation se déroule entre la France et le Sénégal, avec le même cadre écrit et la même exigence de protection.</p>
     </div>
     <div class="reveal" style="--d:120ms">
@@ -1484,7 +1484,7 @@ def build_savoie():
 """ + cta_band("Vous êtes une institution, un service, un partenaire ?", "Nous partageons volontiers le cadre du projet, ses résultats et ses perspectives avec tous les acteurs qui soutiennent les jeunes.", primary=("Nous écrire", "contact.html"), secondary=("Voir le projet Les Comètes de Sisyphe", "sejours-de-remobilisation.html")) + newsletter_block()
     return page(
         "Département de la Savoie — soutien aux Comètes de Sisyphe",
-        "Le Département de la Savoie, principal partenaire financier du projet Les Comètes de Sisyphe et principale source de financement de Téranga-G Jeunes : un partenariat éducatif et thérapeutique entre la Savoie et le Sénégal.",
+        "Le Département de la Savoie, financier du projet Les Comètes de Sisyphe et principale source de financement de Téranga-G Jeunes : un partenariat éducatif et thérapeutique entre la Savoie et le Sénégal.",
         "partenariat-savoie.html", body, active="association", og="peche-horizon.webp")
 
 
