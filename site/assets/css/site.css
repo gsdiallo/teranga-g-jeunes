@@ -2132,3 +2132,22 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 }
 .footer__bloc > .footer__top { position: relative; z-index: 2; }
 .footer__mark { z-index: 1; }
+
+
+/* --- Partenaire : Département de la Savoie ------------------------------- */
+.logos-duo { display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; }
+.logos-duo figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.logos-duo figure img { width: auto; max-width: 100%; height: auto; }
+.logos-duo .logos-duo__cometes img { width: 168px; }
+.logos-duo .logos-duo__savoie img { width: 128px; }
+.logos-duo figcaption { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); text-align: center; line-height: 1.5; }
+.logos-duo__sep { width: 1px; height: 86px; background: var(--line); flex: 0 0 auto; }
+.carte-savoie { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.carte-savoie img { width: 100%; max-width: 340px; height: auto; border-radius: 14px; background: #fff; box-shadow: 0 20px 44px -28px rgba(14, 33, 28, .45); }
+.carte-savoie figcaption { font-size: 12px; line-height: 1.6; color: var(--stone); text-align: center; max-width: 34ch; }
+@media (max-width: 640px) {
+  .logos-duo { gap: 20px; }
+  .logos-duo__sep { display: none; }
+  .logos-duo .logos-duo__cometes img { width: 140px; }
+  .logos-duo .logos-duo__savoie img { width: 104px; }
+}

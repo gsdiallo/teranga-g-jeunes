@@ -46,6 +46,8 @@ NAV = [
         ("S'informer", [
             ("France – Sénégal", "a-propos.html#deux-rives",
              "Lyon et Dakar, une seule chaîne de décision."),
+            ("Département de la Savoie", "partenariat-savoie.html",
+             "Notre principal soutien financier et le projet Les Comètes de Sisyphe."),
             ("Questions fréquentes", "faq.html",
              "Dix questions, dix réponses courtes."),
             ("Documents & transparence", "impact.html#documents",
@@ -127,7 +129,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261224A"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261224B"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -269,6 +271,7 @@ def footer():
           <li><a href="protection-enfance.html">Protection de l'enfance</a></li>
           <li><a href="equipe.html">Notre équipe</a></li>
           <li><a href="a-propos.html#deux-rives">France – Sénégal</a></li>
+          <li><a href="partenariat-savoie.html">Département de la Savoie</a></li>
           <li><a href="impact.html#documents">Documents</a></li>
           <li><a href="presse.html">Kit média</a></li>
           <li><a href="transparence.html">Transparence</a></li>
@@ -1246,11 +1249,19 @@ def build_sejours():
       <p style="margin-top:18px">Le nom dit l'essentiel : une comète trace sa trajectoire et disparaît, Sisyphe recommence chaque jour.
         Notre travail est de faire en sorte que le jeune n'ait pas à recommencer seul.</p>
       <p style="margin-top:24px"><a class="link-arrow" href="journal-cometes-de-sisyphe.html">Lire l'article de fond →</a></p>
+      <p style="margin-top:10px"><a class="link-arrow" href="partenariat-savoie.html">Notre partenariat avec le Département de la Savoie →</a></p>
     </div>
     <div class="reveal" style="--d:120ms">
-      <figure class="cometes">
-        <img src="assets/img/cometes-logo.png" alt="Les Comètes de Sisyphe — séjours éducatifs et thérapeutiques, lieu de vie et d'accueil" width="420" height="782" loading="lazy">
-      </figure>
+      <div class="logos-duo">
+        <figure class="logos-duo__cometes">
+          <img src="assets/img/cometes-logo.png" alt="Les Comètes de Sisyphe — séjours éducatifs et thérapeutiques, lieu de vie et d'accueil" width="420" height="782" loading="lazy">
+        </figure>
+        <span class="logos-duo__sep" aria-hidden="true"></span>
+        <figure class="logos-duo__savoie">
+          <img src="assets/img/logo-savoie.png" alt="Département de la Savoie" width="154" height="137" loading="lazy">
+          <figcaption>Avec le soutien du Département</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -1372,6 +1383,109 @@ def build_sejours():
 </section>
 """ + cta_band("Vous accompagnez un jeune concerné ?", "Écrivez-nous : nous étudions chaque situation avec les professionnels et les services compétents.", primary=("Nous écrire", "contact.html"), secondary=("Comprendre nos programmes", "programmes.html")) + newsletter_block()
     return page("Séjours de remobilisation", "Un dispositif éducatif structuré pour les jeunes en grande difficulté, à Saly, au Sénégal.", "sejours-de-remobilisation.html", body, active="programmes", og="horizon.webp")
+
+
+# --------------------------------------------------------------------------
+# DÉPARTEMENT DE LA SAVOIE
+# --------------------------------------------------------------------------
+def build_savoie():
+    body = page_hero(
+        "Partenariat",
+        "Le Département de la Savoie, <em>premier soutien</em> du projet.",
+        "Le Département de la Savoie est le principal partenaire financier du projet Les Comètes de Sisyphe, porté par Téranga-G Jeunes. À ce jour, ce partenariat constitue la principale source de financement de l'association et de son action au Sénégal.",
+        "peche-horizon.webp",
+        [("Accueil", "index.html"), ("L'association", "a-propos.html"), ("Département de la Savoie", None)],
+    )
+    body += """
+<section class="section">
+  <div class="container split split--60">
+    <div class="reveal">
+      <p class="eyebrow">Notre partenaire</p>
+      <h2>Un engagement qui tient dans la durée.</h2>
+      <p class="lede" style="margin-top:16px">Le Département de la Savoie soutient le projet Les Comètes de Sisyphe : deux lieux de vie et d'accueil de sept places chacun, quatorze jeunes de 10 à 21 ans confiés à la protection de l'enfance, et un parcours de six mois renouvelable, entre la Savoie et la Petite Côte.</p>
+      <p style="margin-top:18px">Pour Téranga-G Jeunes, ce soutien est le principal financement du projet. Il donne à nos deux équipes — celle de l'agglomération chambérienne et celle de Mbour-Saly — les moyens de conduire ces séjours au quotidien : cadre éducatif, soins, scolarité, activités.</p>
+      <p style="margin-top:18px">Les jeunes accueillis dans ce cadre sont confiés par le Département de la Savoie et ses structures partenaires. Leur séjour de remobilisation se déroule entre la France et le Sénégal, avec le même cadre écrit et la même exigence de protection.</p>
+    </div>
+    <div class="reveal" style="--d:120ms">
+      <div class="logos-duo">
+        <figure class="logos-duo__cometes">
+          <img src="assets/img/cometes-logo.png" alt="Les Comètes de Sisyphe — séjours éducatifs et thérapeutiques, lieu de vie et d'accueil" width="420" height="782" loading="lazy">
+        </figure>
+        <span class="logos-duo__sep" aria-hidden="true"></span>
+        <figure class="logos-duo__savoie">
+          <img src="assets/img/logo-savoie.png" alt="Département de la Savoie" width="154" height="137" loading="lazy">
+          <figcaption>Soutien du Département</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight bg-sand">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Ce que le partenariat rend possible</p>
+        <h2>Un cadre complet, <em>pensé pour durer</em>.</h2>
+      </div>
+    </div>
+    <div class="facts facts--four" style="margin-top:26px">
+      <div><strong>2</strong><span>lieux de vie et d'accueil de sept places, dont deux réservées au répit ponctuel</span></div>
+      <div><strong>14</strong><span>jeunes de 10 à 21 ans, confiés à la protection de l'enfance</span></div>
+      <div><strong>6 mois</strong><span>un parcours renouvelable, de la préparation du départ au retour</span></div>
+      <div><strong>2</strong><span>sites : l'agglomération chambérienne et la Petite Côte, au Sénégal</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__text">
+        <p class="eyebrow">Les piliers du séjour</p>
+        <h2>Accueillir, respirer, <em>apaiser</em>, accompagner.</h2>
+      </div>
+    </div>
+    <div class="org">
+      <div class="org__item"><span class="org__tag">01</span><h3>Accueillir</h3><p>Un accueil attentif et chaleureux : un lit, un repas, une équipe qui se présente et un cadre lisible dès les premières heures.</p></div>
+      <div class="org__item"><span class="org__tag">02</span><h3>Respirer</h3><p>Le répit : de deux à quinze jours d'écart et de calme, réservés à des jeunes confiés au Département de la Savoie.</p></div>
+      <div class="org__item"><span class="org__tag">03</span><h3>Apaiser</h3><p>Sortir des tensions, retrouver un sommeil et des repères, avant que s'ouvre le travail éducatif et thérapeutique.</p></div>
+      <div class="org__item"><span class="org__tag">04</span><h3>Accompagner</h3><p>Une approche éducative et thérapeutique conjointe : éducateurs familiaux, équipe mobile médicale, partenaires locaux.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--60">
+    <div class="reveal">
+      <p class="eyebrow">La Savoie et le Sénégal</p>
+      <h2>Un partenariat ancré dans une histoire ancienne.</h2>
+      <p class="lede" style="margin-top:16px">Le Département de la Savoie entretient un jumelage avec la ville de Bignona, en Casamance, depuis 1988. Travailler avec les acteurs savoyards de l'éducation et de la protection de l'enfance s'inscrit dans cette histoire.</p>
+      <p style="margin-top:18px">L'un des deux lieux de vie du projet est implanté dans l'agglomération chambérienne ; l'autre sur la Petite Côte, au sud-est de Dakar, où Téranga-G Jeunes Sénégal conduit ses programmes.</p>
+      <p style="margin-top:24px"><a class="link-arrow" href="sejours-de-remobilisation.html">Découvrir les séjours de remobilisation →</a></p>
+    </div>
+    <div class="reveal" style="--d:120ms">
+      <figure class="carte-savoie">
+        <img src="assets/img/carte-savoie.webp" alt="Carte des départements français, le département de la Savoie apparaît en rouge" width="960" height="1048" loading="lazy">
+        <figcaption>Le département de la Savoie, en rouge sur la carte de France.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-forest">
+  <div class="container container--narrow">
+    <p class="eyebrow eyebrow--light">À connaître</p>
+    <h2>Le Département aide aussi les jeunes de son territoire.</h2>
+    <p class="lede lede--light" style="margin-top:16px">Indépendamment du projet Les Comètes de Sisyphe, le Département de la Savoie porte le Fonds d'aide aux jeunes (FAJ) : une aide aux jeunes en difficulté, âgés de 18 à 25 ans, pour favoriser leur insertion sociale et professionnelle. Elle peut prendre la forme d'un accompagnement et d'une aide financière non remboursable, plafonnée à 900 € sur douze mois.</p>
+    <p style="margin-top:26px"><a class="link-arrow" href="https://www.savoie.fr/web/psw_41013/le-fonds-d-aide-aux-jeunes-faj" target="_blank" rel="noopener" style="color:var(--sand)">En savoir plus sur le FAJ, sur savoie.fr →</a></p>
+  </div>
+</section>
+""" + cta_band("Vous êtes une institution, un service, un partenaire ?", "Nous partageons volontiers le cadre du projet, ses résultats et ses perspectives avec tous les acteurs qui soutiennent les jeunes.", primary=("Nous écrire", "contact.html"), secondary=("Voir le projet Les Comètes de Sisyphe", "sejours-de-remobilisation.html")) + newsletter_block()
+    return page(
+        "Département de la Savoie — soutien aux Comètes de Sisyphe",
+        "Le Département de la Savoie, principal partenaire financier du projet Les Comètes de Sisyphe et principale source de financement de Téranga-G Jeunes : un partenariat éducatif et thérapeutique entre la Savoie et le Sénégal.",
+        "partenariat-savoie.html", body, active="association", og="peche-horizon.webp")
 
 
 # --------------------------------------------------------------------------
@@ -3271,6 +3385,7 @@ def main():
         page("Accueil", "Téranga-G Jeunes Sénégal : éducation, santé, protection et citoyenneté pour les enfants et les jeunes au Sénégal.", "index.html", home_body(), active="", og="hero-og.webp", preload_hero=True),
         build_programmes(),
         build_sejours(),
+        build_savoie(),
         build_impact(),
         build_agir(),
         build_apropos(),
