@@ -17,7 +17,7 @@ décision à prendre.
 | Cinq objectifs (éducation ; prévention des déviances ; santé communautaire ; participation citoyenne ; altérité) | Statuts, art. 7 |
 | Six axes opérationnels (dont séjours de remobilisation) | Feuille de route, § 5.1 à 5.6 |
 | Organes : AG, CA (6 à 16 membres, 3 ans), Bureau exécutif (8 fonctions), Commission de contrôle, CCR (7 max), comités techniques | Statuts, art. 15 à 27 |
-| Sites : Dakar (siège), Mbour (antenne), Saly (maison de rupture) | Feuille de route, § 5 et 7 |
+| Sites : Dakar (siège), Mbour (antenne), Saly (maison de remobilisation) | Feuille de route, § 5 et 7 |
 | Partenaires visés : mairies de Mbour et Saly, services de jeunesse, écoles, centres de santé | Feuille de route, § 8.2 |
 
 ---

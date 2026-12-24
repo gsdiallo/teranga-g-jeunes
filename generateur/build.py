@@ -54,7 +54,7 @@ NAV = [
     ], "Toute l'association"),
     ("programmes", "Programmes", "programmes.html", [
         ("Le dispositif", [
-            ("Séjours de remobilisation", "sejours-de-rupture.html",
+            ("Séjours de remobilisation", "sejours-de-remobilisation.html",
              "Deux lieux de vie, quatorze jeunes, six mois renouvelables."),
         ]),
         ("Les sept axes", [
@@ -439,7 +439,7 @@ def stats_band(dark=True):
     items = [
         ("2", "pays", "Le Sénégal et la France, réunis dans un même projet éducatif et thérapeutique."),
         ("7", "axes d'intervention", "De l'éducation à la santé, de la prévention à la citoyenneté."),
-        ("3", "sites au Sénégal", "Dakar (siège), Mbour (antenne), Saly (maison de rupture)."),
+        ("3", "sites au Sénégal", "Dakar (siège), Mbour (antenne), Saly (maison de remobilisation)."),
         ("2026", "première année d'action", "Consolider les fondations, lancer les programmes, rendre compte."),
     ]
     def cellule(n, lab, txt):
@@ -454,7 +454,7 @@ def stats_band(dark=True):
 
 def program_cards():
     cards = [
-        ("01", "Séjours de remobilisation", "Quitter son quotidien pour se reconstruire.", "chantier-equipe.webp", "Cœur de métier", "sejours-de-rupture.html"),
+        ("01", "Séjours de remobilisation", "Quitter son quotidien pour se reconstruire.", "chantier-equipe.webp", "Cœur de métier", "sejours-de-remobilisation.html"),
         ("02", "Éducation, formation & sport", "L'école, la formation et le sport comme voies d'autonomie.", "classe.webp", "Académie Xamtu-Xamlé", "programmes.html#education"),
         ("03", "Prévention & bienveillance", "Le sport, la musique et le théâtre comme éducation.", "groupe.webp", "Jeunes pour la Paix", "programmes.html#prevention"),
         ("04", "Santé communautaire", "Dépister tôt, accompagner mieux : santé mentale et neurodéveloppement.", "marche.webp", "Projet TÀMBALI", "programmes.html#sante"),
@@ -483,7 +483,7 @@ def sites_list(dark=False):
     rows = [
         ("Dakar", "Siège de l'association — Résidence Amina, SIPRES II Prolongé, Sud Foire.", "Siège"),
         ("Mbour", "Antenne opérationnelle — coordination des programmes et des équipes de terrain.", "Antenne"),
-        ("Saly", "Maison de rupture — accueil des séjours et centre de ressources éducatives.", "Accueil"),
+        ("Saly", "Maison de remobilisation — accueil des séjours et centre de ressources éducatives.", "Accueil"),
     ]
     return "".join(
         f'<div class="site-row"><span class="site-row__num">{i:02d}</span><span class="site-row__city">{c}</span><span class="site-row__desc">{d}</span><span class="site-row__tag">{t}</span></div>'
@@ -716,7 +716,7 @@ GUIDE
   <div class="container pause__inner">
     <p class="eyebrow eyebrow--light">Séjours de remobilisation</p>
     <p class="pause__quote">Parfois, il suffit d'un horizon pour recommencer.</p>
-    <a class="link-arrow" href="sejours-de-rupture.html" style="color:var(--sand)">Découvrir le dispositif ARROWICON</a>
+    <a class="link-arrow" href="sejours-de-remobilisation.html" style="color:var(--sand)">Découvrir le dispositif ARROWICON</a>
   </div>
 </section>
 
@@ -731,11 +731,11 @@ GUIDE
       <p class="lede lede--light" style="margin-top:18px">Les séjours de remobilisation sont des mesures éducatives destinées à des jeunes en grande difficulté : violences, décrochage scolaire, comportements à risque. Loin de leur environnement, encadrés par des professionnels, ils retrouvent des repères et un projet.</p>
       <div class="steps">
         <div class="step"><span class="step__num">01</span><div><h3>Accueillir</h3><p>Un cadre sécurisé, des horaires, des tâches collectives, une équipe pluridisciplinaire.</p></div></div>
-        <div class="step"><span class="step__num">02</span><div><h3>Éloigner</h3><p>Quitter l'environnement de rupture, sans rompre les liens avec les familles et les services.</p></div></div>
+        <div class="step"><span class="step__num">02</span><div><h3>Éloigner</h3><p>Quitter son environnement, sans rompre les liens avec les familles et les services.</p></div></div>
         <div class="step"><span class="step__num">03</span><div><h3>Reconstruire</h3><p>Ateliers éducatifs, sport, culture, suivi psychologique individuel chaque semaine.</p></div></div>
         <div class="step"><span class="step__num">04</span><div><h3>Revenir</h3><p>Un bilan, un projet de vie, un plan de réinsertion scolaire ou professionnelle.</p></div></div>
       </div>
-      <p style="margin-top:32px"><a class="btn btn--light" href="sejours-de-rupture.html">Comprendre les séjours ARROWICON</a></p>
+      <p style="margin-top:32px"><a class="btn btn--light" href="sejours-de-remobilisation.html">Comprendre les séjours ARROWICON</a></p>
     </div>
   </div>
 </section>
@@ -748,7 +748,7 @@ GUIDE
     <div class="reveal" style="--d:120ms">
       <p class="eyebrow eyebrow--light">Où nous agissons</p>
       <h2 style="max-width:16ch">Trois sites, une même exigence de proximité.</h2>
-      <p class="lede lede--light" style="margin-top:16px;margin-bottom:34px">Le siège décide et rend compte à Dakar ; l'antenne coordonne à Mbour ; la maison de rupture accueille à Saly.</p>
+      <p class="lede lede--light" style="margin-top:16px;margin-bottom:34px">Le siège décide et rend compte à Dakar ; l'antenne coordonne à Mbour ; la maison de remobilisation accueille à Saly.</p>
       <div class="sites">SITES</div>
       <p class="small" style="margin-top:22px;color:rgba(243,236,223,.55)">Prochains déploiements à l'étude : Thiès et Kaolack.</p>
     </div>
@@ -980,7 +980,7 @@ AXES = [
       "Cadre éducatif structuré : activités pédagogiques, sportives et humanitaires.",
       "Encadrement professionnel : éducateurs spécialisés, suivi psychologique, coordination avec les autorités françaises — dans le cadre de la <a class=\"link-quiet\" href=\"protection-enfance.html\">charte de protection des jeunes</a>.",
       "Préparation du retour : bilan du séjour et plan d'action pour la réinsertion."],
-     "sejours-de-rupture.html", "Voir le détail du dispositif", (), ""),
+     "sejours-de-remobilisation.html", "Voir le détail du dispositif", (), ""),
     ("education", "02", "Éducation, formation et sport", "",
      "L'école, la formation professionnelle et le sport comme chemins vers l'autonomie. Le programme phare est l'académie de basketball Xamtu-Xamlé, à Mbour : un parcours gratuit et sans internat qui associe pratique sportive encadrée, collation quotidienne, suivi de santé, soutien scolaire et protection.",
      ["Un parcours sportif continu, du Baby Basket (4-5 ans) aux Seniors, avec une pédagogie adaptée à chaque âge, ouvert aux talibés d'un daara (école coranique), en collaboration avec Téranga-G Jeunes Sénégal.",
@@ -1371,7 +1371,7 @@ def build_sejours():
   </div>
 </section>
 """ + cta_band("Vous accompagnez un jeune concerné ?", "Écrivez-nous : nous étudions chaque situation avec les professionnels et les services compétents.", primary=("Nous écrire", "contact.html"), secondary=("Comprendre nos programmes", "programmes.html")) + newsletter_block()
-    return page("Séjours de remobilisation", "Un dispositif éducatif structuré pour les jeunes en grande difficulté, à Saly, au Sénégal.", "sejours-de-rupture.html", body, active="programmes", og="horizon.webp")
+    return page("Séjours de remobilisation", "Un dispositif éducatif structuré pour les jeunes en grande difficulté, à Saly, au Sénégal.", "sejours-de-remobilisation.html", body, active="programmes", og="horizon.webp")
 
 
 # --------------------------------------------------------------------------
@@ -1818,7 +1818,7 @@ def build_contact():
         <p>Coordination des programmes et des équipes de terrain.</p>
       </div>
       <div class="contact-block">
-        <h3>Maison de rupture — Saly</h3>
+        <h3>Maison de remobilisation — Saly</h3>
         <p>Accueil des séjours et centre de ressources éducatives.</p>
       </div>
       <div class="contact-block">
@@ -1922,7 +1922,7 @@ def build_contact():
     <div class="org">
       <div class="org__item"><span class="org__tag">Dakar</span><h3>Siège</h3><p>Sud Foire, à proximité de SIPRES II. Sur rendez-vous, du lundi au vendredi.</p></div>
       <div class="org__item"><span class="org__tag">Mbour</span><h3>Antenne</h3><p>Coordination des programmes. Visites organisées avec l'équipe de direction.</p></div>
-      <div class="org__item"><span class="org__tag">Saly</span><h3>Maison de rupture</h3><p>Accueil des séjours. Les visites sont encadrées pour protéger les jeunes accueillis.</p></div>
+      <div class="org__item"><span class="org__tag">Saly</span><h3>Maison de remobilisation</h3><p>Accueil des séjours. Les visites sont encadrées pour protéger les jeunes accueillis.</p></div>
       <div class="org__item"><span class="org__tag">Horaires</span><h3>Nous joindre</h3><p>Du lundi au vendredi, 9 h – 17 h (GMT). Réponse sous 72 heures ouvrées.</p></div>
     </div>
   </div>
@@ -2597,7 +2597,7 @@ def build_presse():
     maladie, la rupture familiale ou la violence ont éloignés de l'école et des soins, à Mbour, Saly et Mbour-Saly.</p>
     <p class="lede">Son action repose sur cinq axes : séjours de remobilisation, éducation-formation-sport,
     prévention des déviances, santé communautaire et participation citoyenne. L'académie de basketball
-    Xamtu-Xamlé, le repérage TÀMBALI et la maison de rupture de Saly en sont les programmes phares.</p>
+    Xamtu-Xamlé, le repérage TÀMBALI et la maison de remobilisation de Saly en sont les programmes phares.</p>
   </div>
 </section>
 
@@ -2826,7 +2826,7 @@ def build_protection():
       <div>
         <p class="eyebrow">Notre engagement</p>
         <h2>La confiance <em>se protège</em>, elle ne se décrète pas.</h2>
-        <p class="lede" style="margin-top:16px">Les jeunes que nous accueillons — enfants confiés, adolescents en rupture, jeunes majeurs vulnérables —
+        <p class="lede" style="margin-top:16px">Les jeunes que nous accueillons — enfants confiés, adolescents en remobilisation, jeunes majeurs vulnérables —
           sont exposés à des risques que nous ne pouvons pas ignorer. Téranga-G Jeunes Sénégal a donc adopté,
           une <strong>charte d'engagement pour la protection des jeunes</strong>, approuvée par le Conseil d'administration et
           opposable à toute personne qui agit en son nom.</p>

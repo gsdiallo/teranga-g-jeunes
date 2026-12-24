@@ -12,7 +12,7 @@ Un séjour de remobilisation ne s'improvise pas. Le projet « Les Comètes de Si
 
 **Le cadre.** Deux lieux de vie et d'accueil de sept places chacun, dont deux réservées au répit ponctuel. Quatorze jeunes au total, garçons et filles, de 10 à 21 ans, relevant d'une mesure de protection de l'enfance et présentant des difficultés multiples.
 
-**Le parcours.** Six mois, renouvelables. Rupture, répit, mobilisation : on éloigne d'abord le jeune de son environnement de danger, on lui offre un temps de respiration, puis on travaille la remobilisation — scolarité, activités, projet. Le retour est préparé dès le premier jour.
+**Le parcours.** Six mois, renouvelables. Éloignement, répit, mobilisation : on éloigne d'abord le jeune de son environnement de danger, on lui offre un temps de respiration, puis on travaille la remobilisation — scolarité, activités, projet. Le retour est préparé dès le premier jour.
 
 **L'équipe.** Une équipe pluridisciplinaire française et sénégalaise d'environ 36 équivalents temps plein : éducateurs familiaux et maîtresses de maison au quotidien, veilleurs de nuit pour sécuriser les soirées, instituteur pour les apprentissages, et une équipe mobile médicale — psychiatre, infirmier, psychologue — qui étaye l'équipe éducative sur site.
 

@@ -14,7 +14,7 @@ double-clic sur `index.html`.
 |---|---|
 | `index.html` | Accueil : héros, manifeste, repères chiffrés, 6 programmes, focus séjours de remobilisation, carte des sites, journal, agir, lettre d'information |
 | `programmes.html` | Les 6 axes d'intervention, ancrés et détaillés |
-| `sejours-de-rupture.html` | Page « cœur de métier » : dispositif, objectifs, déroulé, FAQ |
+| `sejours-de-remobilisation.html` | Page « cœur de métier » : dispositif, objectifs, déroulé, FAQ |
 | `impact.html` | Cadre de suivi, indicateurs, documents publics, gouvernance |
 | `agir.html` | Don (montants, affectation, moyens de paiement), bénévolat, partenariats, mécénat |
 | `a-propos.html` | Histoire, vision/mission/but, valeurs, organes de gouvernance, France–Sénégal |
@@ -48,7 +48,7 @@ Aucune installation, aucun `npm install`, aucune compilation.
 site-teranga-g/
 ├── index.html
 ├── programmes.html
-├── sejours-de-rupture.html
+├── sejours-de-remobilisation.html
 ├── impact.html
 ├── agir.html
 ├── a-propos.html

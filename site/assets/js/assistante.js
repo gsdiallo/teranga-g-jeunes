@@ -41,7 +41,7 @@
     {
       id: "association",
       kw: ["teranga", "association", "presentation", "presenter", "qu'est-ce que", "qui etes", "existe", "creee", "creation"],
-      a: "<strong>Téranga-G Jeunes Sénégal</strong> est la branche sénégalaise de Téranga-G Jeunes, installée à Lyon. Association à but non lucratif régie par le Code des obligations civiles et commerciales du Sénégal, créée le <strong>12 juin 2025 à Dakar</strong>, pour une durée illimitée. Sept programmes, trois sites : Dakar (siège), Mbour (antenne), Saly (maison de rupture).",
+      a: "<strong>Téranga-G Jeunes Sénégal</strong> est la branche sénégalaise de Téranga-G Jeunes, installée à Lyon. Association à but non lucratif régie par le Code des obligations civiles et commerciales du Sénégal, créée le <strong>12 juin 2025 à Dakar</strong>, pour une durée illimitée. Sept programmes, trois sites : Dakar (siège), Mbour (antenne), Saly (maison de remobilisation).",
       links: [["a-propos.html", "Qui nous sommes"]]
     },
     {
@@ -59,16 +59,16 @@
     },
     {
       id: "sites",
-      kw: ["sites", "mbour", "saly", "dakar", "siege", "antenne", "maison de rupture", "locaux", "bureaux", "adresse",
+      kw: ["sites", "mbour", "saly", "dakar", "siege", "antenne", "maison de remobilisation", "locaux", "bureaux", "adresse",
         "ou", "situe", "situes", "situee", "localisation", "trouver", "venir", "situees"],
-      a: "Trois lieux : <strong>Dakar</strong> (siège, Résidence Amina, SIPRES II Prolongé, Sud Foire), <strong>Mbour</strong> (antenne opérationnelle, programmes et équipes de terrain) et <strong>Saly</strong> (maison de rupture et centre de ressources éducatives).",
+      a: "Trois lieux : <strong>Dakar</strong> (siège, Résidence Amina, SIPRES II Prolongé, Sud Foire), <strong>Mbour</strong> (antenne opérationnelle, programmes et équipes de terrain) et <strong>Saly</strong> (maison de remobilisation et centre de ressources éducatives).",
       links: [["contact.html", "Nous situer"]]
     },
     {
       id: "publics",
       kw: ["public", "jeunes", "enfants", "ages", "age", "adolescents", "accueillez", "beneficiaires", "protection de l'enfance", "mesure"],
-      a: "Nous accueillons des enfants confiés, des adolescents en rupture et de jeunes majeurs vulnérables — de <strong>10 à 21 ans</strong> pour les séjours, relevant d'une mesure de protection de l'enfance et présentant des difficultés multiples.",
-      links: [["sejours-de-rupture.html", "Le dispositif"]]
+      a: "Nous accueillons des enfants confiés, des adolescents en remobilisation et de jeunes majeurs vulnérables — de <strong>10 à 21 ans</strong> pour les séjours, relevant d'une mesure de protection de l'enfance et présentant des difficultés multiples.",
+      links: [["sejours-de-remobilisation.html", "Le dispositif"]]
     },
     {
       id: "chiffres",
@@ -92,33 +92,33 @@
     },
     {
       id: "sejours",
-      kw: ["sejour", "sejours", "rupture", "cometes", "sisyphe", "placement", "eloigner", "lieu de vie"],
+      kw: ["sejour", "sejours", "remobilisation", "rupture", "cometes", "sisyphe", "placement", "eloigner", "lieu de vie"],
       a: "Les séjours de remobilisation s'appellent <strong>Les Comètes de Sisyphe</strong> : deux lieux de vie et d'accueil de <strong>sept places</strong> chacun — dont deux réservées au répit ponctuel —, <strong>quatorze jeunes de 10 à 21 ans</strong> relevant d'une mesure de protection, et un parcours de <strong>six mois renouvelable</strong>, entre la Savoie et la Petite Côte.",
-      links: [["sejours-de-rupture.html", "La page des séjours"], ["journal-cometes-de-sisyphe.html", "L'article de fond"]]
+      links: [["sejours-de-remobilisation.html", "La page des séjours"], ["journal-cometes-de-sisyphe.html", "L'article de fond"]]
     },
     {
       id: "sejours-pourquoi",
       kw: ["pourquoi le senegal", "senegal", "immersion", "depaysement", "culturel", "eloignement"],
       a: "Le Sénégal s'appuie sur trois réalités : une <strong>immersion culturelle forte</strong> qui déplace les repères, un <strong>cadre éducatif structuré</strong> (ateliers, sport, culture, actions solidaires) et un <strong>encadrement professionnel</strong> avec éducateurs spécialisés, suivi psychologique et coordination avec les autorités françaises.",
-      links: [["sejours-de-rupture.html", "Pourquoi le Sénégal"]]
+      links: [["sejours-de-remobilisation.html", "Pourquoi le Sénégal"]]
     },
     {
       id: "sejours-encadrement",
       kw: ["encadrement", "encadre", "encadrer", "encadres", "educateur", "educateurs", "equipe", "nuit", "veilleur", "quotidien", "adultes"],
       a: "Chaque jeune est suivi par <strong>deux éducateurs, 24 heures sur 24 et 7 jours sur 7</strong>. L'équipe réunit éducateurs familiaux, maîtresses de maison, veilleurs de nuit, instituteur et une équipe médicale — psychiatre, infirmier, psychologue.",
-      links: [["sejours-de-rupture.html", "L'équipe du séjour"], ["equipe.html", "Les métiers"]]
+      links: [["sejours-de-remobilisation.html", "L'équipe du séjour"], ["equipe.html", "Les métiers"]]
     },
     {
       id: "sejours-retour",
       kw: ["retour", "apres", "apres le sejour", "que se passe", "ensuite", "reinsertion", "reinserer", "fin du sejour", "projet de vie"],
       a: "Le retour est préparé dès le premier jour : bilan du séjour et plan d'action pour la réinsertion, construits avec le jeune et les partenaires. Le séjour a un début, un cadre et une fin.",
-      links: [["sejours-de-rupture.html", "Objectifs et retour"]]
+      links: [["sejours-de-remobilisation.html", "Objectifs et retour"]]
     },
     {
       id: "sejours-contact",
       kw: ["inscrire", "orienter", "adresser un jeune", "dossier", "admission", "place disponible", "integrer"],
       a: "L'accueil relève d'une mesure de protection et d'une orientation institutionnelle : écrivez à <a href=\"mailto:sejours@teranga-g-jeunes.org\">sejours@teranga-g-jeunes.org</a> ou appelez le +221 33 801 7175. Nous étudions chaque situation avec les services concernés.",
-      links: [["sejours-de-rupture.html", "Le dispositif"], ["contact.html", "Nous écrire"]]
+      links: [["sejours-de-remobilisation.html", "Le dispositif"], ["contact.html", "Nous écrire"]]
     },
     {
       id: "education",
@@ -350,7 +350,7 @@
   var LIENS_COURTS = { "a-propos": "Qui nous sommes", "programmes": "Les programmes", "agir": "Agir",
     "impact": "Impact", "transparence": "Transparence", "equipe": "L'équipe", "contact": "Contact",
     "presse": "Kit média", "journal": "Le journal", "faq": "Questions fréquentes",
-    "protection-enfance": "Protection de l'enfance", "sejours-de-rupture": "Séjours de remobilisation" };
+    "protection-enfance": "Protection de l'enfance", "sejours-de-remobilisation": "Séjours de remobilisation" };
 
   function linksHTML(entry) {
     var links = entry.links || [];

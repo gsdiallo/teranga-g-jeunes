@@ -103,7 +103,7 @@ Ouvrez `site/assets/js/assistante.js`, cherchez l'entrée dans `FAQ` :
 ```js
 { id: "sejours", kw: ["sejour", "rupture", "cometes"],
   a: "Le texte de la réponse, en HTML simple.",
-  links: [["sejours-de-rupture.html", "La page des séjours"]] }
+  links: [["sejours-de-remobilisation.html", "La page des séjours"]] }
 ```
 
 Ajoutez des mots-clés au pluriel et sans accent : la recherche les normalise.
