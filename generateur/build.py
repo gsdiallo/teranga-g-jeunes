@@ -3288,6 +3288,24 @@ def main():
     ] + build_articles() + build_metiers()
     (SITE / "version.txt").write_text(
         f"version={VERSION_SITE}\npages={len(pages)}\n", encoding="utf-8")
+
+    # Ancienne adresse du programme : page de redirection (l'hébergeur actuel
+    # ne lit ni le .htaccess ni le fichier _redirects).
+    (SITE / "sejours-de-rupture.html").write_text("""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Séjours de remobilisation — Téranga-G Jeunes Sénégal</title>
+<link rel="canonical" href="https://teranga-g-jeunes.org/sejours-de-remobilisation.html">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=sejours-de-remobilisation.html">
+<script>location.replace("sejours-de-remobilisation.html" + location.search + location.hash);</script>
+</head>
+<body>
+<p><a href="sejours-de-remobilisation.html">Aller à la page « Séjours de remobilisation »</a></p>
+</body>
+</html>
+""", encoding="utf-8")
     for p in pages:
         print(f"  écrit  {p.name:28s} {p.stat().st_size/1024:6.1f} Ko")
 
