@@ -117,7 +117,7 @@
 .rcm-bar {
   position: relative;
   z-index: 1;
-  background: linear-gradient(90deg, #FBF5EC 0%, #F4E3CC 42%, #E7C7A0 78%, #DDB07C 100%);
+  background: linear-gradient(90deg, #FFFDF9 0%, #FCF4E9 45%, #F5E8D6 100%);
   border-bottom: 1px solid var(--line, rgba(14, 33, 28, .12));
 }
 .rcm-bar__inner {
@@ -341,10 +341,10 @@
   align-items: center;
   justify-content: center;
   padding: 11px 20px;
-  border: 1px solid var(--rcm-ochre);
+  border: 1px solid var(--terracotta, #C3562F);
   border-radius: 5px;
-  background: var(--rcm-ochre);
-  color: var(--forest, #12342C) !important;
+  background: var(--terracotta, #C3562F);
+  color: #fff !important;
   font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
   font-size: 14.5px;
   font-weight: 700;
@@ -354,7 +354,7 @@
   text-decoration: none;
   transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
-.rcm-cta:hover { background: #EAB55F; border-color: #EAB55F; transform: translateY(-1px); }
+.rcm-cta:hover { background: var(--terracotta-d, #8F3A1A); border-color: var(--terracotta-d, #8F3A1A); transform: translateY(-1px); }
 .rcm-burger { display: none; }
 .rcm-close { display: none; }
 
@@ -452,7 +452,7 @@
     flex: none;
     min-height: 64px;
     padding: 12px 20px;
-    background: linear-gradient(90deg, #FBF5EC 0%, #F4E3CC 48%, #E7C7A0 100%);
+    background: linear-gradient(90deg, #FFFDF9 0%, #FBF2E6 50%, #F5E8D6 100%);
     border-bottom: 1px solid var(--line, rgba(14, 33, 28, .12));
   }
   .rcm-mtop__brand { display: inline-flex; align-items: center; gap: 10px; line-height: 0; text-decoration: none; }
@@ -603,8 +603,8 @@
     min-height: 48px;
     padding: 12px 18px;
     border-radius: 5px;
-    background: var(--rcm-ochre);
-    color: var(--forest, #12342C) !important;
+    background: var(--terracotta, #C3562F);
+    color: #fff !important;
     font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
     font-size: 15px;
     font-weight: 700;
@@ -612,7 +612,7 @@
     text-align: center;
     text-decoration: none;
   }
-  .rcm-mcta:hover { background: #e3a15d; }
+  .rcm-mcta:hover { background: var(--terracotta-d, #8F3A1A); }
 }
 
 /* ---------------------------------------------------- petits écrans / sécurité */

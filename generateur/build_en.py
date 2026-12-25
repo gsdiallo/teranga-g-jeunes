@@ -14,8 +14,8 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225D"
-NAV_V = "20261225b"
+CSS_V = "20261225F"
+NAV_V = "20261225c"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -393,14 +393,14 @@ def build_index():
       <p class="hero__lede">Education, health, protection and citizenship: we stand beside children and adolescents whose lives have been fractured, with one conviction — young people are a country's first force for change.</p>
       <div class="hero__actions">
         <a class="btn btn--light" href="programmes.html">Discover our programmes {ARROW}</a>
-        <a class="btn btn--ghost" href="get-involved.html#donate">Support the association</a>
+        <a class="btn btn--ghost" href="contact.html">I need help</a>
       </div>
     </div>
   </div>
   <aside class="hero__strip">
     <picture>
       <source media="(max-width: 860px)" srcset="../assets/img/hero-grille.webp">
-      <img src="../assets/img/hero-filmstrip.webp" alt="Four scenes from the remobilisation stay: the flags, the haircut, the building site and the dance." width="467" height="1020" decoding="async">
+      <img src="../assets/img/hero-filmstrip.webp" alt="Four scenes from the remobilisation stay: the flags, the haircut, the building site and the dance." width="467" height="956" decoding="async">
     </picture>
   </aside>
 </section>

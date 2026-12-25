@@ -131,8 +131,8 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225D"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225b"   # à incrémenter à chaque modification de navigation-rc.css / .js
+CSS_V = "20261225F"   # à incrémenter à chaque modification de site.css
+NAV_V = "20261225c"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -649,14 +649,14 @@ HOME_TEMPLATE = """
       <p class="hero__lede">Éducation, santé, protection et citoyenneté : nous accompagnons les enfants et les adolescents que la vie a fragilisés, avec une conviction — la jeunesse est la première force de transformation d'un pays.</p>
       <div class="hero__actions">
         <a class="btn btn--light" href="programmes.html">Découvrir nos programmes ARROWICON</a>
-        <a class="btn btn--ghost" href="agir.html#donner">Soutenir l'association</a>
+        <a class="btn btn--ghost" href="contact.html">J'ai besoin d'aide</a>
       </div>
     </div>
   </div>
   <aside class="hero__strip">
     <picture>
       <source media="(max-width: 860px)" srcset="assets/img/hero-grille.webp">
-      <img src="assets/img/hero-filmstrip.webp" alt="Quatre scènes du séjour de remobilisation : les drapeaux, la coupe de cheveux, le chantier et la danse." width="467" height="1020" decoding="async">
+      <img src="assets/img/hero-filmstrip.webp" alt="Quatre scènes du séjour de remobilisation : les drapeaux, la coupe de cheveux, le chantier et la danse." width="467" height="956" decoding="async">
     </picture>
   </aside>
 </section>
