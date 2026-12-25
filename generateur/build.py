@@ -131,7 +131,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225F"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261225G"   # à incrémenter à chaque modification de site.css
 NAV_V = "20261225d"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 

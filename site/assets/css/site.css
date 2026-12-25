@@ -1877,12 +1877,12 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   padding: 60px var(--gutter) 56px; overflow: hidden;
 }
 .hero--plein .hero__photo { position: absolute; inset: 0; }
-.hero--plein .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 42%; }
+.hero--plein .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 42%; filter: brightness(1.06) saturate(1.04); }
 .hero--plein .hero__scrim {
   position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 24, 19, .90) 0%, rgba(7, 24, 19, .74) 30%, rgba(7, 26, 21, .42) 62%, rgba(7, 26, 21, .16) 100%),
-    linear-gradient(to top, rgba(7, 24, 19, .58) 0%, rgba(7, 24, 19, .10) 40%, rgba(7, 24, 19, 0) 66%);
+    linear-gradient(90deg, rgba(7, 24, 19, .82) 0%, rgba(7, 24, 19, .62) 30%, rgba(7, 26, 21, .36) 62%, rgba(7, 26, 21, .12) 100%),
+    linear-gradient(to top, rgba(7, 24, 19, .50) 0%, rgba(7, 24, 19, .08) 40%, rgba(7, 24, 19, 0) 66%);
 }
 .hero--plein .hero__contenu {
   position: relative; width: min(100%, var(--max)); margin-inline: auto;
@@ -1911,11 +1911,13 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .hero--plein .btn--light { background: var(--sand); color: var(--forest); border-color: transparent; }
 .hero--plein .btn--light:hover { background: #fff; color: var(--forest); }
 .hero--plein .btn--ghost {
-  color: var(--sand); border-color: rgba(243, 236, 223, .55);
-  background: rgba(255,255,255,.06);
+  color: var(--sand); border-color: rgba(243, 236, 223, .85);
+  background: rgba(255,255,255,.10);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 22px rgba(7,24,19,.22);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+.hero--plein .btn--ghost:hover { border-color: #fffdf8; background: rgba(255,255,255,.18); }
 .hero--plein .hero__strip { height: 100%; aspect-ratio: 467 / 956; background: #0c0d0d; overflow: hidden; }
 .hero--plein .hero__strip picture { display: block; height: 100%; }
 .hero--plein .hero__strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
