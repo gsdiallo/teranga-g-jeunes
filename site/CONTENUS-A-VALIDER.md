@@ -104,7 +104,7 @@ Une boîte principale et six boîtes par programme, sur le domaine `teranga-g-je
 | Adresse | Usage |
 |---|---|
 | `gorgui.diallo@teranga-g-jeunes.org` | Président — contact général, formulaires du site |
-| `o.ndiaye@teranga-g-jeunes.org` | Directeur de l'association — direction du site de Mbour-Saly |
+| `gorgui.diallo@teranga-g-jeunes.org` | Directeur de l'association — direction du site de Mbour-Saly |
 | `sejours@teranga-g-jeunes.org` | Séjours de remobilisation |
 | `education@teranga-g-jeunes.org` | Éducation, formation & sport (académie Xamtu-Xamlé) |
 | `prevention@teranga-g-jeunes.org` | Prévention & bienveillance |
