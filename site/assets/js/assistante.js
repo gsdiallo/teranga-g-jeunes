@@ -426,11 +426,6 @@
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.6 7.6 0 0 1-7.6 7.6H8.4L4 22v-5.4A7.6 7.6 0 0 1 11.6 4h.8A7.6 7.6 0 0 1 20 11.6Z"/></svg>' +
       '</span>' +
     '</button>' +
-    '<p class="ta-bubble" aria-hidden="true">' +
-      '<span class="ta-bubble__short">Moi c\'est Aïda, une question\u00a0?</span>' +
-      '<span class="ta-bubble__greet">Bonjour, je suis Aïda, l\'assistante virtuelle de Téranga-G Jeunes Sénégal. ' +
-        'Comment puis-je vous assister\u00a0?<em>Cliquez ici</em></span>' +
-    '</p>' +
     '<div class="ta-veil" hidden></div>' +
     '<section class="ta-panel" role="dialog" aria-label="Aïda, assistante virtuelle" aria-modal="false" hidden>' +
       '<div class="ta-stage"><img class="ta-stage__img" alt="" hidden></div>' +
@@ -464,7 +459,6 @@
   var imgA = wrap.querySelector(".ta-avatar");
   var imgS = wrap.querySelector(".ta-stage__img");
   var veil = wrap.querySelector(".ta-veil");
-  var bubble = wrap.querySelector(".ta-bubble");
   /* Les poses sont optionnelles : un seul essai, puis on garde la médaille. */
   var POSES = null;
 
@@ -477,18 +471,6 @@
       if (imgS) { imgS.src = src; imgS.hidden = false; }
     }
   }
-  var greetTimer = setTimeout(function () {
-    if (panel.classList.contains("is-open")) return;
-    if (wrap.classList.contains("is-replie")) return;
-    wrap.classList.add("is-greet");
-  }, 3000);
-  if (bubble) {
-    bubble.addEventListener("click", function () {
-      clearTimeout(greetTimer);
-      openPanel();
-    });
-  }
-
   imgL.addEventListener("load", function () { POSES = true; wrap.classList.add("has-figure"); });
   imgL.addEventListener("error", function () {
     POSES = false;
@@ -581,7 +563,6 @@
 
   var walkTimer = null;
   function openPanel() {
-    wrap.classList.remove("is-greet");
     panel.hidden = false;
     panel.classList.add("is-open");
     var large = window.innerWidth >= 900 && POSES !== false;
@@ -804,7 +785,6 @@
     if (doit !== replie) {
       replie = doit;
       wrap.classList.toggle("is-replie", doit);
-      if (doit) wrap.classList.remove("is-greet");
     }
   }
   window.addEventListener("scroll", ajusterRepli, { passive: true });

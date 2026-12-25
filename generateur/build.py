@@ -123,13 +123,13 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
-  <script src="assets/js/assistante.js?v=20261224b" defer></script>
+  <script src="assets/js/assistante.js?v=20261225a" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261224B"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261225A"   # à incrémenter à chaque modification de site.css
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
