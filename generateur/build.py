@@ -131,8 +131,8 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225B"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225a"   # à incrémenter à chaque modification de navigation-rc.css / .js
+CSS_V = "20261225D"   # à incrémenter à chaque modification de site.css
+NAV_V = "20261225b"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -162,6 +162,15 @@ SOCIAL_ICONS_FR = (
 )
 
 
+COL_ICONS = {
+    "L'association": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>',
+    "Équipe et protection": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "S'informer": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6"/><path d="M7 13h10"/><path d="M7 17h4"/></svg>',
+    "Le dispositif": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h7"/></svg>',
+    "Les sept axes": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>',
+}
+
+
 def header(active="", slug="index.html"):
     if not active and slug == "contact.html":
         active = "contact"
@@ -174,7 +183,7 @@ def header(active="", slug="index.html"):
             liste = "".join(f'<li><a href="{u}">{tt}</a></li>' for tt, u, _d in liens)
             colonnes += (
                 '<div class="rcm-col">'
-                f'<a class="rcm-col__head" href="{NAV_COLS_HREF.get(titre, href)}">{titre}</a>'
+                f'<a class="rcm-col__head" href="{NAV_COLS_HREF.get(titre, href)}"><span class="rcm-col__ico" aria-hidden="true">{COL_ICONS.get(titre, "")}</span>{titre}</a>'
                 f'<p class="rcm-col__desc">{NAV_COLS_DESC.get(titre, "")}</p>'
                 f'<ul class="rcm-col__links">{liste}</ul>'
                 '</div>'
@@ -219,10 +228,11 @@ def header(active="", slug="index.html"):
     <div class="rcm-bar__inner">
       <a class="rcm-brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil"{brandcur}>
         <img src="assets/img/logo-3d.webp?v=20261221" alt="" aria-hidden="true" width="640" height="524" decoding="async" fetchpriority="high">
+        <span class="rcm-brand__name">Téranga-G Jeunes<small>Dakar · Mbour · Saly</small></span>
       </a>
       <nav class="rcm-nav" id="rcm-nav" aria-label="Navigation principale">
         <div class="rcm-mtop">
-          <a class="rcm-mtop__brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil"><img src="assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+          <a class="rcm-mtop__brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil"><img src="assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"><span class="rcm-mtop__name">Téranga-G Jeunes</span></a>
           <button class="rcm-close" type="button" data-rcm-close aria-label="Fermer le menu"><span class="rcm-close__text">Fermer</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
         <ul class="rcm-mutils" aria-label="Liens utiles">
@@ -634,7 +644,7 @@ HOME_TEMPLATE = """
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__contenu">
-      <p class="hero__kicker">Téranga-G Jeunes</p>
+      <p class="hero__kicker">Téranga-G Jeunes<span>Dakar · Mbour · Saly</span></p>
       <h1>Grandir, apprendre, <em>repartir</em>.</h1>
       <p class="hero__lede">Éducation, santé, protection et citoyenneté : nous accompagnons les enfants et les adolescents que la vie a fragilisés, avec une conviction — la jeunesse est la première force de transformation d'un pays.</p>
       <div class="hero__actions">
@@ -646,7 +656,7 @@ HOME_TEMPLATE = """
   <aside class="hero__strip">
     <picture>
       <source media="(max-width: 860px)" srcset="assets/img/hero-grille.webp">
-      <img src="assets/img/hero-filmstrip.webp" alt="Six scènes du séjour de remobilisation : les drapeaux, la coupe de cheveux, le jet-ski, le chantier, la danse et le temps d'étude." width="467" height="1530" decoding="async">
+      <img src="assets/img/hero-filmstrip.webp" alt="Quatre scènes du séjour de remobilisation : les drapeaux, la coupe de cheveux, le chantier et la danse." width="467" height="1020" decoding="async">
     </picture>
   </aside>
 </section>

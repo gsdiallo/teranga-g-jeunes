@@ -14,8 +14,8 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225B"
-NAV_V = "20261225a"
+CSS_V = "20261225D"
+NAV_V = "20261225b"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -156,6 +156,14 @@ SOCIAL_ICONS_EN = (
 )
 
 
+COL_ICONS_EN = {
+    "THE ASSOCIATION": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>',
+    "PROTECTION": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "THE DISPOSITIVE": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h7a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h7"/></svg>',
+    "THE SEVEN AREAS": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>',
+}
+
+
 def header(active, slug):
     if not active and slug == "contact.html":
         active = "contact"
@@ -169,7 +177,7 @@ def header(active, slug):
                 liste = "".join(f'<li><a href="{u}">{tt}</a></li>' for tt, u, _d in liens)
                 colonnes += (
                     '<div class="rcm-col">'
-                    f'<a class="rcm-col__head" href="{NAV_EN_HREF.get(titre, href)}">{NAV_EN_TITRES.get(titre, titre)}</a>'
+                    f'<a class="rcm-col__head" href="{NAV_EN_HREF.get(titre, href)}"><span class="rcm-col__ico" aria-hidden="true">{COL_ICONS_EN.get(titre, "")}</span>{NAV_EN_TITRES.get(titre, titre)}</a>'
                     f'<p class="rcm-col__desc">{NAV_EN_DESC.get(titre, "")}</p>'
                     f'<ul class="rcm-col__links">{liste}</ul>'
                     '</div>'
@@ -209,10 +217,11 @@ def header(active, slug):
     <div class="rcm-bar__inner">
       <a class="rcm-brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home"{brandcur}>
         <img src="../assets/img/logo-3d.webp?v=20261221" alt="" aria-hidden="true" width="640" height="524" decoding="async" fetchpriority="high">
+        <span class="rcm-brand__name">Téranga-G Jeunes<small>Dakar · Mbour · Saly</small></span>
       </a>
       <nav class="rcm-nav" id="rcm-nav" aria-label="Main navigation">
         <div class="rcm-mtop">
-          <a class="rcm-mtop__brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home"><img src="../assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+          <a class="rcm-mtop__brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home"><img src="../assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"><span class="rcm-mtop__name">Téranga-G Jeunes</span></a>
           <button class="rcm-close" type="button" data-rcm-close aria-label="Close menu"><span class="rcm-close__text">Close</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
         <ul class="rcm-mutils" aria-label="Useful links">
@@ -379,7 +388,7 @@ def build_index():
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__contenu">
-      <p class="hero__kicker">Téranga-G Jeunes</p>
+      <p class="hero__kicker">Téranga-G Jeunes<span>Dakar · Mbour · Saly</span></p>
       <h1>Grow, learn, <em>move forward</em>.</h1>
       <p class="hero__lede">Education, health, protection and citizenship: we stand beside children and adolescents whose lives have been fractured, with one conviction — young people are a country's first force for change.</p>
       <div class="hero__actions">
@@ -391,7 +400,7 @@ def build_index():
   <aside class="hero__strip">
     <picture>
       <source media="(max-width: 860px)" srcset="../assets/img/hero-grille.webp">
-      <img src="../assets/img/hero-filmstrip.webp" alt="" width="467" height="1530" decoding="async">
+      <img src="../assets/img/hero-filmstrip.webp" alt="Four scenes from the remobilisation stay: the flags, the haircut, the building site and the dance." width="467" height="1020" decoding="async">
     </picture>
   </aside>
 </section>
