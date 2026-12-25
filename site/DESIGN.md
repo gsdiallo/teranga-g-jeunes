@@ -49,24 +49,25 @@ Règles :
 
 Deux familles, auto-hébergées, en variable (un fichier par famille) :
 
-- **Fraunces** — titres, citations, chiffres, noms de lieux. Axes `SOFT` et `WONK` activés pour
-  un rendu chaleureux. Graisses utilisées : 300 à 600.
-- **Manrope** — textes, interface, surtitres. Graisses : 400, 500, 600, 700.
+- **Sora** — titres, citations, chiffres clés, noms de lieux. Direction : Grand titre ExtraBold
+  (800), titres de sections Semibold (600), chiffres clés Bold (700).
+- **DM Sans** — textes, interface, surtitres. Direction : menu Medium (500), paragraphes Regular
+  (400), boutons Semibold (600).
 
 ### Échelle
 
 | Rôle | Taille | Détail |
 |---|---|---|
-| H1 héros | `clamp(2.6rem, 6.2vw, 5.4rem)` | Fraunces, interligne 1.04, `text-wrap: balance` |
+| H1 héros | `clamp(2.6rem, 6.2vw, 5.4rem)` | Sora, interligne 1.02, `text-wrap: balance` |
 | H1 page intérieure | idem | Largeur max 18–20 caractères |
-| H2 section | `clamp(2rem, 4.4vw, 3.6rem)` | Fraunces |
-| H3 carte | `clamp(1.45rem, 2.4vw, 2rem)` | Fraunces |
-| Chapeau | `clamp(1.05rem, 1.55vw, 1.3rem)` | Manrope, `--stone`, max 62 caractères |
-| Corps | 17 px / 1.65 | Manrope 400 |
-| Surtitre | 11 px, `letter-spacing .2em`, majuscules | Manrope 700, précédé d'un filet de 26 px |
-| Métadonnées | 12–13 px | Manrope 500, `--stone-light` |
+| H2 section | `clamp(2rem, 4.4vw, 3.6rem)` | Sora |
+| H3 carte | `clamp(1.45rem, 2.4vw, 2rem)` | Sora |
+| Chapeau | `clamp(1.05rem, 1.55vw, 1.3rem)` | DM Sans, `--stone`, max 62 caractères |
+| Corps | 17 px / 1.65 | DM Sans 400 |
+| Surtitre | 11 px, `letter-spacing .2em`, majuscules | DM Sans 700, précédé d'un filet de 26 px |
+| Métadonnées | 12–13 px | DM Sans 500, `--stone-light` |
 
-Ne pas descendre le corps sous 16 px sur mobile. Ne pas utiliser Fraunces pour des paragraphes
+Ne pas descendre le corps sous 16 px sur mobile. Ne pas utiliser Sora pour des paragraphes
 longs : réserver aux titres (lisibilité à l'écran).
 
 ---
@@ -88,7 +89,7 @@ longs : réserver aux titres (lisibilité à l'écran).
 | Bouton | `.btn`, `.btn--ghost`, `.btn--light`, `.btn--sm` | Pilule, 15×26 px, flèche animée |
 | Lien fléché | `.link-arrow` | Soulignement bas, écart qui s'ouvre au survol |
 | Carte programme | `.card` | Image 4:3, zoom 1.045 au survol, numéro en pastille |
-| Bloc article | `.post` | Image 3:2, rubrique + date, titre Fraunces |
+| Bloc article | `.post` | Image 3:2, rubrique + date, titre Sora |
 | Liste de sites | `.site-row` | Numéro, ville, description, étiquette |
 | Liste de documents | `.doc` | Titre + métadonnée empilés, statut à droite |
 | Grille d'organes | `.org` | Cellules séparées par des filets de 1 px |

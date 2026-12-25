@@ -78,8 +78,8 @@ Le fond blanc de l'image d'origine a été retiré (alpha reconstruit). Une vers
 
 ## Polices
 
-- **Fraunces** — Undercase Type, licence SIL Open Font License 1.1.
-- **Manrope** — Mikhail Sharanda, licence SIL Open Font License 1.1.
+- **Sora** — Jonathan Barnbrook et Julián Moncada, licence SIL Open Font License 1.1.
+- **DM Sans** — Colophon Foundry, licence SIL Open Font License 1.1.
 
 Fichiers `woff2` variables auto-hébergés dans `assets/fonts/`. Aucun appel à un service tiers.
 

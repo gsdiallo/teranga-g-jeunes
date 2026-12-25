@@ -29,7 +29,7 @@
   width: 100%;
   z-index: 1100;
   text-align: left;
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   color: var(--ink, #0E211C);
   isolation: isolate;
 }
@@ -46,7 +46,7 @@
   background: var(--forest, #12342C);
   background-image: linear-gradient(90deg, var(--forest, #12342C) 0%, var(--forest, #12342C) 62%, var(--forest-2, #1A4A3D) 100%);
   border-bottom: 1px solid rgba(224, 164, 75, .65);
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
 }
 .rcm-util__inner {
   width: 100%;
@@ -152,7 +152,7 @@
 }
 .rcm-brand__name {
   display: block;
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -.02em;
@@ -182,7 +182,7 @@
   align-self: stretch;
   min-width: 0;
   margin-left: clamp(18px, 2.2vw, 32px);
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
 }
 .rcm-nav__list {
   display: flex;
@@ -204,7 +204,7 @@
   align-items: center;
   padding: 28px 0;
   color: var(--ink, #0E211C);
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   font-size: clamp(16px, 1.35vw, 20px);
   font-weight: 500;
   line-height: 1.2;
@@ -237,7 +237,7 @@
   background: var(--paper, #FBF8F1);
   box-shadow: 0 18px 44px -18px rgba(14, 33, 28, .32);
   color: var(--ink, #0E211C);
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   transition: opacity .19s ease, visibility 0s linear .19s;
   text-align: left;
 }
@@ -284,7 +284,7 @@
   margin: 0 0 10px;
   padding: 0;
   color: var(--ink, #0E211C);
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   font-size: 16px;
   font-weight: 600;
   line-height: 22px;
@@ -309,7 +309,7 @@
   margin: 0;
   padding: 0;
   color: var(--stone, #4F6059);
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   font-size: 13.5px;
   font-weight: 400;
   line-height: 1.45;
@@ -328,7 +328,7 @@
   display: inline-block;
   padding: 0 0 8px;
   color: #3F4E49;
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   font-size: 14.5px;
   font-weight: 500;
   line-height: 19px;
@@ -358,7 +358,7 @@
   border-radius: 5px;
   background: var(--terracotta, #C3562F);
   color: #fff !important;
-  font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.25;
@@ -446,7 +446,7 @@
     transform: translateY(-10px);
     pointer-events: none;
     transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
-    font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+    font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
   }
   .rcm-head.rcm-menu-open .rcm-nav {
     visibility: visible;
@@ -470,7 +470,7 @@
   }
   .rcm-mtop__brand { display: inline-flex; align-items: center; gap: 10px; line-height: 0; text-decoration: none; }
   .rcm-mtop__name {
-    font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+    font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
     font-size: 16px;
     font-weight: 800;
     letter-spacing: -.02em;
@@ -488,7 +488,7 @@
     border-radius: 3px;
     background: transparent;
     color: var(--ink, #0E211C);
-    font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+    font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: .02em;
@@ -546,7 +546,7 @@
     min-height: 56px;
     padding: 14px 58px 14px 0;
     color: var(--ink, #0E211C);
-    font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+    font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
     font-size: 20px;
     font-weight: 400;
     line-height: 24px;
@@ -619,7 +619,7 @@
     border-radius: 5px;
     background: var(--terracotta, #C3562F);
     color: #fff !important;
-    font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
+    font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
     font-size: 15px;
     font-weight: 700;
     line-height: 1.25;
@@ -703,3 +703,8 @@ body.rcm-menu-open { overflow: hidden !important; touch-action: none; }
   .rcm-util__right { gap: 8px; }
   .rcm-util__lang a { min-width: 24px; padding: 4px 6px; font-size: 10px; }
 }
+
+
+/* --- Marque : Sora (le nom)', imprégné de la direction typographique --- */
+.rcm-brand__name,
+.rcm-mtop__brand { font-family: var(--display, "Sora", "DM Sans", sans-serif); }

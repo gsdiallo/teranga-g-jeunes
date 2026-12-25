@@ -119,8 +119,8 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{SITE_URL}/assets/img/{og}">
-{preload}<link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+{preload}<link rel="preload" href="assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={CSS_V}">
 <link rel="stylesheet" href="assets/css/navigation-rc.css?v={NAV_V}">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
@@ -133,7 +133,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225I"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261225K"   # à incrémenter à chaque modification de site.css
 NAV_V = "20261225g"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
@@ -2173,7 +2173,7 @@ def build_mentions():
       <h2 id="credits">9. Crédits</h2>
       <ul>
         <li><strong>Photographies d'illustration :</strong> Unsplash (licence Unsplash) et Wikimedia Commons (CC0, CC BY 2.0, CC BY-SA 4.0) — auteurs et pages sources détaillés dans le fichier <em>CREDITS.md</em> livré avec le projet.</li>
-        <li><strong>Polices :</strong> Fraunces (Undercase Type) et Manrope (Mikhail Sharanda), sous licence SIL Open Font License 1.1, auto-hébergées.</li>
+        <li><strong>Polices :</strong> Sora (Jonathan Barnbrook et Julián Moncada) et DM Sans (Colophon Foundry), sous licence SIL Open Font License 1.1, auto-hébergées.</li>
         <li><strong>Fond de carte :</strong> Natural Earth, domaine public.</li>
         <li><strong>Développement :</strong> site statique sans bibliothèque tierce, réalisé pour l'association en novembre 2026.</li>
       </ul>

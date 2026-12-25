@@ -25,23 +25,16 @@
 
 /* 00. POLICES AUTO-HÉBERGÉES (licence SIL OFL) --------------------------- */
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Sora";
+  src: url("../fonts/sora-variable.woff2") format("woff2");
+  font-weight: 100 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-italic.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-variable.woff2") format("woff2");
-  font-weight: 200 800;
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-variable.woff2") format("woff2");
+  font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
 }
@@ -65,8 +58,9 @@
   --line-dark:  rgba(243, 236, 223, .18);
 
   /* Typographie */
-  --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
-  --sans:  "Manrope", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --display: "Sora", "DM Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --serif: var(--display);
+  --sans:  "DM Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
   /* Rythme */
   --gutter: clamp(20px, 4.2vw, 56px);
@@ -92,6 +86,7 @@ body {
   font-size: 17px;
   line-height: 1.65;
   font-weight: 400;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -122,18 +117,17 @@ figure { margin: 0; }
 /* 03. TYPOGRAPHIE --------------------------------------------------------- */
 h1, h2, h3, h4 {
   font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -.022em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.02em;
   margin: 0;
-  font-variation-settings: "SOFT" 20, "WONK" 1;
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); font-weight: 800; line-height: 1.02; }
 h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); }
-h3 { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.12; }
-h4 { font-size: 1.15rem; line-height: 1.25; letter-spacing: -.01em; }
+h3 { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.16; }
+h4 { font-size: 1.15rem; line-height: 1.28; letter-spacing: -.01em; }
 
 p { margin: 0 0 1.1em; }
 p:last-child { margin-bottom: 0; }
@@ -246,8 +240,7 @@ strong { font-weight: 600; }
 .brand__mark { width: 38px; height: 38px; flex-shrink: 0; }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {
-  font-family: var(--serif); font-size: 22px; letter-spacing: -.02em;
-  font-variation-settings: "SOFT" 30, "WONK" 1;
+  font-family: var(--serif); font-size: 22px; letter-spacing: -.02em; font-weight: 600;
 }
 .brand__name span { color: var(--gold); }
 .header.is-solid .brand__name span { color: var(--terracotta); }
@@ -495,10 +488,10 @@ strong { font-weight: 600; }
 
 .manifesto { position: relative; }
 .manifesto__quote {
-  font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.15rem);
-  line-height: 1.28; letter-spacing: -.015em; margin: 0 0 28px;
+  font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2.15rem); font-weight: 500;
+  line-height: 1.32; letter-spacing: -.015em; margin: 0 0 28px;
 }
-.manifesto__quote em { color: var(--terracotta); font-style: italic; }
+.manifesto__quote em { color: var(--terracotta); font-style: normal; font-weight: 600; }
 .manifesto__sign { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
 .manifesto__sign img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
 .manifesto__sign div { font-size: 13px; line-height: 1.45; }
@@ -548,8 +541,7 @@ strong { font-weight: 600; }
 .stat { background: var(--forest); padding: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 28px); }
 .stat__num {
   font-family: var(--serif); font-size: clamp(2.4rem, 4.2vw, 3.6rem);
-  line-height: 1; letter-spacing: -.03em; color: var(--sand);
-  font-variation-settings: "SOFT" 40, "WONK" 1;
+  line-height: 1; letter-spacing: -.03em; color: var(--sand); font-weight: 700;
 }
 .stat__num sup { font-size: .38em; vertical-align: super; color: var(--gold); margin-left: 2px; }
 .stat__label { margin-top: 12px; font-size: 13px; line-height: 1.45; color: rgba(243, 236, 223, .72); max-width: 24ch; }
@@ -689,7 +681,7 @@ strong { font-weight: 600; }
 .footer__h-contact { margin-top: 26px; }
 .footer__contact { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(243,236,223,.85); }
 .footer__contact a { font-size: 14px; color: rgba(243,236,223,.85); }
-.footer__city { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(21px, 1.9vw, 28px); line-height: 1.15; color: var(--sand); }
+.footer__city { margin: 12px 0 0; font-family: var(--serif); font-weight: 600; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.15; color: var(--sand); }
 @media (max-width: 760px) {
   .footer__brand { flex-direction: column; align-items: flex-start; gap: 14px; }
   .footer__top { gap: 34px; }
@@ -1295,7 +1287,7 @@ button.face:hover { transform: translateY(-2px); }
 
 /* --- Accent italique dans les titres ------------------------------------ */
 h1 em, h2 em, .page-hero h1 em, .hero h1 em {
-  font-style: italic;
+  font-style: normal;
   color: var(--terracotta);
   font-weight: inherit;
 }
@@ -1395,10 +1387,10 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 }
 .guide .eyebrow { color: var(--gold); }
 .guide h2 {
-  margin: 10px 0 0; font-family: var(--serif); font-weight: 500;
-  font-size: clamp(27px, 2.9vw, 42px); line-height: 1.04; letter-spacing: -.02em; color: var(--sand);
+  margin: 10px 0 0; font-family: var(--serif); font-weight: 600;
+  font-size: clamp(27px, 2.9vw, 42px); line-height: 1.1; letter-spacing: -.02em; color: var(--sand);
 }
-.guide h2 em { font-style: italic; color: var(--gold); }
+.guide h2 em { font-style: normal; color: var(--gold); }
 .guide__lede {
   margin-top: 12px; max-width: 52ch; font-family: var(--sans);
   font-size: 14px; line-height: 1.62; color: rgba(243, 236, 223, .82);
@@ -1897,8 +1889,8 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .hero--plein .hero__kicker::before { content: ""; width: 30px; height: 1px; background: currentColor; opacity: .85; }
 .hero--plein .hero__kicker span { margin-left: 2px; padding-left: 12px; border-left: 1px solid rgba(243, 236, 223, .5); color: rgba(243, 236, 223, .88); font-weight: 600; letter-spacing: .14em; }
 .hero--plein h1 {
-  margin: 0 0 24px; font-family: var(--sans); font-weight: 800;
-  font-size: clamp(40px, 5.4vw, 84px); line-height: .98; letter-spacing: -.035em;
+  margin: 0 0 24px; font-family: var(--serif); font-weight: 800;
+  font-size: clamp(38px, 5vw, 78px); line-height: 1.02; letter-spacing: -.03em;
   color: #fff;
 }
 .hero--plein h1 em { font-style: normal; color: var(--gold); }

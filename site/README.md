@@ -59,7 +59,7 @@ site-teranga-g/
 └── assets/
     ├── css/site.css          # feuille unique, ~37 Ko, commentée par sections
     ├── js/site.js            # ~7 Ko, vanilla, sans dépendance
-    ├── fonts/                # Fraunces + Manrope (woff2 variables, auto-hébergées)
+    ├── fonts/                # Sora + DM Sans (woff2 variables, auto-hébergées)
     ├── img/                  # 13 visuels WebP + logo (3 variantes) + favicon PNG
     └── docs/statuts-tgj-senegal.pdf
 ```
@@ -71,7 +71,7 @@ site-teranga-g/
 | Sujet | Choix | Pourquoi |
 |---|---|---|
 | Stack | HTML/CSS/JS natifs, zéro dépendance | Aucune dette, aucune mise à jour de paquets, hébergement statique possible partout |
-| Polices | Fraunces (titres) + Manrope (texte), **auto-hébergées** | Pas d'appel à Google Fonts : RGPD, latence, fonctionnement hors ligne |
+| Polices | Sora (titres) + DM Sans (texte), **auto-hébergées** | Pas d'appel à Google Fonts : RGPD, latence, fonctionnement hors ligne |
 | Images | WebP, dimensions explicites, `loading="lazy"` sauf le héros | Poids maîtrisé (héros ≈ 230 Ko), pas de CLS |
 | Carte | SVG généré depuis Natural Earth (domaine public) | Pas de librairie carto, pas de clé API, poids ≈ 4 Ko |
 | Icônes | SVG inline | Pas de police d'icônes, pas de requête supplémentaire |

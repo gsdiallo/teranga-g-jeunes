@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225I"
+CSS_V = "20261225K"
 NAV_V = "20261225g"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
@@ -88,8 +88,8 @@ def head(title, desc, slug):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{SITE_URL}/assets/img/hero-og-partage.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css?v={CSS_V}">
 <link rel="stylesheet" href="../assets/css/navigation-rc.css?v={NAV_V}">
 <link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="256x256">
