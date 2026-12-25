@@ -94,8 +94,8 @@ def head(title, desc, slug):
 <link rel="preload" href="../assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css?v={CSS_V}">
 <link rel="stylesheet" href="../assets/css/navigation-rc.css?v={NAV_V}">
-<link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="256x256">
-<link rel="apple-touch-icon" href="../assets/img/favicon.png">
+<link rel="icon" href="../assets/img/favicon.png?v=20261226a" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png" sizes="180x180">
 <script src="../assets/js/site.js?v={CSS_V}" defer></script>
 <script src="../assets/js/navigation-rc.js?v={NAV_V}" defer></script>
 <script src="../assets/js/accessibilite.js?v={A11Y_V}" defer></script>

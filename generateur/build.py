@@ -125,8 +125,8 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <link rel="preload" href="assets/fonts/dm-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={CSS_V}">
 <link rel="stylesheet" href="assets/css/navigation-rc.css?v={NAV_V}">
-<link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
-<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="icon" href="assets/img/favicon.png?v=20261226a" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
   <script src="assets/js/navigation-rc.js?v={NAV_V}" defer></script>
   <script src="assets/js/assistante.js?v=20261225a" defer></script>
@@ -486,7 +486,7 @@ def program_cards():
         ("04", "Santé communautaire", "Dépister tôt, accompagner mieux : santé mentale et neurodéveloppement.", "marche.webp", "Projet TÀMBALI", "programmes.html#sante"),
         ("05", "Citoyenneté & engagement", "Des clubs de jeunes qui prennent la parole.", "mains.webp", "Clubs Téranga", "programmes.html#citoyennete"),
         ("06", "Altérité & interculturalité", "La rencontre avec l'autre comme pédagogie.", "culture.webp", "France – Sénégal", "programmes.html#alterite"),
-        ("07", "Résilience économique", "Former, financer, insérer : une économie locale qui retient ses jeunes.", "peche-horizon.webp", "Sénégal 2050", "programmes.html#resilience"),
+        ("07", "Résilience économique", "Former, financer, insérer : une économie locale qui retient ses jeunes.", "resilience-metiers.webp", "Sénégal 2050", "programmes.html#resilience"),
     ]
     out = ""
     for num, title, text, img, meta, href in cards:
