@@ -60,6 +60,8 @@ NAV = [
              "Deux lieux de vie, quatorze jeunes, six mois renouvelables."),
         ]),
         ("Les sept axes", [
+            ("Séjours de remobilisation", "sejours-de-remobilisation.html",
+             "Deux lieux de vie, quatorze jeunes, six mois renouvelables."),
             ("Éducation, formation & sport", "programmes.html#education",
              "Scolarité, orientation, académie Xamtu-Xamlé, Baby Basket."),
             ("Prévention & bienveillance", "programmes.html#prevention",
@@ -132,7 +134,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 
 
 CSS_V = "20261225I"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225e"   # à incrémenter à chaque modification de navigation-rc.css / .js
+NAV_V = "20261225g"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",

@@ -15,7 +15,7 @@ EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
 CSS_V = "20261225I"
-NAV_V = "20261225e"
+NAV_V = "20261225g"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -47,6 +47,7 @@ NAV_EN = [
             ("Remobilisation stays", "programmes.html#sejours", "Two homes, fourteen young people, six renewable months."),
         ]),
         ("THE SEVEN AREAS", [
+            ("Remobilisation stays", "programmes.html#sejours", "Two homes, fourteen young people, six renewable months."),
             ("Education, training and sport", "programmes.html#education", "Schooling, guidance, the Xamtu-Xamlé academy."),
             ("Prevention and safeguarding", "programmes.html#prevention", "Spot early, support, open another path."),
             ("Community health", "programmes.html#health", "Close care, screening, families."),
