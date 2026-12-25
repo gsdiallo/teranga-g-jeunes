@@ -15,6 +15,8 @@
   --rcm-shell: var(--max, 1360px);
   --rcm-gutter: var(--gutter, clamp(20px, 4.2vw, 56px));
   --rcm-ochre: var(--gold, #E0A44B);
+  --rcm-copper: #B87333;
+  --rcm-copper-d: #8E5626;
   --rcm-ochre-dark: var(--terracotta-d, #8F3A1A);
   --rcm-ink: var(--ink, #0E211C);
   --rcm-util-h: 34px;
@@ -265,7 +267,7 @@
   border-left: solid 4px transparent;
   transition: border-color .18s ease;
 }
-.rcm-col:hover, .rcm-col:focus-within { border-left-color: var(--rcm-ochre); }
+.rcm-col:hover, .rcm-col:focus-within { border-left-color: var(--rcm-copper); }
 .rcm-col__head {
   display: inline-flex;
   align-items: center;
@@ -281,7 +283,8 @@
   text-decoration: none;
   transition: color .18s ease;
 }
-.rcm-col__head:hover, .rcm-col__head:focus-visible { color: var(--rcm-ochre-dark); text-decoration: none; }
+.rcm-col__head:hover, .rcm-col__head:focus-visible { color: var(--rcm-copper-d); text-decoration: none; }
+.rcm-col__head:hover .rcm-col__ico, .rcm-col__head:focus-visible .rcm-col__ico { color: var(--rcm-copper); }
 .rcm-col__ico {
   display: inline-flex;
   align-items: center;
@@ -292,6 +295,7 @@
   color: var(--rcm-ochre);
 }
 .rcm-col__ico svg { display: block; width: 100%; height: 100%; }
+.rcm-col__ico { transition: color .16s ease; }
 .rcm-col__desc {
   margin: 0;
   padding: 0;
@@ -312,8 +316,9 @@
 }
 .rcm-col__links li { margin: 0; padding: 0; }
 .rcm-col__links a {
+  position: relative;
   display: inline-block;
-  padding: 0 0 8px;
+  padding: 0 0 8px 14px;
   color: #3F4E49;
   font-family: var(--sans, "Manrope", "Segoe UI", Arial, sans-serif);
   font-size: 14.5px;
@@ -323,8 +328,20 @@
   transition: color .16s ease;
 }
 .rcm-col__links li:last-child a { padding-bottom: 0; }
-.rcm-col__links a:hover, .rcm-col__links a:focus-visible { color: var(--forest, #12342C); font-weight: 600; text-decoration: none; }
-.rcm-col a[aria-current="page"] { color: var(--rcm-ochre-dark); }
+.rcm-col__links a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background .16s ease;
+}
+.rcm-col__links a:hover, .rcm-col__links a:focus-visible { color: var(--rcm-copper-d); font-weight: 600; text-decoration: none; }
+.rcm-col__links a:hover::before, .rcm-col__links a:focus-visible::before { background: var(--rcm-copper); }
+.rcm-col a[aria-current="page"] { color: var(--rcm-copper-d); }
 .rcm-col__links a[aria-current="page"] { font-weight: 600; }
 
 /* -------------------------------------------------------------- actions droite */
@@ -585,7 +602,7 @@
   .rcm-col:first-child { padding-top: 2px; }
   .rcm-col__head { margin-bottom: 6px; font-size: 15px; line-height: 20px; }
   .rcm-col__desc { font-size: 13.5px; line-height: 1.45; padding-right: 10px; }
-  .rcm-col__links a { display: inline-block; padding: 6px 0; font-size: 14px; line-height: 19px; }
+  .rcm-col__links a { display: inline-block; padding: 6px 0 6px 14px; font-size: 14px; line-height: 19px; }
   .rcm-col__links li:last-child a { padding-bottom: 8px; }
 
   .rcm-mfoot {

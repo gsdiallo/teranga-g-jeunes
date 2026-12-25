@@ -132,7 +132,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 
 
 CSS_V = "20261225F"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225c"   # à incrémenter à chaque modification de navigation-rc.css / .js
+NAV_V = "20261225d"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
