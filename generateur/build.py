@@ -219,7 +219,7 @@ def header(active="", slug="index.html"):
   <div class="rcm-util" aria-label="Coordonnées">
     <div class="rcm-util__inner">
       <ul class="rcm-util__contact" aria-label="Nous joindre">
-        <li class="rcm-util__mail"><a href="mailto:gorgui.diallo@teranga-g-jeunes.org"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>gorgui.diallo@teranga-g-jeunes.org</span></a></li>
+        <li class="rcm-util__mail"><a href="mailto:o.ndiaye@teranga-g-jeunes.org"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>o.ndiaye@teranga-g-jeunes.org</span></a></li>
         <li class="rcm-util__tel"><a href="tel:+221338017175"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 0 1 4.2 5.5c0-1.1.9-2 2-2z"/></svg><span>+221 33 801 7175</span></a></li>
       </ul>
       <div class="rcm-util__right">
