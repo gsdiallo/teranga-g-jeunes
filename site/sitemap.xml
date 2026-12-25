@@ -33,4 +33,6 @@
   <url><loc>https://teranga-g-jeunes.org/journal-calendrier-des-instances.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://teranga-g-jeunes.org/journal-cometes-de-sisyphe.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://teranga-g-jeunes.org/partenariat-savoie.html</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/accessibilite.html</loc><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/accessibilite.html"/><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/accessibility.html"/><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://teranga-g-jeunes.org/en/accessibility.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://teranga-g-jeunes.org/en/accessibility.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://teranga-g-jeunes.org/accessibilite.html"/><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

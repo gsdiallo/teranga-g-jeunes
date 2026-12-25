@@ -14,8 +14,9 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225K"
-NAV_V = "20261225i"
+CSS_V = "20261225L"
+NAV_V = "20261225j"
+A11Y_V = "20261225a"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -28,6 +29,7 @@ PAIRES = {
     "impact.html": "impact.html",
     "get-involved.html": "agir.html",
     "contact.html": "contact.html",
+    "accessibility.html": "accessibilite.html",
 }
 
 NAV_EN = [
@@ -96,6 +98,7 @@ def head(title, desc, slug):
 <link rel="apple-touch-icon" href="../assets/img/favicon.png">
 <script src="../assets/js/site.js?v={CSS_V}" defer></script>
 <script src="../assets/js/navigation-rc.js?v={NAV_V}" defer></script>
+<script src="../assets/js/accessibilite.js?v={A11Y_V}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Skip to content</a>"""
@@ -211,6 +214,10 @@ def header(active, slug):
           {SOCIAL_ICONS_EN}
         </div>
         <div class="rcm-util__lang" role="group" aria-label="Site language"><a href="{fr}">FR</a><a href="{slug}" aria-current="true">EN</a></div>
+        <div class="rcm-util__a11y">
+          <button class="rcm-util__btn" type="button" data-a11y-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Reading comfort</span></button>
+          <a class="rcm-util__link" href="accessibility.html">Accessibility</a>
+        </div>
       </div>
     </div>
   </div>
@@ -229,6 +236,8 @@ def header(active, slug):
           <li><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a></li>
           <li><a href="tel:+221338017175">+221 33 801 7175</a></li>
           <li><a href="contact.html">Contact us <span class="rcm-mutils__arrow" aria-hidden="true">→</span></a></li>
+          <li><button class="rcm-mutils__btn" type="button" data-a11y-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg>Reading comfort</button></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
         </ul>
         <ul class="rcm-nav__list">
           {items}
@@ -301,7 +310,7 @@ def footer():
     </div>
     <div class="footer__bottom">
       <p>© 2026 Association Téranga-G Jeunes Sénégal — Dakar. All rights reserved.</p>
-      <p><a href="{SITE_URL}/mentions-legales.html">Legal notice (FR)</a> · <a href="{SITE_URL}/confidentialite.html">Privacy (FR)</a> · <a href="{SITE_URL}/">Version française</a></p>
+      <p><a href="{SITE_URL}/mentions-legales.html">Legal notice (FR)</a> · <a href="{SITE_URL}/confidentialite.html">Privacy (FR)</a> · <a href="{SITE_URL}/">Version française</a> · <a href="accessibility.html">Accessibility</a></p>
     </div>
   </div>
 </footer>"""
@@ -787,6 +796,31 @@ def build_get_involved():
     page("Get involved", "Donate, volunteer, become a partner or a corporate supporter of Téranga-G Jeunes Sénégal.", "get-involved.html", body, "get-involved")
 
 
+def build_accessibility():
+    body = f"""
+<section class="page-hero">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span style="opacity:1;color:rgba(243,236,223,.8)">Accessibility</span></nav>
+    <p class="eyebrow eyebrow--light">Information &amp; trust</p>
+    <h1>Readable, usable, <em>for everyone</em>.</h1>
+    <p class="lede lede--light">What the site offers so you can read and browse comfortably — and what remains to be done before a formal audit.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container container--narrow">
+    <p class="eyebrow">01 — Accessibility</p>
+    <p class="lede">This site is designed to be read and used comfortably. It offers keyboard navigation, explicit labels, a skip link to the content, alternative texts and careful contrasts. Animations are discreet and respect the system's reduced-motion preference.</p>
+    <p style="margin-top:18px">You can adapt the display at any time with the reading preferences: larger text, stronger contrast, reduced animations. Your choices are saved on this device, with no account.</p>
+    <p class="access__actions"><button class="btn btn--dark" type="button" data-a11y-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg>Open reading preferences</button></p>
+    <h2>Our limits, straight away.</h2>
+    <p style="margin-top:14px">This site has not yet undergone a formal WCAG 2.2 AA audit or a test session with people with disabilities. This is an essential step before its final launch. An accessible remediation plan must be published, with a date and a contact person.</p>
+    <p class="access__encart"><strong>To do before publication:</strong> RGAA / WCAG accessibility audit, screen-reader tests, checking contrast across every colour combination and publishing an accessibility statement.</p>
+    <p style="margin-top:26px">An obstacle? Write to <a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a>, stating the page and device used.</p>
+  </div>
+</section>"""
+    return page("Accessibility", "Keyboard navigation, alternative texts, reading preferences: the site's accessibility dimension and its acknowledged limits.", "accessibility.html", body)
+
+
 def build_contact():
     body = f"""
 <section class="page-hero">
@@ -831,6 +865,7 @@ def main():
     build_impact()
     build_get_involved()
     build_contact()
+    build_accessibility()
     print("  version anglaise : 6 pages dans site/en/")
 
 

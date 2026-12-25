@@ -50,6 +50,8 @@ NAV = [
              "Le financier du projet Les Comètes de Sisyphe."),
             ("Questions fréquentes", "faq.html",
              "Dix questions, dix réponses courtes."),
+            ("Accessibilité", "accessibilite.html",
+             "Confort de lecture, contrastes, animations réduites."),
             ("Documents & transparence", "impact.html#documents",
              "Statuts, rapport d'activité, comptes : tout est en ligne."),
         ]),
@@ -128,18 +130,21 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
   <script src="assets/js/navigation-rc.js?v={NAV_V}" defer></script>
   <script src="assets/js/assistante.js?v=20261225a" defer></script>
+  <script src="assets/js/accessibilite.js?v={A11Y_V}" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225K"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225i"   # à incrémenter à chaque modification de navigation-rc.css / .js
+CSS_V = "20261225L"   # à incrémenter à chaque modification de site.css
+NAV_V = "20261225j"
+A11Y_V = "20261225a"   # accessibilite.js   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
           "programmes.html": "en/programmes.html", "impact.html": "en/impact.html",
-          "agir.html": "en/get-involved.html", "contact.html": "en/contact.html"}
+          "agir.html": "en/get-involved.html", "contact.html": "en/contact.html",
+          "accessibilite.html": "en/accessibility.html"}
 
 
 NAV_COLS_DESC = {
@@ -223,6 +228,10 @@ def header(active="", slug="index.html"):
           {SOCIAL_ICONS_FR}
         </div>
         <div class="rcm-util__lang" role="group" aria-label="Langue du site"><a href="{slug}" aria-current="true">FR</a><a href="{en}">EN</a></div>
+        <div class="rcm-util__a11y">
+          <button class="rcm-util__btn" type="button" data-a11y-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Confort de lecture</span></button>
+          <a class="rcm-util__link" href="accessibilite.html">Accessibilité</a>
+        </div>
       </div>
     </div>
   </div>
@@ -241,6 +250,8 @@ def header(active="", slug="index.html"):
           <li><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a></li>
           <li><a href="tel:+221338017175">+221 33 801 7175</a></li>
           <li><a href="contact.html">Nous contacter <span class="rcm-mutils__arrow" aria-hidden="true">→</span></a></li>
+          <li><button class="rcm-mutils__btn" type="button" data-a11y-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg>Confort de lecture</button></li>
+          <li><a href="accessibilite.html">Accessibilité</a></li>
         </ul>
         <ul class="rcm-nav__list">
           {items}
@@ -319,7 +330,7 @@ def footer():
     </div>
     <div class="footer__bottom">
       <p>© <span data-year>2026</span> Association Téranga-G Jeunes Sénégal — Dakar. Tous droits réservés.</p>
-      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="mentions-legales.html#credits">Crédits</a> · <a href="impact.html#documents">Statuts</a></p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a> · <a href="mentions-legales.html#credits">Crédits</a> · <a href="impact.html#documents">Statuts</a> · <a href="accessibilite.html">Accessibilité</a></p>
     </div>
   </div>
 
@@ -2089,6 +2100,30 @@ def build_404():
 # --------------------------------------------------------------------------
 # MENTIONS LÉGALES
 # --------------------------------------------------------------------------
+def build_accessibilite():
+    body = page_hero(
+        "Informations & confiance",
+        "Lisible, utilisable, <em>pour toutes et tous</em>.",
+        "Ce que le site met à votre disposition pour lire et naviguer confortablement — et ce qu'il reste à faire avant un audit formel.",
+        "",
+        [("Accueil", "index.html"), ("Accessibilité", None)],
+    )
+    body += """
+<section class="section">
+  <div class="container container--narrow">
+    <p class="eyebrow">01 — Accessibilité</p>
+    <p class="lede">Ce site a été conçu pour être lu et utilisé confortablement. Il propose une navigation au clavier, des libellés explicites, un lien d'évitement vers le contenu, des textes alternatifs et des contrastes soignés. Les animations sont discrètes et respectent la préférence système de réduction du mouvement.</p>
+    <p style="margin-top:18px">Vous pouvez adapter l'affichage à tout moment avec les préférences de lecture : texte agrandi, contraste renforcé, animations réduites. Vos choix sont mémorisés sur cet appareil, sans compte.</p>
+    <p class="access__actions"><button class="btn btn--dark" type="button" data-a11y-open><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ouvrir les préférences de lecture</button></p>
+    <h2>Nos limites, tout de suite.</h2>
+    <p style="margin-top:14px">Ce site n'a pas encore fait l'objet d'un audit formel WCAG 2.2 niveau AA ni d'une recette avec des personnes en situation de handicap. C'est une étape indispensable avant sa mise en ligne définitive. Un plan de correction accessible doit être publié, avec une date et une personne de contact.</p>
+    <p class="access__encart"><strong>À faire avant publication :</strong> audit d'accessibilité RGAA / WCAG, tests au lecteur d'écran, vérification du contraste de toutes les combinaisons de couleurs et publication d'une déclaration d'accessibilité.</p>
+    <p style="margin-top:26px">Un obstacle rencontré ? Écrivez-nous à <a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a> en précisant la page et l'appareil utilisé.</p>
+  </div>
+</section>"""
+    return page("Accessibilité", "Navigation au clavier, textes alternatifs, préférences de lecture : la dimension d'accessibilité du site et les limites assumées.", "accessibilite.html", body)
+
+
 def build_mentions():
     body = page_hero(
         "Informations légales",
@@ -3412,6 +3447,7 @@ def main():
         build_merci(),
         build_protection(),
         build_faq(),
+        build_accessibilite(),
     ] + build_articles() + build_metiers()
     (SITE / "version.txt").write_text(
         f"version={VERSION_SITE}\npages={len(pages)}\n", encoding="utf-8")
