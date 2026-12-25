@@ -134,7 +134,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 
 
 CSS_V = "20261225K"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225h"   # à incrémenter à chaque modification de navigation-rc.css / .js
+NAV_V = "20261225i"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -187,8 +187,7 @@ def header(active="", slug="index.html"):
             colonnes += (
                 f'<div class="rcm-col{extra}">'
                 f'<a class="rcm-col__head" href="{NAV_COLS_HREF.get(titre, href)}"><span class="rcm-col__ico" aria-hidden="true">{COL_ICONS.get(titre, "")}</span>{titre}</a>'
-                f'<p class="rcm-col__desc">{NAV_COLS_DESC.get(titre, "")}</p>'
-                f'<ul class="rcm-col__links">{liste}</ul>'
+                                f'<ul class="rcm-col__links">{liste}</ul>'
                 '</div>'
             )
         items += f"""

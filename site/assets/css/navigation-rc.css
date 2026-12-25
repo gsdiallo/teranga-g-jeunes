@@ -320,14 +320,15 @@
 }
 .rcm-col__ico svg { display: block; width: 100%; height: 100%; }
 .rcm-col__ico { transition: color .16s ease; }
-.rcm-col__desc {
-  margin: 0;
-  padding: 0;
-  color: var(--stone, #4F6059);
-  font-family: var(--sans, "DM Sans", "Segoe UI", Arial, sans-serif);
-  font-size: 13.5px;
-  font-weight: 400;
-  line-height: 1.45;
+.rcm-col__desc { display: none; }
+.rcm-col__head::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 56px;
+  height: 3px;
+  margin-left: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold, #E0A44B), var(--rcm-copper, #B87333));
 }
 .rcm-col__links {
   display: flex;
@@ -405,8 +406,8 @@
    Mobile & tablette — volet plein écran, feuilles blanches, accordéons
    ========================================================================== */
 @media (max-width: 991.98px) {
-  .rcm-head {  .rcm-nav__item--has-panel > .rcm-nav__link::after { display: none; }
- --rcm-util-h: 32px; }
+  .rcm-head { --rcm-util-h: 32px; }
+  .rcm-nav__item--has-panel > .rcm-nav__link::after { display: none; }
   .rcm-util { height: 32px; }
   .rcm-util__inner { padding-inline: 16px; gap: 8px; }
   .rcm-util__contact { gap: 12px; }
@@ -613,6 +614,7 @@
   .rcm-col { min-height: 0; padding: 0 0 14px 18px; border-left-width: 2px; }
   .rcm-col:first-child { padding-top: 2px; }
   .rcm-col__head { margin-bottom: 6px; font-size: 15px; line-height: 20px; }
+  .rcm-col__head::after { width: 40px; height: 2.5px; margin-left: 10px; }
   .rcm-col__desc { font-size: 13.5px; line-height: 1.45; padding-right: 10px; }
   .rcm-col__links a { display: inline-block; padding: 6px 0; font-size: 14px; line-height: 19px; }
   .rcm-col__links li:last-child a { padding-bottom: 8px; }
