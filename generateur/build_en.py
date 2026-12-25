@@ -14,7 +14,8 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225A"
+CSS_V = "20261225B"
+NAV_V = "20261225a"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -89,9 +90,11 @@ def head(title, desc, slug):
 <link rel="preload" href="../assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css?v={CSS_V}">
+<link rel="stylesheet" href="../assets/css/navigation-rc.css?v={NAV_V}">
 <link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="../assets/img/favicon.png">
 <script src="../assets/js/site.js?v={CSS_V}" defer></script>
+<script src="../assets/js/navigation-rc.js?v={NAV_V}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Skip to content</a>"""
@@ -127,73 +130,110 @@ def topbar(slug):
 </div>"""
 
 
+NAV_EN_TITRES = {
+    "THE ASSOCIATION": "The association",
+    "PROTECTION": "Protection",
+    "THE DISPOSITIVE": "The dispositif",
+    "THE SEVEN AREAS": "The seven areas",
+}
+NAV_EN_DESC = {
+    "THE ASSOCIATION": "Two associations, one project, since June 2025.",
+    "PROTECTION": "A written policy, a focal point, a reporting channel.",
+    "THE DISPOSITIVE": "Two homes, fourteen young people, six renewable months.",
+    "THE SEVEN AREAS": "From education to economic resilience, our seven programmes.",
+}
+NAV_EN_HREF = {
+    "THE ASSOCIATION": "about.html",
+    "PROTECTION": "about.html#protection",
+    "THE DISPOSITIVE": "programmes.html#sejours",
+    "THE SEVEN AREAS": "programmes.html",
+}
+SOCIAL_ICONS_EN = (
+    '<a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.14v2.31H7.5V14h2.76v8h3.24z"/></svg></a>'
+    '<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>'
+    '<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>'
+    '<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.6 7.5a2.6 2.6 0 00-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.8.5A2.6 2.6 0 002.4 7.5 27 27 0 002 12a27 27 0 00.4 4.5 2.6 2.6 0 001.8 1.8c1.7.5 7.8.5 7.8.5s6.1 0 7.8-.5a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.5zM10 15V9l5.2 3z"/></svg></a>'
+)
+
+
 def header(active, slug):
+    if not active and slug == "contact.html":
+        active = "contact"
     items = ""
     for key, label, href, groupes, pied in NAV_EN:
+        cur_li = " is-current" if active == key else ""
         cur = ' aria-current="page"' if active == key else ""
         if groupes:
-            blocs = ""
+            colonnes = ""
             for titre, liens in groupes:
-                cartes = "".join(
-                    f'<li><a class="mega__item" href="{u}">'
-                    f'<span class="mega__name">{tt}</span>'
-                    f'<span class="mega__desc">{dd}</span></a></li>'
-                    for tt, u, dd in liens
+                liste = "".join(f'<li><a href="{u}">{tt}</a></li>' for tt, u, _d in liens)
+                colonnes += (
+                    '<div class="rcm-col">'
+                    f'<a class="rcm-col__head" href="{NAV_EN_HREF.get(titre, href)}">{NAV_EN_TITRES.get(titre, titre)}</a>'
+                    f'<p class="rcm-col__desc">{NAV_EN_DESC.get(titre, "")}</p>'
+                    f'<ul class="rcm-col__links">{liste}</ul>'
+                    '</div>'
                 )
-                blocs += f'<p class="mega__caption">{titre}</p><ul class="mega__grid">{cartes}</ul>'
             items += f"""
-      <div class="nav__item nav__item--has-mega">
-        <a class="nav__link" href="{href}"{cur}>{label}
-          <svg class="nav__chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round"/></svg>
-        </a>
-        <div class="mega">
-          <div class="mega__panel">
-            {blocs}
-            <a class="mega__more" href="{pied[1]}">{pied[0]} {ARROW}</a>
+        <li class="rcm-nav__item rcm-nav__item--has-panel{cur_li}" data-rcm-item>
+          <a class="rcm-nav__link" href="{href}"{cur}>{label}</a>
+          <button class="rcm-nav__expander" type="button" aria-expanded="false" aria-controls="rcm-panel-{key}" aria-label="Submenu: {label}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="rcm-panel" id="rcm-panel-{key}" aria-hidden="true" inert>
+            <div class="rcm-panel__inner">
+              <div class="rcm-cols">{colonnes}</div>
+            </div>
           </div>
-          <a class="mega__figure" href="{href}">
-            <img src="../assets/img/groupe.webp" alt="" width="700" height="900" loading="lazy">
-            <span class="mega__overlay">
-              <span class="mega__eyebrow">TÉRANGA-G</span>
-              <span class="mega__title">Seven areas, one objective: no young person left without a path.</span>
-            </span>
-          </a>
-        </div>
-      </div>"""
+        </li>"""
         else:
-            items += f'\n      <div class="nav__item"><a class="nav__link" href="{href}"{cur}>{label}</a></div>'
-
-    return f"""{topbar(slug)}
-
-<header class="header">
-  <div class="container header__inner">
-    <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home">
-      <img class="brand__logo" src="../assets/img/logo-3d.webp?v=20261221" alt="" aria-hidden="true" width="640" height="524">
-    </a>
-    <nav class="nav" aria-label="Main navigation">{items}
-    </nav>
-    <div class="header__actions">
-      <a class="btn" href="get-involved.html#donate">Donate {ARROW}</a>
-      <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+            items += f'<li class="rcm-nav__item{cur_li}"><a class="rcm-nav__link" href="{href}"{cur}>{label}</a></li>'
+    fr = "../" + PAIRES.get(slug, "index.html")
+    brandcur = ' aria-current="page"' if slug == "index.html" else ""
+    return f"""
+<header class="rcm-head" data-header>
+  <div class="rcm-util" aria-label="Contact details">
+    <div class="rcm-util__inner">
+      <ul class="rcm-util__contact" aria-label="Reach us">
+        <li class="rcm-util__mail"><a href="mailto:o.ndiaye@teranga-g-jeunes.org"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>o.ndiaye@teranga-g-jeunes.org</span></a></li>
+        <li class="rcm-util__tel"><a href="tel:+221338017175"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 0 1 4.2 5.5c0-1.1.9-2 2-2z"/></svg><span>+221 33 801 7175</span></a></li>
+      </ul>
+      <div class="rcm-util__right">
+        <div class="rcm-util__social">
+          <span class="rcm-util__follow">Follow us</span>
+          {SOCIAL_ICONS_EN}
+        </div>
+        <div class="rcm-util__lang" role="group" aria-label="Site language"><a href="{fr}">FR</a><a href="{slug}" aria-current="true">EN</a></div>
+      </div>
     </div>
   </div>
-</header>
-
-<div class="drawer" aria-hidden="true">
-  <div class="drawer__top">
-    <a class="brand" href="index.html"><img class="brand__logo" src="../assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
-    <button class="drawer__close" aria-label="Close menu">&times;</button>
+  <div class="rcm-bar">
+    <div class="rcm-bar__inner">
+      <a class="rcm-brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home"{brandcur}>
+        <img src="../assets/img/logo-3d.webp?v=20261221" alt="" aria-hidden="true" width="640" height="524" decoding="async" fetchpriority="high">
+      </a>
+      <nav class="rcm-nav" id="rcm-nav" aria-label="Main navigation">
+        <div class="rcm-mtop">
+          <a class="rcm-mtop__brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, home"><img src="../assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+          <button class="rcm-close" type="button" data-rcm-close aria-label="Close menu"><span class="rcm-close__text">Close</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <ul class="rcm-mutils" aria-label="Useful links">
+          <li><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a></li>
+          <li><a href="tel:+221338017175">+221 33 801 7175</a></li>
+          <li><a href="contact.html">Contact us <span class="rcm-mutils__arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+        <ul class="rcm-nav__list">
+          {items}
+        </ul>
+        <div class="rcm-mfoot">
+          <a class="rcm-mcta" href="get-involved.html#donate">Donate <span class="rcm-mcta__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </nav>
+      <div class="rcm-actions">
+        <a class="rcm-cta" href="get-involved.html#donate">Donate</a>
+        <button class="rcm-burger" type="button" data-rcm-burger aria-controls="rcm-nav" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
   </div>
-  <nav class="drawer__nav" aria-label="Mobile navigation">
-    <a href="about.html">About <span>01</span></a>
-    <a href="programmes.html">Programmes <span>02</span></a>
-    <a href="impact.html">Impact <span>03</span></a>
-    <a href="get-involved.html">Get involved <span>04</span></a>
-    <a href="contact.html">Contact <span>05</span></a>
-  </nav>
-  <a class="btn drawer__cta" href="get-involved.html#donate">Donate {ARROW}</a>
-  <div class="drawer__foot"><a href="index.html">Français</a></div>
-</div>"""
+</header>"""
 
 
 def footer():

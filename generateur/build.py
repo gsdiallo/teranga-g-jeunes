@@ -120,16 +120,19 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 {preload}<link rel="preload" href="assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={CSS_V}">
+<link rel="stylesheet" href="assets/css/navigation-rc.css?v={NAV_V}">
 <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <script src="assets/js/site.js?v={CSS_V}" defer></script>
+  <script src="assets/js/navigation-rc.js?v={NAV_V}" defer></script>
   <script src="assets/js/assistante.js?v=20261225a" defer></script>
 {jsonld}</head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225A"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261225B"   # à incrémenter à chaque modification de site.css
+NAV_V = "20261225a"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -137,113 +140,110 @@ EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
           "agir.html": "en/get-involved.html", "contact.html": "en/contact.html"}
 
 
+NAV_COLS_DESC = {
+    "L'association": "Deux associations, un même projet, depuis juin 2025.",
+    "Équipe et protection": "Vingt-huit professionnels, du veilleur de nuit à la coordinatrice.",
+    "S'informer": "France – Sénégal, le partenariat savoyard, la FAQ et les documents.",
+    "Le dispositif": "Deux lieux de vie, quatorze jeunes, six mois renouvelables.",
+    "Les sept axes": "De l'éducation à la résilience économique, nos sept programmes.",
+}
+NAV_COLS_HREF = {
+    "L'association": "a-propos.html",
+    "Équipe et protection": "equipe.html",
+    "S'informer": "faq.html",
+    "Le dispositif": "sejours-de-remobilisation.html",
+    "Les sept axes": "programmes.html",
+}
+SOCIAL_ICONS_FR = (
+    '<a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.14v2.31H7.5V14h2.76v8h3.24z"/></svg></a>'
+    '<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>'
+    '<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>'
+    '<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21.6 7.5a2.6 2.6 0 00-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.8.5A2.6 2.6 0 002.4 7.5 27 27 0 002 12a27 27 0 00.4 4.5 2.6 2.6 0 001.8 1.8c1.7.5 7.8.5 7.8.5s6.1 0 7.8-.5a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.5zM10 15V9l5.2 3z"/></svg></a>'
+)
+
+
 def header(active="", slug="index.html"):
+    if not active and slug == "contact.html":
+        active = "contact"
     items = ""
-    for key, label, href, groupes, lien_pied in NAV:
+    for key, label, href, groupes, pied in NAV:
+        cur_li = " is-current" if active == key else ""
         cur = ' aria-current="page"' if active == key else ""
-        blocs = ""
-        for titre_groupe, liens in groupes:
-            cartes = "".join(
-                f'<li><a class="mega__item" href="{u}">'
-                f'<span class="mega__name">{tt}</span>'
-                f'<span class="mega__desc">{dd}</span></a></li>'
-                for tt, u, dd in liens
+        colonnes = ""
+        for titre, liens in groupes:
+            liste = "".join(f'<li><a href="{u}">{tt}</a></li>' for tt, u, _d in liens)
+            colonnes += (
+                '<div class="rcm-col">'
+                f'<a class="rcm-col__head" href="{NAV_COLS_HREF.get(titre, href)}">{titre}</a>'
+                f'<p class="rcm-col__desc">{NAV_COLS_DESC.get(titre, "")}</p>'
+                f'<ul class="rcm-col__links">{liste}</ul>'
+                '</div>'
             )
-            blocs += f'<p class="mega__caption">{titre_groupe}</p><ul class="mega__grid">{cartes}</ul>'
-        aside_img = "assets/img/peche.webp" if key == "association" else "assets/img/classe.webp"
-        aside_eye = "Le cabinet" if key == "association" else "Nos programmes"
-        aside_txt = ("Deux associations, un même projet éducatif et thérapeutique."
-                     if key == "association" else "Sept axes, un seul objectif : " 
-                     "qu'aucun jeune ne reste sans recours.")
         items += f"""
-      <li class="nav__item nav__item--has-mega">
-        <a class="nav__link" href="{href}" aria-expanded="false"{cur}>{label}
-          <svg class="nav__caret" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        </a>
-        <div class="mega" role="group" aria-label="{label}">
-          <div class="mega__panel">
-            {blocs}
-            <a class="mega__more" href="{href}">{lien_pied} {ARROW}</a>
+        <li class="rcm-nav__item rcm-nav__item--has-panel{cur_li}" data-rcm-item>
+          <a class="rcm-nav__link" href="{href}"{cur}>{label}</a>
+          <button class="rcm-nav__expander" type="button" aria-expanded="false" aria-controls="rcm-panel-{key}" aria-label="Sous-menu : {label}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="rcm-panel" id="rcm-panel-{key}" aria-hidden="true" inert>
+            <div class="rcm-panel__inner">
+              <div class="rcm-cols">{colonnes}</div>
+            </div>
           </div>
-          <a class="mega__figure" href="{href}" tabindex="-1">
-            <img src="{aside_img}" alt="" width="640" height="800" loading="lazy">
-            <span class="mega__overlay">
-              <span class="mega__eyebrow">{aside_eye}</span>
-              <span class="mega__title">{aside_txt}</span>
-            </span>
-          </a>
-        </div>
-      </li>"""
-    impact_cur = ' aria-current="page"' if active == "impact" else ""
-    journal_cur = ' aria-current="page"' if active == "journal" else ""
-    agir_cur = ' aria-current="page"' if active == "agir" else ""
+        </li>"""
+    for key, label, href in [("impact", "Impact", "impact.html"),
+                             ("journal", "Journal", "journal.html"),
+                             ("agir", "Agir", "agir.html"),
+                             ("contact", "Contact", "contact.html")]:
+        cur_li = " is-current" if active == key else ""
+        cur = ' aria-current="page"' if active == key else ""
+        items += f'<li class="rcm-nav__item{cur_li}"><a class="rcm-nav__link" href="{href}"{cur}>{label}</a></li>'
+    brandcur = ' aria-current="page"' if slug == "index.html" else ""
+    en = EN_MAP.get(slug, "en/index.html")
     return f"""
-<div class="topbar">
-  <div class="container topbar__inner">
-    <div class="topbar__contact">
-      <a href="mailto:o.ndiaye@teranga-g-jeunes.org">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6 9-6" stroke-linecap="round"/></svg>
-        o.ndiaye@teranga-g-jeunes.org
-      </a>
-      <a href="tel:+221338017175">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 006.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 014.2 5.5c0-1.1.9-2 2-2z" stroke-linejoin="round"/></svg>
-        +221 33 801 7175
-      </a>
-    </div>
-    <div class="topbar__right">
-      <span class="topbar__label">Suivez-nous&nbsp;:</span>
-      <div class="topbar__social">
-        <a href="#" aria-label="Facebook"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.02 1.46-4.02 4.14v2.31H7.5V14h2.76v8h3.24z"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="#" aria-label="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 8.8h3.2V20H4.5zM6.1 3.6a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 8.8h3.1v1.5c.5-.9 1.6-1.8 3.3-1.8 2.6 0 3.6 1.6 3.6 4.3V20h-3.2v-6.2c0-1.5-.5-2.3-1.7-2.3-1.1 0-1.9.8-1.9 2.3V20H10z"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.5a2.6 2.6 0 00-1.8-1.8C18.1 5.2 12 5.2 12 5.2s-6.1 0-7.8.5A2.6 2.6 0 002.4 7.5 27 27 0 002 12a27 27 0 00.4 4.5 2.6 2.6 0 001.8 1.8c1.7.5 7.8.5 7.8.5s6.1 0 7.8-.5a2.6 2.6 0 001.8-1.8A27 27 0 0022 12a27 27 0 00-.4-4.5zM10 15V9l5.2 3z"/></svg></a>
-      </div>
-      <span class="topbar__lang"><a href="{slug}" aria-current="true">FR</a><a href="{EN_MAP.get(slug, 'en/index.html')}">EN</a></span>
-    </div>
-  </div>
-</div>
-
-<header class="header">
-  <div class="container header__inner">
-    <a class="brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil">
-      <img class="brand__logo" src="assets/img/logo-3d.webp?v=20261221" alt="" aria-hidden="true" width="640" height="524">
-    </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <ul style="display:contents">{items}
-        <li class="nav__item"><a class="nav__link" href="impact.html"{impact_cur}>Impact</a></li>
-        <li class="nav__item"><a class="nav__link" href="journal.html"{journal_cur}>Journal</a></li>
-        <li class="nav__item"><a class="nav__link" href="agir.html"{agir_cur}>Agir</a></li>
+<header class="rcm-head" data-header>
+  <div class="rcm-util" aria-label="Coordonnées">
+    <div class="rcm-util__inner">
+      <ul class="rcm-util__contact" aria-label="Nous joindre">
+        <li class="rcm-util__mail"><a href="mailto:o.ndiaye@teranga-g-jeunes.org"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>o.ndiaye@teranga-g-jeunes.org</span></a></li>
+        <li class="rcm-util__tel"><a href="tel:+221338017175"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4 1.5v3c0 1.1-.9 2-2 2A17 17 0 0 1 4.2 5.5c0-1.1.9-2 2-2z"/></svg><span>+221 33 801 7175</span></a></li>
       </ul>
-    </nav>
-    <div class="header__actions">
-      <a class="header__search" href="contact.html" aria-label="Nous contacter">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.3"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-      </a>
-      <a class="btn btn--sm" href="agir.html#donner">Faire un don {ARROW}</a>
-      <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
-        <span></span><span></span>
-      </button>
+      <div class="rcm-util__right">
+        <div class="rcm-util__social">
+          <span class="rcm-util__follow">Suivez-nous</span>
+          {SOCIAL_ICONS_FR}
+        </div>
+        <div class="rcm-util__lang" role="group" aria-label="Langue du site"><a href="{slug}" aria-current="true">FR</a><a href="{en}">EN</a></div>
+      </div>
     </div>
   </div>
-</header>
-
-<div class="drawer" id="menu-mobile" aria-hidden="true">
-  <div class="drawer__top">
-    <a class="brand" href="index.html"><span class="brand__plate"><img class="brand__logo" src="assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></span></a>
-    <button class="drawer__close" aria-label="Fermer le menu">&times;</button>
+  <div class="rcm-bar">
+    <div class="rcm-bar__inner">
+      <a class="rcm-brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil"{brandcur}>
+        <img src="assets/img/logo-3d.webp?v=20261221" alt="" aria-hidden="true" width="640" height="524" decoding="async" fetchpriority="high">
+      </a>
+      <nav class="rcm-nav" id="rcm-nav" aria-label="Navigation principale">
+        <div class="rcm-mtop">
+          <a class="rcm-mtop__brand" href="index.html" aria-label="Téranga-G Jeunes Sénégal, accueil"><img src="assets/img/logo-3d.webp?v=20261221" alt="Téranga-G Jeunes Sénégal" width="640" height="524"></a>
+          <button class="rcm-close" type="button" data-rcm-close aria-label="Fermer le menu"><span class="rcm-close__text">Fermer</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <ul class="rcm-mutils" aria-label="Liens utiles">
+          <li><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a></li>
+          <li><a href="tel:+221338017175">+221 33 801 7175</a></li>
+          <li><a href="contact.html">Nous contacter <span class="rcm-mutils__arrow" aria-hidden="true">→</span></a></li>
+        </ul>
+        <ul class="rcm-nav__list">
+          {items}
+        </ul>
+        <div class="rcm-mfoot">
+          <a class="rcm-mcta" href="agir.html#donner">Faire un don <span class="rcm-mcta__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </nav>
+      <div class="rcm-actions">
+        <a class="rcm-cta" href="agir.html#donner">Faire un don</a>
+        <button class="rcm-burger" type="button" data-rcm-burger aria-controls="rcm-nav" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
   </div>
-  <nav class="drawer__nav" aria-label="Navigation mobile">
-    <a href="a-propos.html">L'association <span>01</span></a>
-    <a href="equipe.html">Notre équipe <span>02</span></a>
-    <a href="programmes.html">Programmes <span>03</span></a>
-    <a href="impact.html">Impact <span>04</span></a>
-    <a href="journal.html">Journal <span>05</span></a>
-    <a href="agir.html">Agir <span>06</span></a>
-    <a href="contact.html">Contact <span>07</span></a>
-  </nav>
-  <div class="drawer__cta"><a class="btn btn--light btn--block" href="agir.html#donner">Faire un don {ARROW}</a></div>
-  <p class="drawer__foot">Dakar · Mbour · Saly — Sénégal<br>o.ndiaye@teranga-g-jeunes.org</p>
-</div>"""
+</header>"""
 
 
 def footer():
