@@ -14,8 +14,8 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225G"
-NAV_V = "20261225d"
+CSS_V = "20261225I"
+NAV_V = "20261225e"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
          'stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" '
          'stroke-linejoin="round"/></svg>')
@@ -175,8 +175,9 @@ def header(active, slug):
             colonnes = ""
             for titre, liens in groupes:
                 liste = "".join(f'<li><a href="{u}">{tt}</a></li>' for tt, u, _d in liens)
+                extra = " rcm-col--wide" if (key == "programmes" and titre == "THE SEVEN AREAS") else ""
                 colonnes += (
-                    '<div class="rcm-col">'
+                    f'<div class="rcm-col{extra}">'
                     f'<a class="rcm-col__head" href="{NAV_EN_HREF.get(titre, href)}"><span class="rcm-col__ico" aria-hidden="true">{COL_ICONS_EN.get(titre, "")}</span>{NAV_EN_TITRES.get(titre, titre)}</a>'
                     f'<p class="rcm-col__desc">{NAV_EN_DESC.get(titre, "")}</p>'
                     f'<ul class="rcm-col__links">{liste}</ul>'
@@ -293,7 +294,7 @@ def footer():
         </div>
         <h3 class="footer__h-contact">Contact</h3>
         <p class="footer__contact"><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a><br><a href="tel:+221338017175">+221 33 801 7175</a></p>
-        <p class="footer__city">Dakar, Senegal</p>
+        <p class="footer__city">Dakar &amp; Mbour, Senegal</p>
       </div>
       </div>
       </div>

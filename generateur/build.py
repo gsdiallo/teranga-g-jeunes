@@ -131,8 +131,8 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225G"   # à incrémenter à chaque modification de site.css
-NAV_V = "20261225d"   # à incrémenter à chaque modification de navigation-rc.css / .js
+CSS_V = "20261225I"   # à incrémenter à chaque modification de site.css
+NAV_V = "20261225e"   # à incrémenter à chaque modification de navigation-rc.css / .js
 
 
 EN_MAP = {"index.html": "en/index.html", "a-propos.html": "en/about.html",
@@ -181,8 +181,9 @@ def header(active="", slug="index.html"):
         colonnes = ""
         for titre, liens in groupes:
             liste = "".join(f'<li><a href="{u}">{tt}</a></li>' for tt, u, _d in liens)
+            extra = " rcm-col--wide" if (key == "programmes" and titre == "Les sept axes") else ""
             colonnes += (
-                '<div class="rcm-col">'
+                f'<div class="rcm-col{extra}">'
                 f'<a class="rcm-col__head" href="{NAV_COLS_HREF.get(titre, href)}"><span class="rcm-col__ico" aria-hidden="true">{COL_ICONS.get(titre, "")}</span>{titre}</a>'
                 f'<p class="rcm-col__desc">{NAV_COLS_DESC.get(titre, "")}</p>'
                 f'<ul class="rcm-col__links">{liste}</ul>'
@@ -310,7 +311,7 @@ def footer():
         </div>
         <h3 class="footer__h-contact">Contact</h3>
         <p class="footer__contact"><a href="mailto:o.ndiaye@teranga-g-jeunes.org">o.ndiaye@teranga-g-jeunes.org</a><br><a href="tel:+221338017175">+221 33 801 7175</a></p>
-        <p class="footer__city">Dakar, Sénégal</p>
+        <p class="footer__city">Dakar &amp; Mbour, Sénégal</p>
       </div>
       </div>
       </div>

@@ -1065,11 +1065,11 @@ button.face:hover { transform: translateY(-2px); }
 
 .cta-band {
   position: relative; overflow: hidden; background: var(--forest); color: var(--sand);
-  padding-block: clamp(64px, 8vw, 120px); text-align: center;
+  padding-block: clamp(64px, 8vw, 120px) clamp(170px, 16vw, 250px); text-align: center;
 }
 .cta-band::before {
-  content: ""; position: absolute; inset: 0; opacity: .18;
-  background: url("../img/horizon.webp") center / cover no-repeat;
+  content: ""; position: absolute; inset: 0; opacity: .26;
+  background: url("../img/horizon.webp") center bottom / cover no-repeat;
 }
 .cta-band > * { position: relative; z-index: 2; }
 .cta-band h2 { max-width: 22ch; margin-inline: auto; }
@@ -1943,7 +1943,7 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .footer .footer__tagline { margin: 0; font-size: 13px; line-height: 1.5; color: #6E7A75; max-width: 34ch; }
 .footer__bloc { position: relative; overflow: hidden; background: var(--forest); color: var(--sand); border-radius: 22px; padding: 26px 28px 24px; }
 .footer__bloc > .footer__top { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: clamp(24px, 4.4vw, 64px); padding-bottom: 4px; border-bottom: 0; }
-.footer__mark { position: absolute; right: -6%; bottom: -22%; width: min(420px, 34vw); opacity: .07; pointer-events: none; user-select: none; z-index: 0; }
+.footer__mark { position: absolute; right: 3%; bottom: 7%; width: min(340px, 28vw); opacity: .07; pointer-events: none; user-select: none; z-index: 0; }
 .footer__bloc a { color: rgba(243,236,223,.78); font-size: 12.8px; line-height: 1.25; }
 .footer__bloc a:hover { color: var(--sand); }
 .footer__bottom { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; padding-top: 22px; font-size: 12px; color: rgba(14,33,28,.55); }
