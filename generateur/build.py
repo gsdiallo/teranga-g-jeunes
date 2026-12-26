@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Génère les pages statiques de la maquette Téranga-G Jeunes Sénégal."""
-import os, re, shutil, pathlib
+import os, re, shutil, pathlib, json
 
 import datetime
 
@@ -89,7 +89,15 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
         og = partage
     preload = ('<link rel="preload" as="image" href="assets/img/hero-chantier.webp" fetchpriority="high">\n'
                if preload_hero else "")
-    canonical = SITE_URL + "/" if slug == "index.html" else f"{SITE_URL}/{slug}"
+    canonical = SITE_URL + "/" if slug == "index.html" else f"{SITE_URL}/{slug[:-5]}"
+    alt = ""
+    if slug in EN_MAP:
+        _en = EN_MAP[slug]
+        _en_url = SITE_URL + "/en/" if _en == "en/index.html" else f"{SITE_URL}/{_en[:-5]}"
+        alt = (f'<link rel="alternate" hreflang="fr" href="{canonical}">\n'
+               f'<link rel="alternate" hreflang="en" href="{_en_url}">\n')
+        if slug == "index.html":
+            alt += f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">\n'
     robots = '<meta name="robots" content="noindex, follow">\n' if noindex else ""
     jsonld = f"""<script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"NGO","name":"Association Téranga-G Jeunes Sénégal",
@@ -109,7 +117,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#12342C">
 {robots}<link rel="canonical" href="{canonical}">
-<meta property="og:type" content="website">
+{alt}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Téranga-G Jeunes Sénégal">
 <meta property="og:locale" content="fr_SN">
 <meta property="og:url" content="{canonical}">
@@ -136,7 +144,7 @@ def head(title, desc, slug, og="hero-og.webp", preload_hero=False, noindex=False
 <a class="skip-link" href="#contenu">Aller au contenu</a>"""
 
 
-CSS_V = "20261225L"   # à incrémenter à chaque modification de site.css
+CSS_V = "20261226A"   # à incrémenter à chaque modification de site.css
 NAV_V = "20261225j"
 A11Y_V = "20261225a"   # accessibilite.js   # à incrémenter à chaque modification de navigation-rc.css / .js
 
@@ -450,9 +458,32 @@ def _minis(html):
     return re.sub(r"<img[^>]*>", remplacer, html)
 
 
+def _sans_ext_url(u):
+    """Retire l'extension .html d'une URL (Cloudflare sert /page pour page.html)."""
+    frag = ""
+    for i, c in enumerate(u):
+        if c in "#?":
+            u, frag = u[:i], u[i:]
+            break
+    if not u.endswith(".html"):
+        return u + frag
+    base = u[:-5]
+    if base == "index":
+        base = "./"
+    elif base.endswith("/index"):
+        base = base[:-5]
+    return base + frag
+
+
+def _sans_ext(html):
+    return re.sub(r'(\b(?:href|content)=")([^"]+?\.html(?:[#?][^"]*)?)(")',
+                  lambda m: m.group(1) + _sans_ext_url(m.group(2)) + m.group(3), html)
+
+
 def page(title, desc, slug, body, active="", og="hero-og.webp", preload_hero=False, noindex=False):
     html = head(title, desc, slug, og, preload_hero, noindex) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer()
     html = _minis(_versionner_photos(appliquer_contenu(slug, html)))
+    html = _sans_ext(html)
     out = SITE / slug
     out.write_text(html, encoding="utf-8")
     return out
@@ -2237,7 +2268,7 @@ def build_confidentialite():
 <section class="section">
   <div class="container container--narrow">
     <div class="legal">
-      <p class="legal__meta">Dernière mise à jour : 26 novembre 2026.</p>
+      <p class="legal__meta">Dernière mise à jour : 26 décembre 2026.</p>
 
       <div class="legal__toc">
         <p>Sommaire</p>
@@ -2255,10 +2286,10 @@ def build_confidentialite():
         </ol>
       </div>
 
-      <p><strong>L'essentiel :</strong> ce site ne dépose aucun cookie, n'utilise aucun outil de
-        mesure d'audience et n'enregistre rien sur un serveur. Les formulaires ouvrent simplement
-        votre logiciel de messagerie : le message part de votre propre boîte, vers celle de
-        l'association.</p>
+      <p><strong>L'essentiel :</strong> ce site ne dépose aucun cookie et ne crée aucun profil
+        dans votre navigateur. La fréquentation est mesurée de façon agrégée, sans cookie, par
+        Cloudflare Web Analytics. Le formulaire de contact ouvre votre logiciel de messagerie ;
+        la lettre d'information transmet votre adresse à Brevo, notre prestataire d'envoi.</p>
 
       <h2 id="responsable">1. Qui est responsable</h2>
       <p>Le responsable du traitement est :</p>
@@ -2297,14 +2328,14 @@ def build_confidentialite():
       </ul>
       <h3>Ce que le site ne fait pas</h3>
       <ul>
-        <li>Aucun cookie, aucun traceur publicitaire, aucune mesure d'audience.</li>
+        <li>Aucun cookie, aucun traceur publicitaire. La fréquentation est mesurée de façon agrégée et sans cookie par Cloudflare Web Analytics.</li>
         <li>Aucune création de profil, aucun profilage, aucune décision automatisée.</li>
         <li>Aucune collecte de données de santé, d'origine, de religion ou d'opinion.</li>
       </ul>
       <p class="legal__meta">Comme tout hébergement web, le prestataire technique conserve des
         journaux de connexion (adresse IP, date, page demandée) pour la sécurité et le diagnostic,
         pendant une durée limitée. Ces journaux ne sont pas exploités à des fins de mesure
-        d'audience.</p>
+        d'audience ; celle-ci repose sur Cloudflare Web Analytics, sans cookie.</p>
 
       <h2 id="finalites">3. Pourquoi et sur quelle base</h2>
       <ul>
@@ -2326,17 +2357,20 @@ def build_confidentialite():
       <ul>
         <li>Les membres du Bureau exécutif et la trésorerie, dans la limite de ce qui est nécessaire.</li>
         <li>Le prestataire d'hébergement et le fournisseur de messagerie, pour des raisons techniques.</li>
+        <li>Cloudflare Web Analytics, pour la mesure de fréquentation agrégée et sans cookie.</li>
         <li>Aucun autre destinataire. Aucun transfert à des fins commerciales.</li>
       </ul>
       <p>Si la messagerie ou l'hébergement sont situés hors du Sénégal, le transfert se limite aux
         messages que vous nous adressez et s'effectue avec des garanties contractuelles adaptées.</p>
 
       <h2 id="cookies">6. Cookies et traceurs</h2>
-      <p>Ce site ne dépose <strong>aucun cookie</strong> et n'utilise aucun outil de mesure
-        d'audience. C'est pourquoi vous ne voyez pas de bandeau de consentement : il n'y aurait
-        rien à consentir.</p>
-      <p>Les polices de caractères, les styles et les images sont servis depuis le site lui-même :
-        aucune requête n'est adressée à un service tiers pendant votre visite.</p>
+      <p>Ce site ne dépose <strong>aucun cookie</strong>. La fréquentation est mesurée par
+        <strong>Cloudflare Web Analytics</strong> : ce service compte les visites de façon agrégée,
+        sans cookie et sans profil individuel. C'est pourquoi vous ne voyez pas de bandeau de
+        consentement : il n'y aurait rien à consentir.</p>
+      <p>Les polices de caractères, les styles et les images sont servis depuis le site lui-même.
+        Seuls le script de mesure de Cloudflare et le formulaire de lettre d'information (Brevo)
+        contactent un service tiers pendant votre visite.</p>
 
       <h2 id="droits">7. Vos droits</h2>
       <p>Vous disposez, sur les données vous concernant, des droits suivants :</p>
@@ -2371,8 +2405,8 @@ def build_confidentialite():
         simple demande.</p>
 
       <h2 id="modifications">10. Modifications</h2>
-      <p>Cette politique peut être mise à jour, notamment lors de l'ouverture du don en ligne ou de
-        la mise en place d'un outil de mesure d'audience. La date de dernière mise à jour figure en
+      <p>Cette politique peut être mise à jour, notamment lors de l'ouverture du don en ligne ou
+        d'un changement de prestataire technique. La date de dernière mise à jour figure en
         tête de page. En cas de changement substantiel, une information est publiée dans le
         <a class="link-quiet" href="journal.html">journal</a>.</p>
 
@@ -3148,18 +3182,18 @@ FAQ = [
 
 
 def build_faq():
-    jsonld_faq = """<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Où va l'argent que je donne ?","acceptedAnswer":{"@type":"Answer","text":"78 % vont aux programmes, 14 % à la coordination et au suivi des jeunes, 8 % aux frais de structure. Le détail figure sur la page Transparence."},
-{"@type":"Question","name":"Comment faire un don ?","acceptedAnswer":{"@type":"Answer","text":"Le paiement en ligne n'est pas encore ouvert. Écrivez-nous depuis la page Agir : nous envoyons les coordonnées bancaires et un reçu."},
-{"@type":"Question","name":"Puis-je parrainer un jeune en particulier ?","acceptedAnswer":{"@type":"Answer","text":"Pas encore : le parrainage individuel est à l'étude pour 2027. Un don affecté à un programme produit le même effet."},
-{"@type":"Question","name":"Comment devenir bénévole ?","acceptedAnswer":{"@type":"Answer","text":"Écrivez-nous depuis la page Contact. Toute personne rejoignant l'association signe la charte de protection des jeunes."},
-{"@type":"Question","name":"Qu'est-ce qu'un séjour de remobilisation ?","acceptedAnswer":{"@type":"Answer","text":"Une mesure éducative qui éloigne temporairement un jeune en difficulté de son environnement, avec un encadrement professionnel et un projet de retour."},
-{"@type":"Question","name":"Comment signaler une préoccupation ?","acceptedAnswer":{"@type":"Answer","text":"Par courriel à protection@teranga-g-jeunes.org ou par téléphone au +221 33 801 7175. Le signalement peut être anonyme."},
-{"@type":"Question","name":"L'association est-elle officiellement reconnue ?","acceptedAnswer":{"@type":"Answer","text":"Oui : créée le 12 juin 2025 à Dakar, récépissé n° 022593 du 24 juillet 2025, NINEA 12664224."},
-{"@type":"Question","name":"Comment recevoir la lettre d'information ?","acceptedAnswer":{"@type":"Answer","text":"En inscrivant votre adresse dans le formulaire en bas de page. Deux lettres par an, désinscription en un clic."}
-]}
-</script>"""
+    _faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": r}}
+            for q, r in FAQ
+        ],
+    }
+    jsonld_faq = ('<script type="application/ld+json">\n'
+                  + json.dumps(_faq_ld, ensure_ascii=False)
+                  + '\n</script>')
     items = "".join(
         f"""      <details class="faq__item">
         <summary class="faq__q">{q}</summary>
@@ -3167,12 +3201,6 @@ def build_faq():
       </details>
 """ for q, r in FAQ
     )
-
-    jsonld = "{" + ",".join(
-        '{"@type":"Question","name":%s,"acceptedAnswer":{"@type":"Answer","text":%s}}'
-        % (repr(q).replace("'", '"'), repr(r.replace("\n", " ")).replace("'", '"'))
-        for q, r in FAQ
-    ) + "}"
 
     corps = f"""
 <section class="section">
@@ -3459,13 +3487,13 @@ def main():
 <head>
 <meta charset="utf-8">
 <title>Séjours de remobilisation — Téranga-G Jeunes Sénégal</title>
-<link rel="canonical" href="https://teranga-g-jeunes.org/sejours-de-remobilisation.html">
+<link rel="canonical" href="https://teranga-g-jeunes.org/sejours-de-remobilisation">
 <meta name="robots" content="noindex, follow">
-<meta http-equiv="refresh" content="0; url=sejours-de-remobilisation.html">
-<script>location.replace("sejours-de-remobilisation.html" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=sejours-de-remobilisation">
+<script>location.replace("sejours-de-remobilisation" + location.search + location.hash);</script>
 </head>
 <body>
-<p><a href="sejours-de-remobilisation.html">Aller à la page « Séjours de remobilisation »</a></p>
+<p><a href="sejours-de-remobilisation">Aller à la page « Séjours de remobilisation »</a></p>
 </body>
 </html>
 """, encoding="utf-8")

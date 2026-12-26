@@ -14,7 +14,7 @@ SITE = HERE.parent / "site"
 EN = SITE / "en"
 
 SITE_URL = "https://teranga-g-jeunes.org"
-CSS_V = "20261225L"
+CSS_V = "20261226A"
 NAV_V = "20261225j"
 A11Y_V = "20261225a"
 ARROW = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -68,8 +68,11 @@ NAV_EN = [
 # Gabarit
 # --------------------------------------------------------------------------
 def head(title, desc, slug):
-    canonical = f"{SITE_URL}/en/{'' if slug == 'index.html' else slug}"
+    canonical = f"{SITE_URL}/en/{'' if slug == 'index.html' else slug[:-5]}"
     fr = PAIRES.get(slug, "index.html")
+    fr_url = SITE_URL + "/" if fr == "index.html" else f"{SITE_URL}/{fr[:-5]}"
+    xdef = (f'<link rel="alternate" hreflang="x-default" href="{SITE_URL}/">\n'
+            if slug == "index.html" else "")
     return f"""<!-- Téranga-G Jeunes Sénégal — English version -->
 <!doctype html>
 <html lang="en">
@@ -80,9 +83,9 @@ def head(title, desc, slug):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#12342C">
 <link rel="canonical" href="{canonical}">
-<link rel="alternate" hreflang="fr" href="{SITE_URL}/{'' if fr == 'index.html' else fr}">
+<link rel="alternate" hreflang="fr" href="{fr_url}">
 <link rel="alternate" hreflang="en" href="{canonical}">
-<meta property="og:type" content="website">
+{xdef}<meta property="og:type" content="website">
 <meta property="og:site_name" content="Téranga-G Jeunes Sénégal">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="{canonical}">
@@ -335,8 +338,31 @@ def _minis(html):
     return _re.sub(r"<img[^>]*>", remplacer, html)
 
 
+def _sans_ext_url(u):
+    frag = ""
+    for i, c in enumerate(u):
+        if c in "#?":
+            u, frag = u[:i], u[i:]
+            break
+    if not u.endswith(".html"):
+        return u + frag
+    base = u[:-5]
+    if base == "index":
+        base = "./"
+    elif base.endswith("/index"):
+        base = base[:-5]
+    return base + frag
+
+
+def _sans_ext(html):
+    import re as _re
+    return _re.sub(r'(\b(?:href|content)=")([^"]+?\.html(?:[#?][^"]*)?)(")',
+                   lambda m: m.group(1) + _sans_ext_url(m.group(2)) + m.group(3), html)
+
+
 def page(title, desc, slug, body, active=""):
     html = _minis(head(title, desc, slug) + header(active, slug) + f'\n<main id="contenu">\n{body}\n</main>\n' + footer() + '\n<a class="don-fixe" href="get-involved.html">Donate</a>')
+    html = _sans_ext(html)
     EN.mkdir(parents=True, exist_ok=True)
     (EN / slug).write_text(html, encoding="utf-8")
 

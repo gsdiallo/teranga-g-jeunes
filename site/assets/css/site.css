@@ -660,6 +660,7 @@ strong { font-weight: 600; }
 .bg-forest .form-inline input { border-color: var(--line-dark); color: var(--sand); }
 .bg-forest .form-inline input::placeholder { color: rgba(243,236,223,.5); }
 .form-note { font-size: 12px; color: var(--stone-light); margin-top: 10px; max-width: 46ch; }
+.bg-forest .form-note { color: rgba(243, 236, 223, .82); }
 .form-status { font-size: 14px; margin-top: 12px; color: var(--terracotta); min-height: 20px; }
 
 /* 16. PIED DE PAGE -------------------------------------------------------- */
@@ -1727,7 +1728,7 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
 .recit__media { position: sticky; top: calc(var(--header-h, 116px) - 14px); align-self: start; }
 .recit__media img { width: 100%; height: min(72vh, 720px); object-fit: cover; border-radius: 4px; }
 .recit__etapes { display: grid; gap: 6vh; padding: 8vh 0; }
-.recit__etape { padding: clamp(24px, 3vw, 40px); border-left: 2px solid var(--line); opacity: .45; transition: opacity .4s var(--ease), border-color .4s var(--ease); }
+.recit__etape { padding: clamp(24px, 3vw, 40px); border-left: 2px solid var(--line); opacity: 1; transition: border-color .4s var(--ease); }
 .recit__etape.is-vu { opacity: 1; border-left-color: var(--terracotta); }
 .recit__etape small { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--terracotta); }
 .recit__etape h3 { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 32px); margin: 8px 0 12px; color: var(--forest); }
@@ -1984,6 +1985,7 @@ h1 em, h2 em, .page-hero h1 em, .hero h1 em {
   .bg-forest h2 em,
   .cta-band h2 em,
   .guide h2 em { -webkit-text-fill-color: var(--gold); }
+.feature h2 em { color: var(--gold); -webkit-text-fill-color: var(--gold); }
 
   .stat__num {
     background-image: linear-gradient(180deg, #FFFDF8 0%, #F6EAD0 55%, #E3C383 120%);

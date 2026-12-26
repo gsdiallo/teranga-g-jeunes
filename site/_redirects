@@ -1,4 +1,40 @@
+# Redirections 301 des anciennes URL .html vers les URL sans extension
+# (Cloudflare Pages / Workers Assets)
+/a-propos.html /a-propos 301
+/accessibilite.html /accessibilite 301
+/agir.html /agir 301
+/confidentialite.html /confidentialite 301
+/contact.html /contact 301
+/equipe.html /equipe 301
+/faq.html /faq 301
+/impact.html /impact 301
+/index.html / 301
+/journal-calendrier-des-instances.html /journal-calendrier-des-instances 301
+/journal-cometes-de-sisyphe.html /journal-cometes-de-sisyphe 301
+/journal-feuille-de-route-2026.html /journal-feuille-de-route-2026 301
+/journal.html /journal 301
+/mentions-legales.html /mentions-legales 301
+/merci.html /merci 301
+/partenariat-savoie.html /partenariat-savoie 301
+/presse.html /presse 301
+/programmes.html /programmes 301
+/protection-enfance.html /protection-enfance 301
+/resilience-agriculture.html /resilience-agriculture 301
+/resilience-commerce.html /resilience-commerce 301
+/resilience-couture.html /resilience-couture 301
+/resilience-metiers.html /resilience-metiers 301
+/resilience-numerique.html /resilience-numerique 301
+/resilience-rencontre.html /resilience-rencontre 301
+/sejours-de-remobilisation.html /sejours-de-remobilisation 301
+/transparence.html /transparence 301
+/en/about.html /en/about 301
+/en/accessibility.html /en/accessibility 301
+/en/contact.html /en/contact 301
+/en/get-involved.html /en/get-involved 301
+/en/impact.html /en/impact 301
+/en/index.html /en/ 301
+/en/programmes.html /en/programmes 301
+
 # Ancienne adresse du programme « Séjours de rupture » → nouvelle adresse
-# (Cloudflare Pages / Workers Assets ; le .htaccess Apache garde la même règle)
 /sejours-de-rupture.html /sejours-de-remobilisation 301
 /sejours-de-rupture /sejours-de-remobilisation 301
